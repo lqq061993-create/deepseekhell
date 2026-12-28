@@ -39,3 +39,10 @@
 - [Placemaker 对公园和地标数值的整理](https://github.com/jackwrichards/placemaker/blob/master/docs/PARK-STATS.md)
 
 参考实现的许可见 [第三方许可](ThirdParty.txt)。本项目不包含游戏 DLL、原版建筑网格、外部模组服务或监听端口。
+
+## 本地合并编译检查（2026-12-28）
+
+- 模组 `DFY_BlueWhale` 版本 `0.2.0`：`mod.json` / `DFY_BlueWhale.mjs` / `source/Mod.cs` 的 `AssemblyVersion("0.2.0.0")` 三处一致（`build/versions.cjs` 核对通过）。
+- `build/build.sh` 与 `build/build.ps1` 均在本机以 Roslyn `csc` + `Cities2_Data/Managed` 全部程序集实际编译通过，产出 `dist/DFY_BlueWhale/DFY_BlueWhale.dll`（36,864 字节）；编译前修复了旧接口 `builtin` → 本机程序集实际的 `isBuiltin`（4 处）。
+- 合并后 `source/Mod.cs` 一次编辑器流程先后生成 `DFY_BlueWhalePavilion`（8×8 旅游地标）与 `DFY_WhaleBay`（40×40 站体模型）；站体步道由 `Network/walking_nodes.csv` 与 `walking_links.csv` 生成 45 条子步道（`source/BayPaths.cs`，83 个原始节点）。站体未包含原生交通网络、站点与寻路组件。
+- 以上只证明本机编译与离线结构检查；编辑器导入、两座建筑的重启载入、放置、游客、存档重载仍未实测。

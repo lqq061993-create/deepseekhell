@@ -39,7 +39,7 @@
 | 代码位置 | 当前边界（源代码观察，非已复现的实机故障） | 任务 |
 | --- | --- | --- |
 | Installer/Setup.cs Main / Stage / CanRestore / RemoveHelper | Data 目录提交与 DLL 复制分两步；应识别中断并重新检查游戏是否关闭；旧 receipt 不等于新安装成功 | P0-02、P0-03 |
-| Source/Pavilion.cs OnUpdate / Begin / RunImporter | GameMode.Editor 不等同于空白项目；需验证实际调用签名、唯一提交、失败停止 | P1-01 |
+| source/Mod.cs OnUpdate / Begin / RunImporter | GameMode.Editor 不等同于空白项目；需验证实际调用签名、唯一提交、失败停止 | P1-01 |
 | Configure / SameComponentGuard / Verify | 保持同名及共享组件守卫；区分保存、注册和重启持久化 | P1-01 |
 | CheckCity / PathsToDoor | PLACED 证明读取建筑及道路引用，不证明游客到访；旧 placed.ok 不等于新运行证明 | P1-02 |
 | Tests/preflight.py / Art / Menu | 字符串检查、几何和贴图检查不等于程序集编译或游戏外观；静态景观与中性法线不能冒充动态效果 | P2-01、P2-02 |
@@ -101,7 +101,7 @@ JSON 含 ID、依赖、预定文件、顺序步骤、可执行命令、验收、
 
 依赖：P0-01、P0-02。环境：`windows_real_game_install`。
 
-文件：`Installer/Setup.cs`、`Source/Pavilion.cs`、`Docs/QA/Compatibility.md`、`payload.sha256`。
+文件：`Installer/Setup.cs`、`source/Mod.cs`、`Docs/QA/Compatibility.md`、`payload.sha256`。
 
 - [ ] 只读记录 Locate 实际选中的 Managed/Game.dll 的游戏构建号、SHA-256、MVID（读取程序集元数据，不启动游戏）及编译器
 - [ ] 从干净候选运行 0-CheckOnly.cmd；保留 CS 错误编号并修复实际失败
@@ -124,7 +124,7 @@ JSON 含 ID、依赖、预定文件、顺序步骤、可执行命令、验收、
 
 依赖：P0-03。环境：`windows_real_game_empty_editor`。
 
-文件：`Source/Pavilion.cs`、`Tests/EditorContract.md`、`Docs/QA/Editor.md`。
+文件：`source/Mod.cs`、`Tests/EditorContract.md`、`Docs/QA/Editor.md`。
 
 - [ ] 先实现并离线验证双重防护：必须同时识别空白独立编辑器工作区和当次明确人工触发才调用 Begin；既有地图、未知工作区、旧触发一律禁止调用导入器
 - [ ] 添加三项门槛夹具：既有地图+有效 pending => 0 次导入、0 次资产写；空白测试项目+新触发 => 仅 1 次；后续多次更新或陈旧 receipt => 0 次额外导入。先通过后才允许部署并启动助手
@@ -151,7 +151,7 @@ JSON 含 ID、依赖、预定文件、顺序步骤、可执行命令、验收、
 
 依赖：P1-01。环境：`windows_disposable_city`。
 
-文件：`Source/Pavilion.cs`、`Docs/QA/Gameplay.md`、`Docs/Verification.md`。
+文件：`source/Mod.cs`、`Docs/QA/Gameplay.md`、`Docs/Verification.md`。
 
 - [ ] 建立原版景点阳性对照，再在同一配置独立测试城市放置新资产
 - [ ] 测 8×8、+Z、地坪、菜单三语言、成本及维护字段、限建1座、道路有效性；观察四段人行道连接
@@ -175,7 +175,7 @@ JSON 含 ID、依赖、预定文件、顺序步骤、可执行命令、验收、
 
 依赖：P1-02。环境：`blender_and_windows_editor`。
 
-文件：`Art/DFY_BlueWhalePavilion/`、`Menu/`、`Docs/QA/Visual.md`、`Tests/preflight.py`、`payload.sha256`。
+文件：`Art/BlueWhalePavilionPark/`、`Menu/`、`Docs/QA/Visual.md`、`Tests/preflight.py`、`payload.sha256`。
 
 - [ ] 保留 v0.2.0 原始 FBX/材质及候选源工程，确认可编辑源与该版本匹配；不使用早期方案替换
 - [ ] 按相同镜头对比用户此前指出的面部相似度、发束质感（近景及中景）、馆名、发光、地面和 LOD 切换；以实际导入结果确定贴图通道、碰撞与透明材质
@@ -199,7 +199,7 @@ JSON 含 ID、依赖、预定文件、顺序步骤、可执行命令、验收、
 
 依赖：P1-02。环境：`windows_disposable_city`。
 
-文件：`Source/Pavilion.cs`、`Docs/QA/Gameplay.md`、`Docs/Verification.md`。
+文件：`source/Mod.cs`、`Docs/QA/Gameplay.md`、`Docs/Verification.md`。
 
 - [ ] 保持现有静态场景，先比较真实游客量与原版同类资产、费用、预算、昼夜观感
 - [ ] 逐个验证可选原版树木/灯光/喷泉组件，无 DLC 或外部依赖时优先，未支持则保留静态
@@ -220,7 +220,7 @@ JSON 含 ID、依赖、预定文件、顺序步骤、可执行命令、验收、
 
 依赖：P2-01、P2-02。环境：`cloud_and_windows`。
 
-文件：`README.md`、`Source/Pavilion.cs`、`Installer/Setup.cs`、`payload.sha256`、`Docs/Verification.md`、`CHANGELOG.md`、`Docs/QA/Release.md`。
+文件：`README.md`、`source/Mod.cs`、`Installer/Setup.cs`、`payload.sha256`、`Docs/Verification.md`、`CHANGELOG.md`、`Docs/QA/Release.md`。
 
 - [ ] 明确版本与兼容矩阵、统一程序集版本/安装标记/文档；旧 receipt 不得冒充新版本成功
 - [ ] 生成全新临时包，不含游戏 DLL 或私有数据；重建 payload.sha256 并逐一校验，保存完整候选 ZIP SHA256

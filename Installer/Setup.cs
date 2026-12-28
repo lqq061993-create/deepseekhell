@@ -13,8 +13,9 @@ using Microsoft.Win32;
 internal static class Setup
 {
     const string Name = "DFY.PavilionSetup";
-    const string ID = "DFY_BlueWhalePavilion";
-    const string Marker = "DFY.BlueWhalePavilion.0.2";
+    const string ID = "BlueWhalePavilionPark";
+    const string BayID = "WhaleBayCity";
+    const string Marker = "DFY.BlueWhale.0.2";
     static readonly string Root = Directory.GetCurrentDirectory();
     static readonly string Profile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
         "AppData", "LocalLow", "Colossal Order", "Cities Skylines II");
@@ -118,12 +119,20 @@ internal static class Setup
             if(!File.Exists(path) || Hash(path)!=line.Substring(0,64))
                 throw new InvalidDataException("文件缺失或已变化，请重新完整解压。 "+part);
         }
-        string prefix="Art\\"+ID+"\\"+ID;
-        foreach(string suffix in new[]{".fbx","_LOD1.fbx","_LOD2.fbx","_BaseColor.png","_MaskMap.png","_Emissive.png","_Normal.png","_ControlMask.png"})
-            if(!checkedFiles.Contains(prefix+suffix))throw new InvalidDataException("缺少 "+suffix);
-        if(checkedFiles.Count!=10 || !checkedFiles.Contains("Source\\Pavilion.cs") || !checkedFiles.Contains("Menu\\"+ID+"_Icon.png"))
+        foreach(string id in new[]{ID,BayID})
+        {
+            string prefix="Art\\"+id+"\\"+id;
+            foreach(string suffix in new[]{".fbx","_LOD1.fbx","_LOD2.fbx","_BaseColor.png","_MaskMap.png","_Emissive.png","_Normal.png","_ControlMask.png"})
+                if(!checkedFiles.Contains(prefix+suffix))throw new InvalidDataException("缺少 "+id+" "+suffix);
+            foreach(string lod in new[]{"_LOD1","_LOD2"})
+                foreach(string suffix in new[]{"_BaseColor.png","_MaskMap.png","_Emissive.png","_Normal.png","_ControlMask.png"})
+                    if(!checkedFiles.Contains(prefix+lod+suffix))throw new InvalidDataException("缺少 "+id+" "+lod+suffix);
+            if(!checkedFiles.Contains("Menu\\"+id+"_Icon.png"))throw new InvalidDataException("缺少 "+id+" 图标。");
+        }
+        if(checkedFiles.Count!=42 || !checkedFiles.Contains("source\\Mod.cs") || !checkedFiles.Contains("source\\BayPaths.cs")
+            || !checkedFiles.Contains("source\\StationData.cs") || !checkedFiles.Contains("source\\StationSet.cs"))
             throw new InvalidDataException("校验清单不完整。");
-        Console.WriteLine("文件校验通过。三档网格、五张材质、菜单图标和生成器源码均已就绪。");
+        Console.WriteLine("文件校验通过。两套三档网格、五张材质、菜单图标和生成器源码均已就绪。");
     }
     private static IEnumerable<string> GameFolders()
     {
@@ -192,7 +201,10 @@ internal static class Setup
         }
         string rsp=Path.Combine(Path.GetDirectoryName(target),"refs.rsp");
         options=options.Replace("/noconfig ","").Replace(" /r:",Environment.NewLine+"/r:");
-        File.WriteAllText(rsp,options+Environment.NewLine+Quote(Path.Combine(Root,"Source","Pavilion.cs")),new UTF8Encoding(true));
+        string sourceList=options+Environment.NewLine;
+        foreach(string file in Directory.GetFiles(Path.Combine(Root,"source"),"*.cs"))
+            sourceList+=Quote(file)+Environment.NewLine;
+        File.WriteAllText(rsp,sourceList,new UTF8Encoding(true));
         try
         {
             string compilerArgs="/noconfig @"+Quote(rsp);
@@ -236,18 +248,18 @@ internal static class Setup
         string dataDir=Path.Combine(Profile,"ModsData"),modsDir=Path.Combine(Profile,"Mods");
         Directory.CreateDirectory(dataDir);Directory.CreateDirectory(modsDir);
         string tmp=Path.Combine(dataDir,".DFY-staging-"+Guid.NewGuid().ToString("N"));
-        string art=Path.Combine(tmp,"Art",ID);
-        Directory.CreateDirectory(art);
-        string icon=ID+"_Icon.png";
+        Directory.CreateDirectory(Path.Combine(tmp,"Art"));
+        foreach(string id in new[]{ID,BayID}) Directory.CreateDirectory(Path.Combine(tmp,"Art",id));
         try
         {
             foreach(string row in File.ReadAllLines(Path.Combine(Root,"payload.sha256")))
             {
-                if(!row.Substring(66).StartsWith("Art/"))continue;
-                string item=Path.Combine(Root,row.Substring(66));
-                File.Copy(item,Path.Combine(art,Path.GetFileName(item)));
+                string sub=row.Substring(66);
+                if(sub.StartsWith("Art/"))
+                    File.Copy(Path.Combine(Root,sub),Path.Combine(tmp,sub.Replace('/','\\')));
+                else if(sub.StartsWith("Menu/"))
+                    File.Copy(Path.Combine(Root,sub),Path.Combine(tmp,Path.GetFileName(sub)));
             }
-            File.Copy(Path.Combine(Root,"Menu",icon),Path.Combine(tmp,icon));
             File.WriteAllText(Path.Combine(tmp,"install.request"),Marker);
             File.WriteAllText(Path.Combine(tmp,"helper.sha256"),Hash(compiled));
             File.WriteAllText(Path.Combine(tmp,"status.txt"),"[STAGED] 生成器已部署，等待启动游戏并进入编辑器。",Encoding.UTF8);

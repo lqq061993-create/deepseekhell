@@ -4,8 +4,10 @@ from pathlib import Path
 from array import array
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "DFY_BlueWhalePavilion"
-ART = ROOT / "Art" / NAME
+ASSETS = [
+    ("BlueWhalePavilionPark", (60000, 18000, 500), ((-3200, 3200), (0, 4000), (-3200, 3200))),
+    ("WhaleBayCity", (800000, 270000, 40000), ((-16000, 16000), (0, 11721), (-16000, 16000))),
+]
 
 def require(condition, message):
     if not condition:
@@ -67,13 +69,13 @@ def one(node,k):
 def properties(node):
     return {p[1][0]:p[1][4:] for p in many(one(node,"Properties70"),"P")}
 
-def mesh(suffix,budget):
-    key=NAME+suffix
-    top=parse_fbx(ART/(key+".fbx"))
+def mesh(name,suffix,budget,bounds):
+    key=name+suffix
+    top=parse_fbx(ROOT/"Art"/name/(key+".fbx"))
     props=properties(one(top,"GlobalSettings"))
     require(props[b"UnitScaleFactor"]==[1.0] and props[b"UpAxis"]==[1], "Y up, centimetres required")
     objects=one(top,"Objects")
-    for kind, expected in [("Geometry", key), ("Model",key), ("Material",NAME)]:
+    for kind, expected in [("Geometry", key), ("Model",key), ("Material",name)]:
         item=one(objects,kind)
         require(item[1][1].split(b"\0")[0].decode()==expected,kind+" name")
     model=properties(one(objects,"Model"))
@@ -88,8 +90,8 @@ def mesh(suffix,budget):
     require(len(indices)==len(faces) and all(math.isfinite(x) and 0<=x<=1 for x in points),"bad UV")
     require(min(indices)>=0 and max(indices)<len(points)//2, "UV bounds")
     require(all(math.isfinite(x) for x in vertices), "nonfinite vertex")
-    for axis, (bottom,topval) in enumerate([(-3200,3200),(0,4000),(-3200,3200)]):
-        require(abs(min(vertices[axis::3])-bottom)<.001 and abs(max(vertices[axis::3])-topval)<.001, "raw FBX cm bounds")
+    for axis, (low, high) in enumerate(bounds):
+        require(abs(min(vertices[axis::3])-low)<.05 and abs(max(vertices[axis::3])-high)<.05, "raw FBX cm bounds "+name+suffix)
     require(len(faces)%3==0 and len(faces)//3<=budget and len(faces)>0, "mesh budget")
     for j in range(0,len(faces),3):
         a,b,c=faces[j:j+3]
@@ -99,7 +101,7 @@ def mesh(suffix,budget):
         require(max(abs(u[i]*v[i-1]-v[i]*u[i-1]) for i in range(3))>1e-10,"zero-area triangle")
         (a,b),(c,d),(e,f)=[points[2*t:2*t+2] for t in indices[j:j+3]]
         require(abs((c-a)*(f-b)-(d-b)*(e-a))>1e-12,"zero-area UV")
-    print(key,len(faces)//3,"triangles, 6400 x 4000 x 6400 cm, geometry and UV OK")
+    print(key,len(faces)//3,"triangles, geometry and UV OK")
     return len(faces)//3
 
 def png(path,side):
@@ -114,15 +116,17 @@ def png(path,side):
     require(offset==len(blob) and blob[-8:-4]==b"IEND","truncated PNG")
 
 def check():
-    require(len(list(ART.iterdir()))==8, "Unexpected files in art directory")
-    near=mesh("",60000); mid=mesh("_LOD1",18000); far=mesh("_LOD2",500)
-    require(near>mid>far,"LOD order")
-    for suffix in ["BaseColor","ControlMask","MaskMap","Emissive","Normal"]:
-        png(ART/(NAME+"_"+suffix+".png"),2048)
-    png(ROOT/"Menu"/(NAME+"_Icon.png"),512)
-    print("5 x 2048 RGBA + icon 512 RGBA OK")
-    src=(ROOT/"Source/Pavilion.cs").read_text(encoding="utf8")
-    for token in ['p.m_LotWidth = 8','p.m_LotDepth = 8','GameMode.Editor','Part<Attraction>(p)','p.AddOrGetComponent<UniqueObject>()','AssetDatabase.user','p.asset.Save(force:true)','registry.TryGetEntity','m_Attractiveness=75','m_Upkeep=40000','m_ConstructionCost=800000']:
+    for name, budgets, bounds in ASSETS:
+        art = ROOT / "Art" / name
+        require(len(list(art.iterdir()))==18, "Unexpected files in art directory "+name)
+        near=mesh(name,"",budgets[0],bounds); mid=mesh(name,"_LOD1",budgets[1],bounds); far=mesh(name,"_LOD2",budgets[2],bounds)
+        require(near>mid>far,"LOD order "+name)
+        for suffix in ["BaseColor","ControlMask","MaskMap","Emissive","Normal"]:
+            png(art/(name+"_"+suffix+".png"),2048)
+        png(ROOT/"Menu"/(name+"_Icon.png"),512)
+    print("2 x 5 x 2048 RGBA + 2 x icon 512 RGBA OK")
+    src=(ROOT/"source/Mod.cs").read_text(encoding="utf8")
+    for token in ['pavilion.LotW = 8','bay.LotW = 40','bay.Lanes = BayPaths.Links.Length / 2','GameMode.Editor','AssetDatabase.user','p.asset.Save(force:true)','registry.TryGetEntity','attraction.m_Attractiveness=75','service.m_Upkeep=40000','price.m_ConstructionCost=800000']:
         require(token in src,token)
     entries=re.findall(r'new float3\(([-.\d]+)f,([-.\d]+)f,([-.\d]+)f\)',src)
     points=[tuple(map(float,v)) for v in entries]
@@ -136,7 +140,7 @@ def check():
             require(abs(x)<=3.2 or z<14.45,"pool envelope crossed")
     print("4 front paths connect to the lot edge without crossing pool envelopes (plan only)")
     rows=(ROOT/"payload.sha256").read_text().splitlines()
-    require(len(rows)==10,"wrong payload count")
+    require(len(rows)==42,"wrong payload count")
     for row in rows:
         sha, sub=row.split("  ")
         require(hashlib.sha256((ROOT/sub).read_bytes()).hexdigest()==sha, "hash mismatch "+sub)

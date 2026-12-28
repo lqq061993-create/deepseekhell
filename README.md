@@ -1,10 +1,43 @@
 # 大肥鱼 · 蓝鲸幻想馆
 
-《都市：天际线 II》8 × 8 旅游地标，Windows 本地生成器 v0.2.0。
+《都市：天际线 II》本地建筑模组：8 × 8 旅游地标「大肥鱼 · 蓝鲸幻想馆」与 40 × 40 换乘站模型「蓝色大肥鱼站 · 新春宫城」的合并生成器，v0.2.0。
 
 ![蓝鲸幻想馆近景模型在 Blender 中重新导入后的预览](Docs/preview.png)
 
-**当前状态为待实测。** 预览图来自打包的 FBX 在 Blender 中的渲染。已完成模型、贴图、C# 语法和包内文件检查。尚未用真实游戏程序集编译，尚未在游戏里验证导入、放置或游客到访。包内没有预先生成的游戏原生建筑。生成器使用玩家本机的游戏安装和编辑器，首次运行需要打开一次空白编辑器。
+**当前状态：本机编译检查已通过，游戏内待实测。** 预览图来自打包的 FBX 在 Blender 中的渲染。已完成模型、贴图、C# 语法和包内文件检查；合并且在本机《都市：天际线 II》1.7.0f1 的 `Cities2_Data/Managed` 程序集下用 Roslyn 实际编译通过（`build/build.sh` / `build/build.ps1`，详见下方“本地构建与暂存”）。尚未在游戏里验证导入、放置或游客到访。包内没有预先生成的游戏原生建筑。生成器使用玩家本机的游戏安装和编辑器，首次运行需要打开一次空白编辑器。
+
+## 本地构建与暂存（合并适配）
+
+本模组现由 `deepseekhell`（蓝鲸幻想馆生成器）与 `Deepseek` 的站体资产合并而成，模组 ID `DFY_BlueWhale`，面板名「大肥鱼建筑」，版本 `0.2.0`；一个 DLL 在空白编辑器里先后生成两座本地建筑。站体步道由 `Deepseek/Network/walking_nodes.csv` 与 `walking_links.csv` 生成（`source/BayPaths.cs`，83 节点、45 条 walk/stairs/crossing 边），未改坐标；电梯、空中步道与站台边保留在 CSV 里供编辑器对位。
+
+```bash
+# bash / MSYS2 / Git Bash
+./build/build.sh "D:/steam/steamapps/common/Cities Skylines II"
+```
+
+```powershell
+# PowerShel
+.\build\build.ps1 -GamePath "D:\steam\steamapps\common\Cities Skylines II"
+```
+
+- 构建产物：`dist/DFY_BlueWhale/`（`mod.json`、`DFY_BlueWhale.mjs`、`DFY_BlueWhale.dll`）→ 复制到 `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\Mods\DFY_BlueWhale\`。
+- 暂存目录：`dist/DFY.PavilionSetup/`（两套 `Art`、两枚图标、`install.request`、`helper.sha256`）→ 复制到 `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\ModsData\DFY.PavilionSetup\`。
+- 版本号三处一致：`mod.json` 的 `version`、`DFY_BlueWhale.mjs` 头部的 `Version:`、`source/Mod.cs` 的 `AssemblyVersion`（`0.2.0` 对应 `0.2.0.0`）。`build/versions.cjs` 在每次构建前核对。
+- 用户可见文本走 `Mod.Text(中文, English)`；`source/BayPaths.cs` 由仓库节点表生成，不手改。
+- 旧 `Installer/Setup.cs` 流程已同步新路径与 20 项 `payload.sha256`，但本机优先用上面的 `build/` 脚本；`0-CheckOnly.cmd` 等仅作旧流程保留。
+- 模组 ID `DFY_BlueWhale` 与合并后的版本号沿用 `0.2.0` 属本次适配约定，待仓库所有者确认（见交接说明）。
+
+## 本地适配：交通车站（2026-12-28）
+
+- 游戏版本：本机实测 **Cities: Skylines II 1.7.0f1**；模组以该版本 `Cities2_Data/Managed` 程序集编译。
+- 站体 `WhaleBayCity` 现按原版 **`TrainStation01`**（备选 `TrainStation03`）模板生成，保留原版 `TransportStation` 交通车站玩法；地块 40×40。
+- 轨道：由 `Network/tracks.csv` 生成 **18 条**内置轨网——L3 南北铁路 y=24（x=−52、−40、40、52）、L2 东西铁路 y=12（z=−44、−56、−106、−118）、B1 东西地铁 y=−12（z=120、108、56、44）、B2 南北地铁 y=−24（x=84、96、126、138）、L1 东西有轨电车 y=0.18（z=−75、−87，若本机能找到原版 Tram 轨网）。铁路用 `Twoway Train Track`，地铁用 `Twoway Subway Track`。
+- 停靠点：按 `cs2-mcp` 车站配方，岛式站台每侧一条股道一个停靠点——列车 `Integrated Passenger Train Stop`（距轨心 2.5 m、轨顶 −0.2 m）、地铁 `Integrated Subway Stop - Middle`（距轨心 1.5 m、轨顶 +1.0 m），并在每个停靠点 1.8 m 处放 `Pedestrian Spawn Location`。
+- 站台区：9 座岛式站台的 `Hangaround Area` 矩形（宽 9 m，高度 = 轨顶 +0.85 m，`m_ParentMesh` 0 保留层高），节点坐标为 `Network/tracks.csv` 停靠段起止；站内步道继续使用 `Network/walking_nodes.csv` / `walking_links.csv` 的 45 条原节点边（`ObjectSubLanes`），并在站前沿放 `Pedestrian Access Location`。
+- 景观：树木 `TreeCityRandom01`、灌木 `BushCityRandom01`、座椅 `GardenBench03`、路灯 `LightpolePark03`、售亭 `Kiosk01`、垃圾箱 `Trashbin01` 及其备选名——只在游戏原版 prefab 存在时放到 CSV 步行节点上；一个都不存在时跳过并记录。
+- 站体经济字段（本次决定）：建造费 **2,500,000**、维护费 **80,000**、经验值 **5,000**（`PlaceableObject` / `ServiceConsumption` 存在时设置）；吸引力/休闲效率仍不设置，站体不是旅游地标。
+- 运行时若缺原版模板、轨网、停靠点或站台区名称，会写 `ModsData\DFY.PavilionSetup\status.txt` 的 `SAVED`/`FAILED` 说明并把全部候选 prefab 名写入 `prefab-dump.txt`，便于继续适配。
+- 以上仅完成了编译与静态数据生成；游戏内导入、轨道连接、停靠与乘客换乘仍需实机检查。
 
 ## 当前安全测试说明
 
@@ -24,7 +57,7 @@ v0.2.0 仅建议运行 `0-CheckOnly.cmd`。该命令仅进行本机编译检查�
 
 | 属性 | 配置 |
 | --- | --- |
-| 内部名 | `DFY_BlueWhalePavilion` |
+| 内部名 | `BlueWhalePavilionPark` |
 | 类型 | 旅游地标，每城限建一座 |
 | 地块 / 总高 | 64 × 64 米 / 40 米 |
 | 屋顶雕像 | 高 32 米，抬头 8° |

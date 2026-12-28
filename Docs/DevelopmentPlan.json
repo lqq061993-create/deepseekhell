@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project": "DFY_BlueWhalePavilion",
+  "project": "BlueWhalePavilionPark",
   "baseline": {
     "commit": "b9183d263d70e41904a64d2a18cc006290a9febe",
     "version": "0.2.0",
@@ -140,7 +140,7 @@
       "summary": "真实程序集编译及版本兼容记录",
       "files": [
         "Installer/Setup.cs",
-        "Source/Pavilion.cs",
+        "source/Mod.cs",
         "Docs/QA/Compatibility.md",
         "payload.sha256"
       ],
@@ -175,7 +175,7 @@
       "environment": "windows_real_game_empty_editor",
       "summary": "一次性导入、安全模板与持久化",
       "files": [
-        "Source/Pavilion.cs",
+        "source/Mod.cs",
         "Tests/EditorContract.md",
         "Docs/QA/Editor.md"
       ],
@@ -215,7 +215,7 @@
       "environment": "windows_disposable_city",
       "summary": "地块、道路、游客、唯一性和存档实测",
       "files": [
-        "Source/Pavilion.cs",
+        "source/Mod.cs",
         "Docs/QA/Gameplay.md",
         "Docs/Verification.md"
       ],
@@ -252,7 +252,7 @@
       "environment": "blender_and_windows_editor",
       "summary": "材质、LOD、碰撞与景观优化",
       "files": [
-        "Art/DFY_BlueWhalePavilion/",
+        "Art/BlueWhalePavilionPark/",
         "Menu/",
         "Docs/QA/Visual.md",
         "Tests/preflight.py",
@@ -292,7 +292,7 @@
       "environment": "windows_disposable_city",
       "summary": "原生景观、夜间效果及旅游属性平衡",
       "files": [
-        "Source/Pavilion.cs",
+        "source/Mod.cs",
         "Docs/QA/Gameplay.md",
         "Docs/Verification.md"
       ],
@@ -328,7 +328,7 @@
       "summary": "版本同步、交付包、升级回滚和发布候选",
       "files": [
         "README.md",
-        "Source/Pavilion.cs",
+        "source/Mod.cs",
         "Installer/Setup.cs",
         "payload.sha256",
         "Docs/Verification.md",

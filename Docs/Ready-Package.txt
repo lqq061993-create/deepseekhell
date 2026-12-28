@@ -1,0 +1,67 @@
+「大肥鱼建筑」DFY_BlueWhale 可直接使用包（2026-12-28 19:02 版，资产于 18:58 重新导入）
+================================================================================
+
+【2026-12-28 20:14 车站网络重建，需要重导一次】
+- 已删除 built.ok 与旧 WhaleBayCity 导入文件；下次进入空白编辑器会自动按新网络重导 WhaleBayCity（公园复用已有导入文件）。
+- 新网络：BayPaths 合并同坐标节点后共 82 节点 / 93 边（walk 39、stairs 2、lift 21、platform 7、skywalk 21、crossing 3），
+  从 South 可到达全部 82 节点；旧 9 条合成跨层斜线已删除，改用表内实际楼梯/扶梯/天桥位置的 Invisible Pedestrian Path；
+  站台内节点与路径端点增加 Access 标记，装饰会避开 Access 位置。
+- 倒完 BUILT 后必须完全退出并重新启动游戏，再新放置。
+- 说明：本机游戏 prefab 目录没有独立的“扶梯/楼梯”物体资产（只有 Invisible Pedestrian Path 等走道网）；
+  垂直连接用走道网 + 模型自带的楼梯/电梯几何实现。
+
+本包是「重新导入后的成品」：直接复制文件即可在游戏中出现，不需要再进编辑器导入。
+  Mods/DFY_BlueWhale/           -> 复制到 ...\Cities Skylines II\Mods\DFY_BlueWhale\
+  ModsData/DFY.PavilionSetup/   -> 复制到 ...\Cities Skylines II\ModsData\DFY.PavilionSetup\
+  ImortedData/BlueWhalePavilionPark*、WhaleBayCity* -> 全部复制到 ...\Cities Skylines II\ImportedData\
+
+一、两个资产（资产名保持无主题单段名，不要加回 DFY_ 前缀）
+  1) BlueWhalePavilionPark —— 大肥鱼 · 蓝鲸幻想馆
+     模板 ChirperPark03，菜单组 LargeParks（大型公园），8×8 旅游地标。
+     贴图：LOD0 5 张 2048² + LOD1 5 张 512² + LOD2 5 张 512²（共 15 张；BaseColor/Normal/MaskMap/ControlMask/Emissive）。
+  2) WhaleBayCity —— 蓝色大肥鱼站 · 新春宫城
+     模板 TrainStation01，菜单组 TransportationTrain（火车/铁路交通），40×40（320m）；
+     造价 2,500,000 / 维护 80,000 / XP 5,000。
+     内置子网 67 条（18 条轨网 + 40 条表内人行边 + 9 条站台连接），子物件 77 个，区域 10 个
+     （9 个站台 Hangaround Area + 1 个地面 Walking Area x±150、z −155..160）。
+     贴图同公园：15 张（LOD0 2048² + LOD1/LOD2 512²）。
+
+二、为什么“直接复制就行”，以及与其他建筑模组的区别
+  - 其他建筑模组在 Paradox Mods 上以 .cok 包（ZIP 格式，内含 Prefab、Geometry、Surface、VT 贴图、loc、package.deps 等）
+    发布，由平台下载到 .cache\Mods\pdx_mods\<id>\；游戏启动时直接读取，所以订阅后无需编辑器。
+  - 本模组是本地代码模组（DLL）；城市游戏的官方转换器（FBX/PNG → prefab）只在编辑器内提供。第一次生成（或改动
+    FBX/贴图后重生成）必须借助编辑器跑一次；一旦生成，成品就落在 ImortedData，之后直接复制即用。
+  - 本包已带上生成好的 ImortedData 与 built.ok：把三个目录复制好后直接启动游戏即可，生成器看到 built.ok
+    不会再要求进入编辑器，也不会覆盖已导入资产。
+  - 如果之后改 Art 里的模型或贴图：删除 ModsData\DFY.PavilionSetup\built.ok 和对应 ImortedData 旧文件，进空白
+    编辑器让它自动重导一次，再把新的 ImortedData 保存/备份即可。
+
+三、本轮修复要点（2026-12-28 18:58 实机重导）
+  - 远景掉回纯蓝：LOD1/LOD2 贴图集已挂接，6 个 .Surface 全部 206 B； AssetPipeline.log 后缀告警 0 条，
+    15 张贴图/资产 Errors 0。PNG 缩放器的行复制缺陷已修（Buffer.copy 源区间），20 张 LOD 贴图逐像素自检通过。
+  - 车站步行连接：45 条表内边（过滤后 40 条）改为 Invisible Pedestrian Path 子网；9 个站台由 9 条边界到边界
+    的斜直连网接到地面 Walking Area；端点都在区域边界上并带 Access 标记。重复/零长边已去除；Access 由 72 个
+    去重为 26 个（仅站台端点、路径端点与街边入口）；7 处极端坡度改为 ≤19.5% 的可步行斜线（原 8m 降 23m 已消除）。
+  - 运行时资产校验：每套必须正好 3 个 FBX + 15 张贴图，且 LOD1/LOD2 各 5 张按名存在；不再接受只有 LOD0 的目录。
+
+四、使用/测试提示
+
+  【2026-12-28 19:47 追加：必须完全退出并重新启动游戏后再放置】
+  - 导入/修改预制件后，当前会话仍缓存模板地块（TrainStation01 为 25×14）与子网；直接在本会话放置会把
+    车站前沿判在 56m 而不是 160m，并被判为不临路。请先完全退出游戏、重新启动，再在新测试城市新放置。
+  - 生成器现在把 40×40 地块随模板克隆传进导入器（source/Mod.cs RunImporter），新导入不再出现 25×14 的初始地块。
+  - 当前已安装 DLL 54,272 字节（sha256 d5c7327873c14ed8…），payload.sha256 42 项已同步。
+  - 旧存档：资产名字自本日起未变（仍是 BlueWhalePavilionPark / WhaleBayCity），但旧版本放置的实例是旧内容
+    （无 LOD 贴图 / 旧子网）。请重新放置新实例或看新城市；不要依赖旧城市里已放的车站子网。
+  - 40×40 车站在原地前方需要至少约 40 格（320m）连续直路且平坦地面，否则视为无法放置；这是地块尺寸要求。
+  - 放置前请另存城市。带内置轨网的 40×40 车站较易触发游戏自身崩溃（allow_subnets 风险）。
+  - 贴图/远景、行人寻路与上下车行为在本包只完成导入与静态检查，尚未在实机做可玩性验收；需重新启动游戏后
+    用新实例实际观察。站台停靠点朝向已按轨道侧区分，但也需实机验证。
+
+五、已知待优化（gpt-6.3-astra 审查结论摘录）
+  - 车站几何偏重：LOD0 761,576 三角 / 2,027,999 顶点；LOD1 259,670 / 696,957；LOD2 39,981 / 103,835。
+    建议下一轮先简化 LOD2、LOD1（远景内部结构、不可见面、小构件），并实测帧时间。
+  - 生成器的“已有资产复用”仍是按名称复用，`Verify` 只做数组非空检查；若旧资产与新版同名不会自动升级。
+  - 旧存档里由模板复制的旧组件（若有）不自动迁移。
+  - 导入阶段全量 dump 50k prefab 仅调试用；导入完成后不会每帧扫描。
+  - 贴图理论规模：每套 90 MiB（无 mip）/120 MiB（含 mip），两套 180/240 MiB；属可接受范围，实际显存未采样。
