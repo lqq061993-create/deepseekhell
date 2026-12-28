@@ -1,6 +1,7 @@
 ﻿param([ValidateSet('check','install','status','restore')]$Action='check',
       [string]$ProfileRoot=(Join-Path $env:USERPROFILE 'AppData\LocalLow\Colossal Order\Cities Skylines II'))
 $ErrorActionPreference='Stop'
+Import-Module Microsoft.PowerShell.Utility -ErrorAction Stop
 $root=Split-Path $PSScriptRoot
 $ProfileRoot=[IO.Path]::GetFullPath($ProfileRoot)
 $target=Join-Path $ProfileRoot 'ImportedData'
@@ -10,7 +11,14 @@ function AssertIdle {
     if(Get-Process -Name Cities2 -ErrorAction SilentlyContinue){throw '请先退出游戏。'}
 }
 function Digest($path){
-    if(Test-Path -LiteralPath $path -PathType Leaf){return (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash}
+    if(Test-Path -LiteralPath $path -PathType Leaf){
+        $stream=[IO.File]::OpenRead($path)
+        try {
+            $sha=[Security.Cryptography.SHA256]::Create()
+            try {return [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-','')}
+            finally {$sha.Dispose()}
+        } finally {$stream.Dispose()}
+    }
     if(Test-Path -LiteralPath $path){throw "路径冲突 $path"}
     return ''
 }
