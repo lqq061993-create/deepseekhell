@@ -28,6 +28,7 @@
 - 无 Windows 真机证据时只可标记离线通过，不得伪造编译、导入、游玩或发布结果
 - 执行前读最新源码和 git 状态，保留用户改动，新建独立工作分支；申请执行后才改生产代码
 - 不引入联网服务；本地助手用于一次性生成，最终资产允许移除助手后继续使用
+- v0.2.0 及修复前仅做 check-only；禁止在缺少空白工作区验证与显式新触发的助手上安装后启动编辑器。
 - 每次改动哈希覆盖的文件后，按真实字节重新生成清单；新增 C# 文件必须同步编译输入、payload 校验和预检。
 - 证据级别：离线几何与逻辑 → Windows 临时目录夹具 → 正式程序集编译 → 实际编辑器 → 测试城市运行 → 发布候选。不得以低层证据冒充高层。
 - 无真机时可继续独立离线任务，遇到实机硬门槛标 blocked，列明需要的游戏版本、DLL 或测试机，不得改安全条件绕过。
@@ -102,21 +103,20 @@ JSON 含 ID、依赖、预定文件、顺序步骤、可执行命令、验收、
 
 文件：`Installer/Setup.cs`、`Source/Pavilion.cs`、`Docs/QA/Compatibility.md`、`payload.sha256`。
 
-- [ ] 只读检查目标游戏构建号、实际 Game.dll 哈希和 MVID、所需程序集及编译器
+- [ ] 只读记录 Locate 实际选中的 Managed/Game.dll 的游戏构建号、SHA-256、MVID（读取程序集元数据，不启动游戏）及编译器
 - [ ] 从干净候选运行 0-CheckOnly.cmd；保留 CS 错误编号并修复实际失败
-- [ ] 通过后，在专用测试配置运行 1-Install.cmd；记录最终 DLL 哈希及源提交，核对本机 profile 与运行日志关联
+- [ ] 仅编译验收：在临时产物被清理前记录候选助手 DLL SHA-256、源提交、编译器和引用的 Game.dll；不运行 install，不启动编辑器，不以旧 receipt 证明新构建
 - [ ] 记录逐项验收证据和实际测试结果；按任务提交。
 
 验收：
 - 真实 Game.dll 编译退出 0
 - check-only 不写 Mods/ModsData
-- 候选 helper 哈希可对应安装文件
+- 候选 helper SHA-256 与本次真实 Game.dll 编译结果绑定；Mods/ModsData 不产生新文件
 - 不存在陌生签名猜测或静默失败
 
 命令：
 - `cmd /c Installer\Launch.cmd check`
-- `cmd /c Installer\Launch.cmd install`
-- `cmd /c Installer\Launch.cmd status`
+
 
 阻塞：无实际 Windows 游戏目录或许可，停止该门槛并返回具体缺项。
 
@@ -126,19 +126,23 @@ JSON 含 ID、依赖、预定文件、顺序步骤、可执行命令、验收、
 
 文件：`Source/Pavilion.cs`、`Tests/EditorContract.md`、`Docs/QA/Editor.md`。
 
-- [ ] 先记录空白编辑器状态和已存在同名资产；只有明确人工触发/可验证空白工作区才调用 Begin
+- [ ] 先实现并离线验证双重防护：必须同时识别空白独立编辑器工作区和当次明确人工触发才调用 Begin；既有地图、未知工作区、旧触发一律禁止调用导入器
+- [ ] 添加三项门槛夹具：既有地图+有效 pending => 0 次导入、0 次资产写；空白测试项目+新触发 => 仅 1 次；后续多次更新或陈旧 receipt => 0 次额外导入。先通过后才允许部署并启动助手
 - [ ] 在实际程序集确认 AssetImportPanel.ImportAssets 的完整可接受签名、模板引用独立性与保存 API；未知签名失败关闭
 - [ ] 测试同名、关闭编辑器、缺模板、共享组件、失败重试；保留原版模板快照及原资产
-- [ ] 运行 STAGED→WAIT_EDITOR→IMPORTING→CONFIGURING→SAVED→BUILT，记录实际资源路径（仅本地）和 receipt 校验
+- [ ] 防护及同一候选的真实程序集复检通过后，才在用户授权的隔离测试配置中 install；空白编辑器内运行 STAGED→WAIT_EDITOR→IMPORTING→CONFIGURING→SAVED→BUILT，记录资源路径（仅本地）和 receipt 校验
 - [ ] 记录逐项验收证据和实际测试结果；按任务提交。
 
 验收：
+- 现有/未知项目零写入；空白新触发一次导入、重复触发不得重入；未通过此门槛禁止安装启动助手
 - 只产生1个目标预制件
 - 不修改 donor 或未知同名对象
 - 同名/部分导入可诊断且不自动覆盖
 - 重启后本地预制件可读
 
-命令：
+命令（前两项仅在防护写入并通过夹具后运行）：
+- `cmd /c Installer\Launch.cmd check`
+- `cmd /c Installer\Launch.cmd install`
 - `cmd /c Installer\Launch.cmd status`
 
 阻塞：导入失败保留证据及部分文件，停止，未经确认不删除。
@@ -174,7 +178,7 @@ JSON 含 ID、依赖、预定文件、顺序步骤、可执行命令、验收、
 文件：`Art/DFY_BlueWhalePavilion/`、`Menu/`、`Docs/QA/Visual.md`、`Tests/preflight.py`、`payload.sha256`。
 
 - [ ] 保留 v0.2.0 原始 FBX/材质及候选源工程，确认可编辑源与该版本匹配；不使用早期方案替换
-- [ ] 按同视角对比面部、髪束、馆名、发光、地面、LOD 切换；以实际游戏导入结果确定贴图通道、碰撞与透明材质
+- [ ] 按相同镜头对比用户此前指出的面部相似度、发束质感（近景及中景）、馆名、发光、地面和 LOD 切换；以实际导入结果确定贴图通道、碰撞与透明材质
 - [ ] 优先处理已证实的跳变、闪烁、破面；中性法线不冒充烘焙细节，按收益决定升级
 - [ ] 记录同测试城与镜头下帧耗时、模型/贴图指标，重跑离线及实机关键门槛
 - [ ] 记录逐项验收证据和实际测试结果；按任务提交。
