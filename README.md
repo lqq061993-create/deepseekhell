@@ -56,3 +56,11 @@
 | FAILED | 查看 `progress.txt` 的错误信息，以及游戏 `Logs` 中的 `AssetPipeline.log` 和 `Editor.log`。若编译阶段失败，保留安装器显示的 CS 编号。 |
 
 详细检查见 [验收记录与复测项目](Docs/Verification.md)。
+
+## 下一步开发（AI 执行入口）
+
+- [分阶段开发方案及验收门槛](NEXT.md)
+- [机器可读任务清单（JSON）](Docs/DevelopmentPlan.json)
+- [AI 开发约束与交接](AGENTS.md)
+
+当前优先完成 P0 安全安装与兼容验证；离线通过不代表游戏可用。

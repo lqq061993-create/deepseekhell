@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "project": "DFY_BlueWhalePavilion",
+  "baseline": {
+    "commit": "b9183d263d70e41904a64d2a18cc006290a9febe",
+    "version": "0.2.0",
+    "evidence": "offline_asset_validation_only",
+    "repo": "lqq061993-create/deepsek"
+  },
+  "target_milestones": [
+    "0.2.1 本机可验证测试版",
+    "0.3.0 编辑器与游戏验收版",
+    "0.4.0 视觉、性能与安装体验优化版",
+    "1.0.0 正式发布候选（须独立授权）"
+  ],
+  "next_task_id": "P0-01",
+  "status_values": [
+    "todo",
+    "in_progress",
+    "blocked",
+    "passed",
+    "failed"
+  ],
+  "global_constraints": [
+    "保留原有资产 ID、8×8 地块、64×64m、40m 总高、+Z 正面、32m 角色与原形象",
+    "不得自动删除、覆盖未知同名资产或原版模板、游戏安装与存档",
+    "不得将游戏程序集、绝对用户路径、存档、未脱敏日志、凭据提交到仓库",
+    "无 Windows 真机证据时只可标记离线通过，不得伪造编译、导入、游玩或发布结果",
+    "执行前读最新源码和 git 状态，保留用户改动，新建独立工作分支；申请执行后才改生产代码",
+    "不引入联网服务；本地助手用于一次性生成，最终资产允许移除助手后继续使用"
+  ],
+  "evidence_fields": [
+    "task_id",
+    "candidate_commit",
+    "timestamp_utc",
+    "environment",
+    "game_version",
+    "game_mvid",
+    "game_sha256",
+    "helper_sha256",
+    "payload_sha256",
+    "evidence_level",
+    "command_or_manual_action",
+    "exit_code",
+    "observations",
+    "status",
+    "blocker"
+  ],
+  "tasks": [
+    {
+      "id": "P0-01",
+      "milestone": "0.2.1",
+      "priority": "P0",
+      "status": "todo",
+      "dependencies": [],
+      "environment": "cloud_or_windows",
+      "summary": "冻结基线、离线可重复验证与版本证据",
+      "files": [
+        "Tests/preflight.py",
+        "payload.sha256",
+        "Docs/Verification.md",
+        "Docs/QA/"
+      ],
+      "steps": [
+        "记录当前 HEAD、工作树与现有用户改动；运行 python3 Tests/preflight.py",
+        "保存脱敏结果；逐项确认 FBX、贴图、图标、路径及 10 项哈希",
+        "在临时副本修改任一受校验字节，确认失败且原文件不变",
+        "新增或整理只读 QA 记录模板，区分基线与候选"
+      ],
+      "acceptance": [
+        "原版预检退出 0",
+        "故意损坏副本退出非零",
+        "不改生产素材且记录 SHA"
+      ],
+      "evidence_level": "offline",
+      "on_blocked": "记录缺失依赖；不可声称通过",
+      "commands": [
+        "git status --short",
+        "git rev-parse HEAD",
+        "python3 Tests/preflight.py",
+        "git diff --check"
+      ],
+      "command_notes": "真实环境命令只在用户已授权的测试配置执行，非命令步骤需人工操作及证据。"
+    },
+    {
+      "id": "P0-02",
+      "milestone": "0.2.1",
+      "priority": "P0",
+      "status": "todo",
+      "dependencies": [
+        "P0-01"
+      ],
+      "environment": "windows_temp_profile_and_cloud_unit_tests",
+      "summary": "安全安装、故障恢复与身份校验",
+      "files": [
+        "Installer/Setup.cs",
+        "Installer/Launch.cmd",
+        "0-CheckOnly.cmd",
+        "1-Install.cmd",
+        "2-Status.cmd",
+        "3-RemoveHelper.cmd",
+        "Tests/InstallerSafety.ps1",
+        "Docs/Verification.md"
+      ],
+      "steps": [
+        "先写临时目录回归，使用模拟编译产物，禁止触碰实际用户目录",
+        "提取纯路径、状态分类和哈希校验逻辑；明确用户数据目录参数仅用于临时测试或显式指定",
+        "在 Stage 两段目录写入及恢复路径加入逐次状态记录、校验及原子提交/回滚；每次实际替换前重新检查游戏关闭",
+        "按当前真实命令帮助、源文件布局、签名验证执行测试"
+      ],
+      "acceptance": [
+        "初次、重试、损坏清单、外部文件、编译失败、退出中途、游戏运行、不同版本均有回归",
+        "重复安装不覆盖旧资产，移除只删除哈希匹配助手 DLL",
+        "失败输出含阶段和稳定错误码，旧文件及备份不丢失"
+      ],
+      "evidence_level": "offline_and_windows_fixture",
+      "on_blocked": "无 Windows 时可跑纯逻辑回归，Windows 真实命令标 blocked",
+      "commands": [
+        "powershell -NoProfile -File Tests/InstallerSafety.ps1",
+        "python3 Tests/preflight.py"
+      ],
+      "command_notes": "InstallerSafety.ps1 为本任务预定新增；先实现临时目录测试再运行。"
+    },
+    {
+      "id": "P0-03",
+      "milestone": "0.2.1",
+      "priority": "P0",
+      "status": "todo",
+      "dependencies": [
+        "P0-01",
+        "P0-02"
+      ],
+      "environment": "windows_real_game_install",
+      "summary": "真实程序集编译及版本兼容记录",
+      "files": [
+        "Installer/Setup.cs",
+        "Source/Pavilion.cs",
+        "Docs/QA/Compatibility.md",
+        "payload.sha256"
+      ],
+      "steps": [
+        "只读检查目标游戏构建号、实际 Game.dll 哈希和 MVID、所需程序集及编译器",
+        "从干净候选运行 0-CheckOnly.cmd；保留 CS 错误编号并修复实际失败",
+        "通过后，在专用测试配置运行 1-Install.cmd；记录最终 DLL 哈希及源提交，核对本机 profile 与运行日志关联"
+      ],
+      "acceptance": [
+        "真实 Game.dll 编译退出 0",
+        "check-only 不写 Mods/ModsData",
+        "候选 helper 哈希可对应安装文件",
+        "不存在陌生签名猜测或静默失败"
+      ],
+      "evidence_level": "official_game_assembly",
+      "on_blocked": "无实际 Windows 游戏目录或许可，停止该门槛并返回具体缺项",
+      "commands": [
+        "cmd /c Installer\\Launch.cmd check",
+        "cmd /c Installer\\Launch.cmd install",
+        "cmd /c Installer\\Launch.cmd status"
+      ],
+      "command_notes": "真实环境命令只在用户已授权的测试配置执行，非命令步骤需人工操作及证据。"
+    },
+    {
+      "id": "P1-01",
+      "milestone": "0.3.0",
+      "priority": "P0",
+      "status": "todo",
+      "dependencies": [
+        "P0-03"
+      ],
+      "environment": "windows_real_game_empty_editor",
+      "summary": "一次性导入、安全模板与持久化",
+      "files": [
+        "Source/Pavilion.cs",
+        "Tests/EditorContract.md",
+        "Docs/QA/Editor.md"
+      ],
+      "steps": [
+        "先记录空白编辑器状态和已存在同名资产；只有明确人工触发/可验证空白工作区才调用 Begin",
+        "在实际程序集确认 AssetImportPanel.ImportAssets 的完整可接受签名、模板引用独立性与保存 API；未知签名失败关闭",
+        "测试同名、关闭编辑器、缺模板、共享组件、失败重试；保留原版模板快照及原资产",
+        "运行 STAGED→WAIT_EDITOR→IMPORTING→CONFIGURING→SAVED→BUILT，记录实际资源路径（仅本地）和 receipt 校验"
+      ],
+      "acceptance": [
+        "只产生1个目标预制件",
+        "不修改 donor 或未知同名对象",
+        "同名/部分导入可诊断且不自动覆盖",
+        "重启后本地预制件可读"
+      ],
+      "evidence_level": "game_editor",
+      "on_blocked": "导入失败保留证据及部分文件，停止，未经确认不删除",
+      "commands": [
+        "cmd /c Installer\\Launch.cmd status"
+      ],
+      "command_notes": "真实环境命令只在用户已授权的测试配置执行，非命令步骤需人工操作及证据。"
+    },
+    {
+      "id": "P1-02",
+      "milestone": "0.3.0",
+      "priority": "P0",
+      "status": "todo",
+      "dependencies": [
+        "P1-01"
+      ],
+      "environment": "windows_disposable_city",
+      "summary": "地块、道路、游客、唯一性和存档实测",
+      "files": [
+        "Source/Pavilion.cs",
+        "Docs/QA/Gameplay.md",
+        "Docs/Verification.md"
+      ],
+      "steps": [
+        "建立原版景点阳性对照，再在同一配置独立测试城市放置新资产",
+        "测 8×8、+Z、地坪、菜单三语言、成本及维护字段、限建1座、道路有效性；观察四段人行道连接",
+        "运转模拟并记录实际访客进入/离开与目的地证据，对照原版；若对照也无客流标 inconclusive",
+        "另存、重启；游戏关闭后使用 3-RemoveHelper.cmd；验证同一资产仍加载及测试存档无引用丢失"
+      ],
+      "acceptance": [
+        "PLACED 只算道路回读，不代替访客测试",
+        "至少一次现场访客证据或明确未通过/不可判定",
+        "原版模板不变，第二座受限",
+        "助手移除并重载仍可用"
+      ],
+      "evidence_level": "gameplay",
+      "on_blocked": "只有真实可复现证据才改兼容代码，保留测试存档",
+      "commands": [
+        "cmd /c Installer\\Launch.cmd status",
+        "cmd /c Installer\\Launch.cmd remove"
+      ],
+      "command_notes": "真实环境命令只在用户已授权的测试配置执行，非命令步骤需人工操作及证据。"
+    },
+    {
+      "id": "P2-01",
+      "milestone": "0.4.0",
+      "priority": "P1",
+      "status": "todo",
+      "dependencies": [
+        "P1-02"
+      ],
+      "environment": "blender_and_windows_editor",
+      "summary": "材质、LOD、碰撞与景观优化",
+      "files": [
+        "Art/DFY_BlueWhalePavilion/",
+        "Menu/",
+        "Docs/QA/Visual.md",
+        "Tests/preflight.py",
+        "payload.sha256"
+      ],
+      "steps": [
+        "保留 v0.2.0 原始 FBX/材质及候选源工程，确认可编辑源与该版本匹配；不使用早期方案替换",
+        "按同视角对比面部、髪束、馆名、发光、地面、LOD 切换；以实际游戏导入结果确定贴图通道、碰撞与透明材质",
+        "优先处理已证实的跳变、闪烁、破面；中性法线不冒充烘焙细节，按收益决定升级",
+        "记录同测试城与镜头下帧耗时、模型/贴图指标，重跑离线及实机关键门槛"
+      ],
+      "acceptance": [
+        "原形象不退化且占地不改变",
+        "LOD0≤60000、LOD1≤18000、LOD2≤500 三角面（超预算须论证）",
+        "5张2048 RGBA 图集与512图标完整",
+        "离线预检通过且游戏画面无明显回归"
+      ],
+      "evidence_level": "offline_and_gameplay",
+      "on_blocked": "缺匹配 Blender 母版或实机时保留现有资源，记录缺项",
+      "commands": [
+        "python3 Tests/preflight.py",
+        "git diff --check"
+      ],
+      "command_notes": "真实环境命令只在用户已授权的测试配置执行，非命令步骤需人工操作及证据。"
+    },
+    {
+      "id": "P2-02",
+      "milestone": "0.4.0",
+      "priority": "P1",
+      "status": "todo",
+      "dependencies": [
+        "P1-02"
+      ],
+      "environment": "windows_disposable_city",
+      "summary": "原生景观、夜间效果及旅游属性平衡",
+      "files": [
+        "Source/Pavilion.cs",
+        "Docs/QA/Gameplay.md",
+        "Docs/Verification.md"
+      ],
+      "steps": [
+        "保持现有静态场景，先比较真实游客量与原版同类资产、费用、预算、昼夜观感",
+        "逐个验证可选原版树木/灯光/喷泉组件，无 DLC 或外部依赖时优先，未支持则保留静态",
+        "基于实际游戏模拟逐项调吸引力/费用/休闲效率并复测，不承诺固定游客量"
+      ],
+      "acceptance": [
+        "无其他资产依赖缺失",
+        "至少原地标可正常使用；可选效果失败不阻断核心",
+        "参数改动有对照及理由"
+      ],
+      "evidence_level": "gameplay",
+      "on_blocked": "无法证明收益时不改变基线",
+      "commands": [
+        "python3 Tests/preflight.py"
+      ],
+      "command_notes": "真实环境命令只在用户已授权的测试配置执行，非命令步骤需人工操作及证据。"
+    },
+    {
+      "id": "P3-01",
+      "milestone": "1.0.0-rc.1",
+      "priority": "P1",
+      "status": "todo",
+      "dependencies": [
+        "P2-01",
+        "P2-02"
+      ],
+      "environment": "cloud_and_windows",
+      "summary": "版本同步、交付包、升级回滚和发布候选",
+      "files": [
+        "README.md",
+        "Source/Pavilion.cs",
+        "Installer/Setup.cs",
+        "payload.sha256",
+        "Docs/Verification.md",
+        "CHANGELOG.md",
+        "Docs/QA/Release.md"
+      ],
+      "steps": [
+        "明确版本与兼容矩阵、统一程序集版本/安装标记/文档；旧 receipt 不得冒充新版本成功",
+        "生成全新临时包，不含游戏 DLL 或私有数据；重建 payload.sha256 并逐一校验，保存完整候选 ZIP SHA256",
+        "旧版与新版本地资产并存/升级控制；现有存档副本重载通过后才标候选可用",
+        "生成中文更新说明、已知问题、实测矩阵、回退手册；等用户独立批准发布"
+      ],
+      "acceptance": [
+        "此前实机门槛有同候选证据",
+        "ZIP 与仓库内容/版本一致，旧资产保护通过",
+        "不自动发布 Paradox Mods，不自动推其他仓库"
+      ],
+      "evidence_level": "release_candidate",
+      "on_blocked": "任一功能证据缺失则保持待测试，不能标 1.0 正式",
+      "commands": [
+        "python3 Tests/preflight.py",
+        "git diff --check"
+      ],
+      "command_notes": "真实环境命令只在用户已授权的测试配置执行，非命令步骤需人工操作及证据。"
+    }
+  ],
+  "release_authorized": false,
+  "execution_policy": {
+    "ordered_by": "dependencies",
+    "gate_status": "passed",
+    "skip_blocked": false,
+    "record_path": "Docs/QA/status.json",
+    "claim_levels": [
+      "offline",
+      "windows_fixture",
+      "official_game_assembly",
+      "game_editor",
+      "gameplay",
+      "release_candidate"
+    ],
+    "unsafe_actions": "require_explicit_owner_approval"
+  }
+}
