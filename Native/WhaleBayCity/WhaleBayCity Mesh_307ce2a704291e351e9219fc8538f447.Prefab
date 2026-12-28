@@ -83,21 +83,21 @@
         "$type": "9|Colossal.Mathematics.Bounds3, Colossal.Mathematics",
         "min": {
             "$type": "10|Unity.Mathematics.float3, Unity.Mathematics",
-            "x": -160,
-            "y": 0,
-            "z": -160
+            "x": -200.0,
+            "y": 0.0,
+            "z": -304.0
         },
         "max": {
             "$type": 10,
-            "x": 160,
-            "y": 117.213524,
-            "z": 160
+            "x": 200.0,
+            "y": 154.45994567871094,
+            "z": 304.0
         }
     },
-    "m_SurfaceArea": 1319911.13,
-    "m_IndexCount": 2284728,
+    "m_SurfaceArea": 1791244.0,
+    "m_IndexCount": 2395146,
     "m_IndexCountLODOverride": 0,
-    "m_VertexCount": 2027999,
+    "m_VertexCount": 2395146,
     "m_MeshCount": 1,
     "m_IsImpostor": false,
     "m_ManualVTRequired": false

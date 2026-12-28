@@ -2,8 +2,8 @@
   "id": "DFY_BlueWhale",
   "displayName": "大肥鱼建筑",
   "author": "lqq061993-create",
-  "version": "0.2.0",
-  "description": "一个模组内含两座本地建筑：8×8 旅游地标「大肥鱼 · 蓝鲸幻想馆」与 40×40 交通车站「蓝色大肥鱼站 · 新春宫城」。车站沿用原版 TrainStation01 模板，按仓库轨道表配置铁路/地铁轨道、岛式站台停靠点与站台候车区，站内步道按站体节点表生成，树木、灌木、座椅、路灯等景观使用游戏自带资产。本机已用游戏 1.7.0f1 程序集编译检查通过，游戏内导入与运行尚未实测。 / One mod with two local buildings: the 8×8 tourism landmark Dafeiyu · Blue Whale Pavilion and the 40×40 transport station Blue Whale Bay Station · Spring Palace City. The station uses the vanilla TrainStation01 template, built-in train and subway tracks from the repository track table, island platform stops and hangaround areas, station paths from the node table, and native game trees, bushes, benches and lamps. Compiled locally against the game 1.7.0f1 assemblies; in-game import and operation are not yet tested.",
+  "version": "0.3.0",
+  "description": "蓝鲸幻想馆与新春宫城车站。玩家请用原生资产安装包，本 DLL 仅供开发者导入模型。",
   "isCodeMod": true,
   "dependencies": []
 }
