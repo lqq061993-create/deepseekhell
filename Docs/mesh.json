@@ -1,0 +1,63 @@
+{
+  "WhaleBayCity_LOD2": {
+    "triangles": 61837,
+    "bounds_m": [
+      400.0,
+      608.0,
+      154.4597625732422
+    ]
+  },
+  "WhaleBayCity_LOD1": {
+    "triangles": 290572,
+    "bounds_m": [
+      400.0,
+      608.0,
+      154.45989990234375
+    ]
+  },
+  "WhaleBayCity": {
+    "triangles": 798382,
+    "bounds_m": [
+      400.0,
+      608.0,
+      154.45994567871094
+    ]
+  },
+  "assembly": {
+    "01 • Mascot": 30500,
+    "00 • Concourse ground": 652,
+    "02 • Halo and reflecting pool": 3044,
+    "09 • Avenue signs": 140,
+    "03 • West parking": 27438,
+    "04 • West bus terminal": 20748,
+    "05 • Metro entries": 24252,
+    "B1 • Metro lifts upper": 632,
+    "B2 • Metro lifts lower": 632,
+    "07 • Covered transfers": 20708,
+    "B1 • Underground": 472,
+    "B1 • Guide rails": 8144,
+    "B2 • Underground": 524,
+    "B2 • Guide rails": 8144,
+    "10 • Vermilion main hall": 62672,
+    "11 • Jade cloud portal": 8298,
+    "12 • East and west pavilions": 149516,
+    "13 • Jade skybridges": 28920,
+    "14 • Imperial rear palace compound": 65244,
+    "15 • Western pagoda compound": 40864,
+    "16 • Eastern pavilion compound": 61088,
+    "20 • Clock portal": 3670,
+    "17 • Jade vault ribs": 12092,
+    "Crystal • Glass sheets": 2372,
+    "18 • Rail canopy ribs": 6556,
+    "L1 • Structure": 22,
+    "L1 • Guide rails": 4912,
+    "L2 • Structure": 4080,
+    "L2 • Guide rails": 19648,
+    "21 • Moon garden": 13786,
+    "22 • Vermilion garden cloisters": 76396,
+    "23 • Garden promenades": 16,
+    "25 • Crystal bridge frames": 6328,
+    "26 • Escalators": 73944,
+    "29 • Gallery transfer towers": 480
+  }
+}
