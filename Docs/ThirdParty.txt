@@ -22,3 +22,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Station model source and original atlas inputs
+https://github.com/lqq061993-create/Deepseek/tree/0487ca2217a4dbd9b94f7c62c12dad0732eeffb6/Source
+Modified station generator, architecture, export and rendering scripts. Game prop references refer to the installed game. No game assemblies are included.

@@ -1,1 +1,20 @@
-{"base":"e2eeffb18d929ea88749db37ca8f203a70f493f4","clean_start":true,"original_preflight":"FAILED: station height","corrected_baseline":"PASS: 6 FBX, 30 textures, 2 icons, 42 hashes","tamper_test":"rejected","game_test":"not run"}
+{
+  "base": "e2eeffb18d929ea88749db37ca8f203a70f493f4",
+  "clean_start": true,
+  "original_preflight": "FAILED: station height",
+  "corrected_baseline": "PASS: 6 FBX, 30 textures, 2 icons, 42 hashes",
+  "tamper_test": "rejected",
+  "game_test": "not run",
+  "version": "0.3.0",
+  "preflight": "pass",
+  "install_sandbox": "pass",
+  "upgrade_restore": "pass",
+  "compiled": "1.7.0f1",
+  "reimport_blender": "pass",
+  "native_static": {
+    "nodes": 146,
+    "edges": 169,
+    "platforms": 9,
+    "stops": 18
+  }
+}

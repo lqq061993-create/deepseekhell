@@ -1,48 +1,39 @@
-# 蓝鲸幻想馆 v0.2.0 验收记录
+# 0.3.0 离线验收
 
-## 离线检查
+基线为 deepseekhell 的 e2eeffb。目标环境为 Windows 下的《都市：天际线 II》1.7.0f1。未启动游戏，未操作城市。
 
-使用 Blender 4.3.2 逐份回读 FBX，检查全局单位、原始坐标、材质、几何及贴图坐标。通过 Python 3 的独立读取程序复核 FBX 7.4 二进制结构。图标和预览均由近景 FBX 渲染。
+## 验收记录
 
-| 文件 | 三角面 | 原始顶点包围盒，厘米，Y 向上 | 零面积三角面 / UV |
-| --- | ---: | --- | --- |
-| DFY_BlueWhalePavilion.fbx | 57,474 | 6,400 × 4,000 × 6,400 | 0 / 0 |
-| DFY_BlueWhalePavilion_LOD1.fbx | 17,165 | 6,400 × 4,000 × 6,400 | 0 / 0 |
-| DFY_BlueWhalePavilion_LOD2.fbx | 487 | 6,400 × 4,000 × 6,400 | 0 / 0 |
+- Blender 4.3.2 回读 6 个 FBX。车站三档为 798382、290572、61837 个三角面，宽 400 米、深 608 米、高 154.46 米。幻想馆三档为 50634、16301、487 个三角面，宽深各 64 米。移除了原先合并在幻想馆模型中的 12 组树池和车站的程序化树木。GLB 回读 35 个网格，带独立半透明玻璃和参考轨道。
+- 三档车站模型沿 8 条铁路、2 条电车轨迹逐三角面检查，轨心两侧各 1.7 米、轨面以上 0.1 至 5 米无建筑网格侵入。地下轨道由游戏生成。接线高度见 Ready-Package.txt。
+- 原步道包含平面长度为零的竖向边。新布局按站台和连廊重建，取消横跨水池的整块可步行区。169 条步道使用连续的节点编号，146 个节点从正门可达。9 个候车区分别包含两个停靠点以及至少一个步道节点和接入标记。14 组主换乘扶梯和两座塔楼内的折返梯只表达高差和行走方向。
+- 车站原生 Geometry 由 Blender 导出的顶点和索引重新编码，逐数据流解码核对。幻想馆近中景同时过滤 FBX 和游戏索引。原生包沿用旧版内容标识，检查了 58 个资源及其 58 个 CID 文件。新装、重复安装、未知文件拒绝、旧版副本升级与恢复均在隔离目录运行。
+- 仍需在测试城市核对菜单、地块上限、临路提示、材质与夜景、站台寻路、实际运行线路和重载。请分别检查两座建筑。公交区和停车区为景观，未新增可运营线路。若已有旧版存档，先另存，勿直接覆盖原存档。
 
-- 三档网格共用原点和材质名称。基础色包含脸部、头发渐变及馆名。法线图为中性法线。UV 在色板上有意复用。
-- 图集、图标格式和 PNG 分块完整性通过检查。按 FBX 实际坐标测量地块为 64 × 64 米。原始草案曾使用米坐标，本版本将厘米缩放烘焙进顶点。
-- 以游戏地块正面为 +Z，入口在 (0, 32)，分叉点在 (0, 12.7)，主门在 (0, 9.2)。横向支路至 (±15, 12.7)。中轴在两池之间，支路避开了水池平面包围范围。该检查不模拟路网。
-- 使用 ANTLR 4.13.2 和 grammars-v4 的 C# 语法解析器检查了安装器与游戏端源码。当前验证环境为 Linux，未执行 Windows 批处理、游戏程序集类型检查或编辑器导入。
+## 开发者复核
 
-从项目根目录运行 `python Tests/preflight.py` 即可重做离线模型、路径和完整性检查。Windows 下 `0-CheckOnly.cmd` 只在临时目录中尝试编译，不安装模组。手动修改打包输入后须重新生成 `payload.sha256`，保持源码为 UTF-8、LF 换行。
+使用 Python 3.12、NumPy、Blender 4.3.2、Node 24、meshoptimizer 1.3.0 及 .NET 8。首先保留一份干净工作副本。重建会改写配置、模型及清单。仅检查请直接使用下方最后一组命令。
 
-## 游戏内仍待复测
+~~~powershell
+$env:PYTHONUTF8='1'
+$env:NATIVE_TMP=(New-Item -ItemType Directory -Force dist/streams).FullName
+npm install --no-save --ignore-scripts meshoptimizer@1.3.0
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P SourceModel/export.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P SourceModel/render.py
+py build/geometry.py $env:NATIVE_TMP
+node build/geometry.mjs $env:NATIVE_TMP
+py build/layout.py
+node build/gen-baypaths.cjs
+py build/manifest.py
+~~~
 
-| 项目 | 通过条件 |
-| --- | --- |
-| 本机编译 | 记录游戏构建号。编译无错误，生成器记录实际 Game.dll 的 MVID。 |
-| 空白编辑器 | 只生成一个独立地标。图标、贴图和三档模型完整。原模板未改变。 |
-| 重启游戏 | 进入测试城市可找到地标，价格正确，8 × 8 地块和菜单项未重复。 |
-| 放置与路网 | 可沿街放置，正门朝外。地坪不漂浮，没有持续断路提示。 |
-| 游客 | 在已有旅游需求和交通的测试城市运行模拟，检查来访者目的地和进出口。仅有道路引用不足以确认到访。 |
-| 唯一性 | 已建一座后，无法在同一城市放置第二座。 |
-| 外观 | 近看脸部及馆名无杂色。拉远观察模型切换，夜间观察灯带、窗户和水池。 |
-| 持久化 | 测试存档另存后重启。移除助手，保留本地生成资产，再次加载，确认没有丢失引用。 |
+保留 Native 目录作为网格文件头、材质、图标和本地化模板。以上重建适用于当前图集和游戏版本。更换图集或游戏格式时需要重新导入。编辑器助手只供开发，仍会在检测到导入请求时尝试触发导入，请勿将 dist 中的 DLL 装进日常游戏目录。
 
-## 参考资料
-
-- [Paradox 与 Colossal Order 的建筑导入流程](https://www.paradoxinteractive.com/games/cities-skylines-ii/news/adding-custom-assets)
-- [AssetImportPanel 接口资料](https://ps1ke.github.io/Cities-Skylines-2-Modding-Guide/Game/UI/Editor/AssetImportPanel/)
-- [CS2 MCP 的资产导入实测与单位说明](https://github.com/nachocheesedog/cs2-mcp/blob/main/docs/ASSET_PIPELINE.md)
-- [CS2 MCP 的编辑器导入和本地化接口示例](https://github.com/nachocheesedog/cs2-mcp/blob/main/mod/AssetImport.cs)
-- [Placemaker 对公园和地标数值的整理](https://github.com/jackwrichards/placemaker/blob/master/docs/PARK-STATS.md)
-
-参考实现的许可见 [第三方许可](ThirdParty.txt)。本项目不包含游戏 DLL、原版建筑网格、外部模组服务或监听端口。
-
-## 本地合并编译检查（2026-12-28）
-
-- 模组 `DFY_BlueWhale` 版本 `0.2.0`：`mod.json` / `DFY_BlueWhale.mjs` / `source/Mod.cs` 的 `AssemblyVersion("0.2.0.0")` 三处一致（`build/versions.cjs` 核对通过）。
-- `build/build.sh` 与 `build/build.ps1` 均在本机以 Roslyn `csc` + `Cities2_Data/Managed` 全部程序集实际编译通过，产出 `dist/DFY_BlueWhale/DFY_BlueWhale.dll`（36,864 字节）；编译前修复了旧接口 `builtin` → 本机程序集实际的 `isBuiltin`（4 处）。
-- 合并后 `source/Mod.cs` 一次编辑器流程先后生成 `DFY_BlueWhalePavilion`（8×8 旅游地标）与 `DFY_WhaleBay`（40×40 站体模型）；站体步道由 `Network/walking_nodes.csv` 与 `walking_links.csv` 生成 45 条子步道（`source/BayPaths.cs`，83 个原始节点）。站体未包含原生交通网络、站点与寻路组件。
-- 以上只证明本机编译与离线结构检查；编辑器导入、两座建筑的重启载入、放置、游客、存档重载仍未实测。
+~~~powershell
+py Tests/preflight.py
+py Tests/native.py
+node Tests/station_walk_check.cjs
+node Tests/station_road_check.cjs
+pwsh -NoProfile -File Tests/InstallerSafety.ps1
+./build/build.ps1 -GamePath '<游戏安装目录>'
+~~~
