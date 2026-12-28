@@ -4,3 +4,6 @@
 *.cmd text eol=crlf
 *.sha256 text eol=lf
 Native/** -text
+*.blend -text
+*.glb -text
+*.npz -text
