@@ -1,9 +1,7 @@
 @echo off
 setlocal DisableDelayedExpansion
 chcp 65001 >nul
-pushd "%~dp0" || exit /b 2
-call "Installer\Launch.cmd" status
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Installer\Native.ps1" -Action status
 set "result=%errorlevel%"
-popd
 pause
 exit /b %result%
