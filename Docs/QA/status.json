@@ -4,7 +4,15 @@
   "original_preflight": "FAILED: station height",
   "corrected_baseline": "PASS: 6 FBX, 30 textures, 2 icons, 42 hashes",
   "tamper_test": "rejected",
-  "game_test": "not run",
+  "game_test": {
+    "游戏": "1.7.0f1",
+    "首次加载": "旧版 0.2.0 DLL 仍被加载，两项资产各注册两次，车站用地错误地显示为 40×40 格。",
+    "修订后": "备份改为 .dfybak，重启后两项资产各注册一次，车站用地 50×76 格。",
+    "道路": "600 米直路建成，自动临路放置车站被游戏校验拒绝，原因待查。",
+    "列车停靠": "未验证",
+    "乘客换乘": "未验证",
+    "修订后恢复测试": "待运行"
+  },
   "version": "0.3.0",
   "preflight": "pass",
   "install_sandbox": "pass",

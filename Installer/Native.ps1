@@ -34,7 +34,7 @@ function UndoChanges {
     foreach($row in $plan.files){
         if(!$known.ContainsKey($row.path)){throw '备份路径无效'}
         $path=Join-Path $ProfileRoot $row.path
-        $saved=Join-Path $backup $row.path
+        $saved=Join-Path $backup ($row.path+".dfybak")
         CheckPath $path
         CheckPath $saved
         $now=Digest $path
@@ -44,7 +44,7 @@ function UndoChanges {
     foreach($row in $plan.files){
         AssertIdle
         $path=Join-Path $ProfileRoot $row.path
-        if($row.before){Copy-Item -LiteralPath (Join-Path $backup $row.path) -Destination $path -Force}
+        if($row.before){Copy-Item -LiteralPath (Join-Path $backup ($row.path+".dfybak")) -Destination $path -Force}
         elseif(Test-Path -LiteralPath $path){Remove-Item -LiteralPath $path}
         if((Digest $path) -ne $row.before){throw "恢复失败 $path"}
     }
@@ -94,7 +94,7 @@ $backup=Join-Path $state $id
 New-Item -ItemType Directory -Force -Path $backup|Out-Null
 foreach($row in $changes){
     if(!$row.before){continue}
-    $saved=Join-Path $backup $row.path
+    $saved=Join-Path $backup ($row.path+".dfybak")
     New-Item -ItemType Directory -Path (Split-Path $saved) -Force|Out-Null
     Copy-Item -LiteralPath (Join-Path $ProfileRoot $row.path) -Destination $saved
     if((Digest $saved) -ne $row.before){throw "备份失败 $saved"}
