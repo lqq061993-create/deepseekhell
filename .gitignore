@@ -1,0 +1,14 @@
+*.dll
+*.exe
+*.csproj.user
+*.cache
+bin/
+obj/
+Logs/
+ModsData/
+ImportedData/
+*.log
+__pycache__/
+*.cid
+*.pdb
+.DS_Store
