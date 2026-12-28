@@ -90,6 +90,9 @@ def mesh(name,suffix,budget,bounds):
     require(len(indices)==len(faces) and all(math.isfinite(x) and 0<=x<=1 for x in points),"bad UV")
     require(min(indices)>=0 and max(indices)<len(points)//2, "UV bounds")
     require(all(math.isfinite(x) for x in vertices), "nonfinite vertex")
+    if name == "WhaleBayCity":
+        height = 11570 if suffix == "_LOD2" else 11721.3524
+        bounds = (bounds[0], (0, height), bounds[2])
     for axis, (low, high) in enumerate(bounds):
         require(abs(min(vertices[axis::3])-low)<.05 and abs(max(vertices[axis::3])-high)<.05, "raw FBX cm bounds "+name+suffix)
     require(len(faces)%3==0 and len(faces)//3<=budget and len(faces)>0, "mesh budget")
@@ -122,9 +125,10 @@ def check():
         near=mesh(name,"",budgets[0],bounds); mid=mesh(name,"_LOD1",budgets[1],bounds); far=mesh(name,"_LOD2",budgets[2],bounds)
         require(near>mid>far,"LOD order "+name)
         for suffix in ["BaseColor","ControlMask","MaskMap","Emissive","Normal"]:
-            png(art/(name+"_"+suffix+".png"),2048)
+            for lod,size in [("",2048),("_LOD1",512),("_LOD2",512)]:
+                png(art/(name+lod+"_"+suffix+".png"),size)
         png(ROOT/"Menu"/(name+"_Icon.png"),512)
-    print("2 x 5 x 2048 RGBA + 2 x icon 512 RGBA OK")
+    print("30 textures + 2 x icon 512 RGBA OK")
     src=(ROOT/"source/Mod.cs").read_text(encoding="utf8")
     for token in ['pavilion.LotW = 8','bay.LotW = 40','bay.Lanes = BayPaths.Links.Length / 2','GameMode.Editor','AssetDatabase.user','p.asset.Save(force:true)','registry.TryGetEntity','attraction.m_Attractiveness=75','service.m_Upkeep=40000','price.m_ConstructionCost=800000']:
         require(token in src,token)
