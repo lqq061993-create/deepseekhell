@@ -1,8 +1,9 @@
 param([string]$ProfileRoot=(Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())))
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot
+$engine=if($PSVersionTable.PSEdition -eq 'Core'){Join-Path $PSHOME 'pwsh'}else{Join-Path $PSHOME 'powershell.exe'}
 function RunInstall([string]$action,[bool]$success=$true){
-    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$root\Installer\Native.ps1" -Action $action -ProfileRoot $ProfileRoot
+    & $engine -NoProfile -ExecutionPolicy Bypass -File "$root/Installer/Native.ps1" -Action $action -ProfileRoot $ProfileRoot
     if (($LASTEXITCODE -eq 0) -ne $success) {throw "unexpected result $action"}
 }
 if(Test-Path $ProfileRoot){throw "Use a new empty test path"}

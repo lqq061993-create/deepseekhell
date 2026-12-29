@@ -43,10 +43,14 @@ else try {
     if (j.m_AccessType !== 0) fail('saved prefab access type is not Front(0)');
     else ok('saved prefab access type = Front');
     const meshes = j.m_Meshes.$rcontent;
-    if (!meshes || meshes.length !== 1) fail('saved prefab has unexpected main mesh count');
-    else ok('saved prefab has one main mesh');
-    // Mesh prefab bounds: must fit inside lot*8 + 0.5m
-    const mf = fs.readdirSync(dir).filter(f => f.endsWith('.Prefab') && f.indexOf('Mesh') >= 0 && f.indexOf('LOD') < 0)[0];
+    // The three courtyard trees are separate meshes. Resolve the station by CID.
+    const mains = fs.readdirSync(dir).filter(f => /^WhaleBayCity Mesh_[a-f0-9]{32}\.Prefab$/.test(f));
+    if (mains.length !== 1) throw new Error('missing or duplicate station mesh');
+    const mf = mains[0];
+    const cid = 'CID:' + fs.readFileSync(dir + '/' + mf + '.cid', 'utf8').trim();
+    if (meshes.filter(m => m.m_Mesh === cid).length !== 1 || meshes[0].m_Mesh !== cid)
+      fail('expected exactly one station mesh at index 0');
+    else ok('saved prefab references the station mesh once at index 0');
     const ms = fs.readFileSync(dir + '/' + mf, 'utf8');
     const bounds=ms.slice(ms.indexOf('"m_Bounds"'));
     const values=[...bounds.matchAll(/"[xz]":\s*([-0-9.]+)/g)].map(m=>+m[1]);
