@@ -88,11 +88,40 @@ def girl():
  v[:,2]-=min(v[:,2]);v*=46/max(v[:,2]);v[:,2]+=4.3
  uv*=1632/2048;uv[:,:,1]+=1-1632/2048
  G.model(v,dat['f'],uv)
+ # Festive red-and-gold diamond '福' (Fu) plaque held securely in both hands, tilted slightly toward the entrance.
+ cx,cy,cz=-1.0,-9.8,19.8
+ D=5.6; thick=.55; tilt=.14
+ def dpt(dx,dz,dy=0):return (cx+dx,cy+dy-dz*tilt,cz+dz)
+ def diamond_plate(rad,dy0,dy1,mat):
+  f=[dpt(0,rad,dy0),dpt(rad,0,dy0),dpt(0,-rad,dy0),dpt(-rad,0,dy0)]
+  b=[dpt(0,rad,dy1),dpt(rad,0,dy1),dpt(0,-rad,dy1),dpt(-rad,0,dy1)]
+  face(f[::-1],mat);face(b,mat)
+  for i in range(4):quad(f[i-1],f[i],b[i],b[i-1],mat)
+ diamond_plate(D,-thick*.5,thick*.5,'goldtip')
+ diamond_plate(D*.91,-thick*.66,thick*.66,'lacquer')
+ diamond_plate(D*.83,-thick*.76,thick*.76,'wine')
+ # Upright square 'fu' calligraphy inset on both front & back of the diamond plaque.
+ s=D*.58
+ for side in (-1,1):
+  dy=side*(thick*.84)
+  p0=dpt(-s,-s,dy);p1=dpt(s,-s,dy);p2=dpt(s,s,dy);p3=dpt(-s,s,dy)
+  quad(p0,p1,p2,p3,'fu') if side<0 else quad(p1,p0,p3,p2,'fu')
+ # Support brackets anchored directly into her hands/forearms (zero air gap!) + twin golden silk tassels.
+ beam(dpt(-2.2,0,thick*.4),(-1.6,-6.5,19.2),.68,.68,'gold')
+ beam(dpt(2.2,0,thick*.4),(2.0,-6.5,19.2),.68,.68,'gold')
+ if not far:
+  tip=dpt(0,-D,0)
+  cone(tip[0],tip[1],tip[2]-.75,.42,.24,.82,'goldtip',8)
+  for sx in (-1,1):
+   tx=tip[0]+sx*.55;ty=tip[1]-.05
+   beam(tip,(tx,ty,tip[2]-1.4),.22,.22,'gold')
+   cone(tx,ty,tip[2]-3.2,.46,.16,1.85,'silk',8)
+   cone(tx,ty,tip[2]-1.55,.32,.32,.30,'goldtip',8)
 def plaza():
  group('00 • Concourse ground')
  # Ground level and the forecourt
- # Leave both ground-level track beds exposed, including at the lot edge.
- for lo,hi in [(-160,72),(92,448)]:box(0,(lo+hi)/2,0,400,hi-lo,.10,'stone',False)
+ # Leave ground-level tram (Y in [-72,-52]) and L1 bus transitway (Y in [180,196]) beds exposed.
+ for lo,hi in [(-160,72),(92,324),(340,448)]:box(0,(lo+hi)/2,0,400,hi-lo,.10,'stone',False)
  plan(0,-80,.11,102,160,'walk')
  for s in (-1,1):
   plan(s*46,-80,.12,18,160,'paver')
@@ -200,8 +229,7 @@ def carpark():
    for y in [-152,-35]:
     festival_post(x-5,y,5.8,False)
     festive_logo(x-5,y,4.85,3.5,3.6,'parking')
- # Two traditional entry bays span the existing drive aisles, never occupying a parking lane.
- for x in [-145,-123]:festival_gate(x,-152,20,6.3,'parking')
+ # Twin symmetric ceremonial entrance paifangs in symmetric_wings() frame the forecourt; keep drive aisles unobstructed.
  if not far:
   for j in range(5):
    y=-124+j*20
@@ -214,14 +242,14 @@ def carpark():
  # Red-gold courtyard boundary arcades and warm festival lanterns form a
  # traditional enclosure around the unchanged 112 parking stalls.
  for x in [-156.5,-111.5]:
-  plan(x,-91,.17,.72,121,'rosewood')
-  plan(x+.42,-91,.175,.22,121,'gold')
-  for cy in [-132,-94,-56]:
-   for yy in [cy-16,cy,cy+16]:
+  plan(x,-85,.17,.72,102,'rosewood')
+  plan(x+.42,-85,.175,.22,102,'gold')
+  for cy in [-118,-86,-54]:
+   for yy in [cy-14,cy,cy+14]:
     timber_column(x,yy,.16,5.0,.23,False)
     if near:lantern(x,yy,4.1,.73)
-   box(x,cy,5.12,3.54,37,.36,'rosewood')
-   linked_roof(x,cy,5.48,38.0,4.65,1.85,'NS',1.05)
+   box(x,cy,5.12,3.54,30,.36,'rosewood')
+   linked_roof(x,cy,5.48,31.0,4.65,1.85,'NS',1.05)
  group('04 • West bus terminal')
  plan(-83,-86,.133,47,144,'paver')
  for x in [-100,-88,-76,-64]:plan(x,-90,.15,7.6,139.99,'track')
@@ -253,23 +281,23 @@ def carpark():
     plan(x,y,.171,.32,4.2,'ivory')
     for u in [-1,1]:line((x,y+sg*2.12),(x+u*1.52,y+sg*.4),.3,.172,'ivory')
  group('04 • West bus terminal')
- # Low palace gate entrance at the original terminal footprint.
- box(-82,-7,.14,49,9,.64,'marble')
- box(-82,-4.15,.78,49,3.4,4.12,'wine')
- for i in range(11):
-  u=-105+i*4.6
+ # Low palace gate entrance strictly clear of X=-60 west forecourt escalator and 07 transfer roof.
+ box(-86,-7,.14,42,9,.64,'marble')
+ box(-86,-4.15,.78,42,3.4,4.12,'wine')
+ for i in range(9):
+  u=-105+i*4.75
   timber_column(u,-11.1,.78,4.6,.42,False)
-  if near and i%2==0:lantern(u-1.45,-11.6,3.7,.92)
- box(-82,-7,5.21,51,11.2,.55,'rosewood')
- linked_roof(-82,-7,5.76,52,13.5,3.35,'EW',1.9)
- festive_logo(-82,-13.65,5.45,16,2.18,'bus')
+  if near and i%2==0:lantern(u-1.2,-11.6,3.7,.92)
+ box(-86,-7,5.21,44,11.2,.55,'rosewood')
+ linked_roof(-86,-7,5.76,45,13.5,3.35,'EW',1.9)
+ festive_logo(-86,-13.65,5.45,16,2.18,'bus')
  if not far:
-  for x in [-95,-70]:
+  for x in [-97,-75]:
    festival_post(x,-14,7.5,True)
    festive_logo(x,-14.9,6.35,6.5,2.6,'festival')
 
 def metro():
- from architecture import linked_roof,pagoda_storey,lantern,timber_column,cloud
+ from architecture import linked_roof,pagoda_storey,lantern,timber_column,cloud,cloud_column
  group('05 • Metro entries')
  x=111;y=-82
  plan(x,y,.131,94,136,'stone')
@@ -286,14 +314,13 @@ def metro():
     for dx in [-10,10]:
      box(x+sg*21+dx,j,.15,10,9,.45,'marble',False);plan(x+sg*21+dx,j,.61,9.5,8.5,'grass')
    for j in [-128,-102,-82,-62,-40,-23]:
-    festival_post(x+sg*43,j,6.6)
- # A grand octagonal Chinese metro lantern pavilion replaces the blue drum.
+    festival_post(x+sg*40,j,6.6)
+ # Central octagonal metro landmark lantern pavilion.
  n=[32,16,12][lod]
  cone(x,y,.16,16,16,.51,'marble',n)
  cone(x,y,.67,13.4,13.4,.42,'cut',n)
  pagoda_storey(x,y,1.09,12.5,6.25,4.35,2.2)
  box(x,y,11.81,6.7,4.7,.48,'marble')
- # Recognisable gold M marker above the tiled station pavilion.
  box(x,y,12.29,7.1,1.1,6.7,'rosewood')
  for sg in [-1,1]:sign(x,y+sg*.57,15.6,6.65,6.4,'metro',pi if sg>0 else 0)
  festive_logo(x,y-13.12,4.85,11.2,2.56,'sub')
@@ -302,50 +329,111 @@ def metro():
    a=j*tau/8
    lantern(x+14.2*cos(a),y+14.2*sin(a),5.6,1.12)
   for sg in [-1,1]:festive_logo(x+sg*7.6,y-12.8,3.1,1.35,1.35,'fu')
+
+ # Four completely distinct standalone metro buildings, EACH with a real open portal doorway and visible sunken stairwell.
  for i,(u,v) in enumerate([(90,-114),(132,-114),(90,-50),(132,-50)]):
-  box(u,v,.19,11,18,1.05,'marble')
-  # Steps and the entry footprint remain in their prior aligned positions.
-  box(u,v+5.5,1.24,10.6,5.7,3.72,'wine')
-  for sg in [-1,1]:
-   box(u+sg*5.12,v+.4,1.24,.32,16.5,3.72,'rosewood')
-   for yy in [v-8.1,v-.7,v+8.15]:timber_column(u+sg*5.02,yy,1.24,4.12,.35,False)
-   if not far:
-    box(u+sg*4.2,v-10,.15,.53,5.3,1.56,'marble',False)
-    lantern(u+sg*4.15,v-8.7,4.48,.78)
-  box(u,v,5.36,11.85,18.7,.47,'rosewood')
-  # Four identifiable roof silhouettes around the central octagon.
+  # Open-front perimeter plinth leaving the central stairwell well unobstructed.
+  for sg in (-1,1):
+   box(u+sg*4.9,v,.16,2.8,19.2,.62,'marble',False)
+   box(u+sg*3.9,v+1.5,.78,.42,15.5,1.05,'cut',False)
+  box(u,v+8.6,.16,12.6,2.2,.62,'marble',False)
+  # Recessed dark stairwell floor & descending entrance steps inside the open doorway.
+  plan(u,v+1.2,.18,7.4,14.0,'obsidian')
+  if not far:
+   for step_i in range(7):
+    sy=v-6.2+step_i*1.65
+    sz=max(.19,.72-step_i*.085)
+    box(u,sy,.18,6.8,1.55,sz-.17,'paver',False)
+   for sg in (-1,1):
+    beam((u+sg*3.1,v-6.8,1.45),(u+sg*3.1,v+4.5,.92),.16,.16,'gold')
+  # Rear backdrop wall with transit info display (sized cleanly inside Building 2's curved barrel vault).
+  box(u,v+8.4,.78,8.8 if i==1 else 10.6,.9,4.0 if i==1 else 4.6,'wine' if i!=1 else 'navy')
+  if not far:sign(u,v+7.88,3.0 if i==1 else 3.2,6.8,2.0,'screen')
+
   if i==0:
-   linked_roof(u,v,5.83,20,14,3.38,'NS',1.88)
+   # Building 1: Vermilion Xieshan Moon-Gate Hall (朱红歇山月洞门楼) with true circular arch cutout.
+   for sg in (-1,1):
+    box(u+sg*5.3,v+1.0,.78,.85,15.2,4.85,'lacquer')
+    cloud_column(u+sg*5.2,v-7.4,.78,5.1,.52,'lacquer',True,'X',False)
+    # Front marble flank walls framing a true 6.3m circular moon-gate opening
+    box(u+sg*4.6,v-7.4,.78,2.2,1.1,5.0,'marble')
+   box(u,v-7.4,5.1,11.6,1.15,.95,'marble')
+   # Sculpted arch spandrels shaping the circular moon-gate portal opening (crown 5.10 meets lintel cleanly)
+   for k in range(6):
+    a0=pi*k/6;a1=pi*(k+1)/6
+    r_in=3.15; cz_m=1.95
+    x0=u+r_in*cos(a0); z0=cz_m+r_in*sin(a0)
+    x1=u+r_in*cos(a1); z1=cz_m+r_in*sin(a1)
+    quad((x0,v-7.96,z0),(x1,v-7.96,z1),(x1,v-7.96,5.12),(x0,v-7.96,5.12),'ivory')
+    quad((x1,v-6.84,z1),(x0,v-6.84,z0),(x0,v-6.84,5.12),(x1,v-6.84,5.12),'ivory')
+   box(u,v+.4,5.78,12.8,19.4,.58,'rosewood')
+   linked_roof(u,v+.4,6.36,21.5,15.6,3.8,'NS',2.1)
+   if not far:
+    for sg in (-1,1):lantern(u+sg*4.3,v-8.5,4.9,.86)
   elif i==1:
-   linked_roof(u,v,5.83,21,15,2.8,'NS',1.42)
-   box(u,v,8.18,7,11,1.85,'teal')
-   linked_roof(u,v,10,14,10,3.2,'NS',1.3)
+   # Building 2: Modern Whale-Fin Curved Glass Arch Pavilion (蓝白鲸鳍玻璃弧顶亭) with wide glazed archway.
+   for sg in (-1,1):
+    box(u+sg*5.6,v+.4,.78,.55,17.8,2.6,'pearl')
+    cloud_column(u+sg*5.5,v-8.2,.78,4.6,.46,'pearl',False,'X',False)
+    cloud_column(u+sg*5.5,v+8.2,.78,4.6,.46,'pearl',False,'X',False)
+   # Sweeping curved blue-glass barrel-arch vault (completely open front portal!)
+   n_arch=10 if not far else 6
+   for y_rib in np.linspace(v-8.6,v+8.6,6 if not far else 4):
+    for k in range(n_arch):
+     a0=pi*k/n_arch;a1=pi*(k+1)/n_arch
+     p0=(u+5.8*cos(a0),y_rib,3.2+4.8*sin(a0))
+     p1=(u+5.8*cos(a1),y_rib,3.2+4.8*sin(a1))
+     beam(p0,p1,.28,.34,'chrome' if y_rib>v-8.2 else 'cyber')
+   for k in range(n_arch):
+    a0=pi*k/n_arch;a1=pi*(k+1)/n_arch
+    q0=(u+5.75*cos(a0),v-8.6,3.2+4.75*sin(a0))
+    q1=(u+5.75*cos(a1),v-8.6,3.2+4.75*sin(a1))
+    q2=(u+5.75*cos(a1),v+8.6,3.2+4.75*sin(a1))
+    q3=(u+5.75*cos(a0),v+8.6,3.2+4.75*sin(a0))
+    panel(q0,q1,q2,q3)
+   # Sculpted whale-tail dorsal fin crest crowning the glass pavilion
+   beam((u,v-8.8,8.1),(u,v+8.8,9.6),.55,1.2,'cobalt')
+   beam((u,v-8.8,9.0),(u,v+8.8,10.5),.24,.32,'cyber')
   elif i==2:
-   linked_roof(u,v,5.83,19,19.6,4.5,'EW',2.1)
-   if not far:linked_roof(u,v-9.6,5.95,12,6,2.0,'EW',1.2)
+   # Building 3: Double-Eave Square Cloud-Ear Pavilion (重檐四角飞檐阁) open on 3 sides.
+   for sx in (-1,1):
+    for sy in (-1,1):
+     cloud_column(u+sx*5.2,v+sy*7.8,.78,5.4,.54,'lacquer',True,'XY',False)
+    box(u+sx*5.2,v+4.2,.78,.42,7.2,2.2,'rosewood')
+   box(u,v,6.05,12.8,19.0,.52,'rosewood')
+   linked_roof(u,v,6.57,21.0,15.8,2.9,'NS',1.55)
+   box(u,v,9.1,8.2,11.6,2.1,'teal')
+   for sx in (-1,1):
+    for sy in (-1,1):box(u+sx*3.9,v+sy*5.6,9.1,.34,.34,2.1,'gold')
+   linked_roof(u,v,11.2,15.2,11.6,3.5,'NS',1.55)
+   if not far:
+    for sg in (-1,1):lantern(u+sg*4.9,v-8.5,5.1,.84)
   else:
-   cone(u,v,5.83,11.9,6.5,1.7,'tiles',8)
-   cone(u,v,7.53,6.5,1,4.3,'tiles',8)
-   cone(u,v,11.83,1,.18,2.2,'gold',8)
+   # Building 4: Octagonal Glazed Spire Jade Pavilion (八角攒尖玉雕亭) with wide open front portico & grounded columns.
    for j in range(8):
-    a=j*pi/4
-    beam((u+11.9*cos(a),v+11.9*sin(a),5.88),(u+6.5*cos(a),v+6.5*sin(a),7.59),.22,.24,'gold')
-    beam((u+6.5*cos(a),v+6.5*sin(a),7.59),(u+cos(a),v+sin(a),11.88),.22,.24,'gold')
+    if j in (5,6):continue
+    a=j*pi/4+pi/8
+    px=u+7.8*cos(a);py=v+7.8*sin(a)
+    cloud_column(px,py,.16,5.92,.46,'jade' if j%2==0 else 'marble',True,'XY',False)
+   for sg in (-1,1):
+    cloud_column(u+sg*4.8,v-7.2,.78,5.30,.46,'jade',True,'X',False)
+   box(u,v-7.2,5.55,10.6,2.4,.55,'rosewood')
+   cone(u,v,6.0,12.2,6.8,1.9,'tiles',8)
+   cone(u,v,7.9,6.8,1.1,4.6,'tiles',8)
+   cone(u,v,12.5,1.1,.18,2.5,'gold',8)
+   if not far:
+    for j in range(8):
+     a=j*pi/4
+     beam((u+12.2*cos(a),v+12.2*sin(a),6.05),(u+6.8*cos(a),v+6.8*sin(a),7.95),.24,.26,'gold')
+     beam((u+6.8*cos(a),v+6.8*sin(a),7.95),(u+1.1*cos(a),v+1.1*sin(a),12.55),.24,.26,'gold')
+     lantern(u+10.5*cos(a),v+10.5*sin(a),5.2,.76)
+
   if not far:
-   for side in [-1,1]:box(u+side*5.14,v-8.21,1.24,.68,.64,4.54,('lacquer','teal','ivory','gold')[i])
+   festive_logo(u-1.1,v-9.6,5.55,7.0,1.78,'sub')
+   festive_logo(u+3.8,v-9.65,5.55,1.72,1.72,'m'+str(i))
+   festival_post(u+7.8,v-10.2,5.45,False)
+   festive_logo(u+7.8,v-10.2,4.75,3.3,3.2,'metro')
    box(u+(16 if u>111 else -16),v,.14,6.2,36,.035,'grass',False)
-  if not far:
-   for j in range(6):box(u,v-12.42+j*.64,.17,7.9,.65,.18*(j+1),'paver',False)
-   festive_logo(u-1,v-9.70,5.25,7,1.85,'sub')
-   festive_logo(u+3.9,v-9.76,5.25,1.73,1.74,'m'+str(i))
-   festival_post(u+7.3,v-10,5.45,False)
-   festive_logo(u+7.3,v-10,4.75,3.48,3.4,'metro')
-   box(u,v+3.0,1.24,8.0,.32,3.36,'rosewood')
-   sign(u,v+2.79,3.13,7,2.3,'screen')
-   if near:
-    festive_logo(u-4.05,v-8.72,2.85,1.04,1.22,'fu')
-    festive_logo(u+4.05,v-8.72,2.85,1.04,1.22,'spring')
-   bench(u+8,v)
  for u in [90,132]:
   for v in [-50,-114]:
    group('B1 • Metro lifts upper')
@@ -367,10 +455,10 @@ def lift(x,y,z,k,mat):
   for j in range(4,int(h),3):box(x,y,z+j,4.42,4.42,.15,'signal')
 def corridor(kind,c):
  # Local longitudinal coordinate along X, or along Y with right-handed rotation
- vertical=kind in ['L3','B2']
+ vertical=kind=='B2'
  z={'L2':12,'L3':24,'L1':0,'B1':-12,'B2':-24}[kind]
  under=z<0; elevated=z>=12
- mid,leng={'L2':(0,192),'L3':(64,176),'L1':(0,112),'B1':(92,128),'B2':(-80,144)}[kind]
+ mid,leng={'L2':(0,192),'L3':(0,192),'L1':(0,112),'B1':(92,128),'B2':(-80,144)}[kind]
  a=mid-leng/2;b=mid+leng/2
  title={'L2':'rail2','L3':'rail3','L1':'tram','B1':'sub','B2':'sub'}[kind]
  def pt(u,v,h=0):return (c-v,u,h+z) if vertical else (u,c+v,h+z)
@@ -381,23 +469,23 @@ def corridor(kind,c):
  basegroup=kind+' • '+('Underground' if under else 'Structure')
  group(basegroup)
  if elevated:
-  block(0,0,-1.8,(608 if vertical else 400),18,.98,'ice')
+  from architecture import cloud_column
+  slab_lo=-1.45 if kind=='L3' else -1.8
+  block(0,0,slab_lo,(608 if vertical else 400),18,.63 if kind=='L3' else .98,'ice')
   block(0,0,-.82,(608 if vertical else 400),17.6,.59,'track')
   for s in [-1,1]:
    block(0,s*8.95,-1.25,(608 if vertical else 400),.54,1.65,'gun')
    block(0,s*8.95,.4,(608 if vertical else 400),.61,.23,'gold')
    if not far:block(0,s*9.23,-.48,(608 if vertical else 400),.09,.17,'cyber')
-  # Crossings supported by vertical interchange cores, no piers through service tracks
-  for u in ([-148,-122,-94,-66,-38,-10,20,50,81,112,140] if vertical else [-148,-120,-92,-68,-46,-23,0,23,46,68,92,120,148]):
-   core=u in (50,81,112) if vertical else abs(u)==46
-   if not core:
-    block(u,0,.1-z,2.1,3.6,z-1.9,'marble',False)
-    if near:
-     block(u,0,.1-z,3.5,5,.74,'pearl',False)
-     for side in [-1,1]:
-      strut((u,side*1,-6.25),(u,side*7.78,-1.98),1.82,1.12,'pearl')
-      block(u,side*1.82,.83-z,.66,.12,z-5.9,'teal')
-   block(u,0,-2.61,2.5,16,.83,'ice')
+  # Horizontally staggered L2 & L3 corridors: BOTH rest directly on grounded cylindrical cloud-ear columns (Z=0.0)!
+  # Pier X positions strictly avoid the L2 concourse (X=+-38) and L3 concourse (X=+-60).
+  for u in [-156,-124,-92,-76,-22,0,22,76,92,124,156]:
+   px,py,_=pt(u,0,0)
+   cloud_column(px,py,.0,z+slab_lo,1.15,'marble',True,'X',False)
+   if near and abs(u)>44:
+    for side in [-1,1]:
+     strut((u,side*1.0,slab_lo-2.1),(u,side*7.6,slab_lo-.05),1.25,.85,'pearl')
+   block(u,0,slab_lo-.55,2.2,16,.55,'ice')
  if under:
   block(0,0,-1.18,(608 if vertical else 400),19,.93,'track')
   for s in [-1,1]:
@@ -437,19 +525,20 @@ def walks():
  group('07 • Covered transfers')
  for side in [-1,1]:
   west=side==-1
-  stop=59 if west else 115
+  stop=54 if west else 115
   span=stop-31
   x=side*(31+span/2)
-  plan(x,-16,.18,span,7.25,'pearl')
-  box(x,-16,4.67,span,7,.55,'rosewood',False)
-  linked_roof(x,-16,5.22,span+.3,8.4,2.58,'EW',1.1)
+  yw=-18.5
+  plan(x,yw,.18,span,7.25,'pearl')
+  box(x,yw,4.67,span,7,.55,'rosewood',False)
+  linked_roof(x,yw,5.22,span+.3,8.4,2.58,'EW',1.1)
   if near:
    for u in range(33,stop,8):
-    for i in [-1,1]:timber_column(u*side,-16+3*i,.14,4.56,.28,False)
-    if u%2:lantern(u*side,-16-2.6,3.6,.68)
-    plan(u*side,-16,5.05,.25,6.55,'gold')
-   plan(x,-16,.192,span,.3,'line')
-   festive_logo(37*side,-20.1,4.61,6.4,1.76,'bus' if west else 'sub')
+    for i in [-1,1]:timber_column(u*side,yw+3*i,.14,4.56,.28,False)
+    if u%2:lantern(u*side,yw-2.6,3.6,.68)
+    plan(u*side,yw,5.05,.25,6.55,'gold')
+   plan(x,yw,.192,span,.3,'line')
+   festive_logo(37*side,yw-4.1,4.61,6.4,1.76,'bus' if west else 'sub')
  if not far:
   # Crosswalks connect bus waiting islands with the transfer concourse
   for i in range(19):plan(-102+i*2.16,-28,.19,1.14,3.65,'pearl')
@@ -464,8 +553,11 @@ def walks():
    for s in [-1,1]:timber_column(111+s*3,y,.2,4.5,.31,False)
    if near:lantern(111-2.7,y,3.7,.73)
 
-# All new dimensions use metres in Blender (positive Y points toward the platforms).
-RAIL=(202,228,254,280)
+# Alternating horizontally staggered L2 (+12m) & L3 (+24m) rail islands, plus L1 bus / L2 highway at Y=188.
+RAIL_L2=(208,256)
+RAIL_L3=(232,280)
+RAIL=(208,232,256,280)
+ROAD_Y=188
 def transform(names,scale,delta):
  for name in names:
   m=meshes[name]
@@ -486,14 +578,15 @@ def panel(a,b,c,d):
  # Sample the tinted pane by coverage for the opaque game surface. Do not
  # stack this layer over actual glass in the editable scene.
  group('Coverage • tinted glazing')
- count=[24,8,3][lod]
+ count=[8,3,1][lod]
  for i in range(count):
   t=(i+.15)/count
   u=t+.135/count
   quad(mix(a,d,t),mix(b,c,t),mix(b,c,u),mix(a,d,u),'pane1')
  G=old
 
-def vault(y0,y1,width,eave,rise,count,label):
+def vault(y0,y1,width,eave,rise,count,label,col_ys=None):
+ from architecture import cloud_column
  group(label)
  n=[32,24,16][lod]
  def pt(i,y):
@@ -508,41 +601,234 @@ def vault(y0,y1,width,eave,rise,count,label):
     yy=y0+(y1-y0)*(j+1)/count
     panel(a,b,pt(i+1,yy),pt(i,yy))
     if near and j%3==0:beam(a,pt(i+1,yy),.14,.15,'ice')
-  if j%2==0:
+  if col_ys is None and j%2==0:
    for s in [-1,1]:
     if width==372 and j==8:continue
-    x=s*(width/2-3)
-    box(x,y,.1,2.4,2.4,eave-6,'marble')
-    for q in [-1,1]:beam((x,y,eave-14),(x+3*s,y+q*4,eave+2.7),1.5,1.42,'goldtip')
-    if not far:box(x,y-1.23,1,.43,.14,eave-9,'teal')
+    # Place vault columns at X=+-194.5 (strictly outside West L1 busway X=-184+-6.5 and inside boundary wall X=+-198!)
+    x=s*194.5
+    cloud_column(x,y,.0,eave-5.5,1.15,'marble',True,'Y',False)
+    for q in [-1,1]:beam((x,y,eave-11),(s*(width/2),y+q*3.5,eave+2.7),1.4,1.3,'goldtip')
+ if col_ys is not None:
+  for y in col_ys:
+   for s in [-1,1]:
+    x=s*194.5
+    cloud_column(x,y,.0,eave-5.5,1.10,'marble',True,'Y',False)
+    for q in [-1,1]:beam((x,y,eave-9.5),(s*(width/2),y+q*3.0,eave+2.7),1.3,1.2,'goldtip')
  for i in range(n+1):
   beam(pt(i,y0),pt(i,y1),.43,.44,'ice' if i%4 else 'goldtip')
  for i in [0,n]:
   a=pt(i,y0);b=pt(i,y1);beam(a,b,2.2,2.25,'gold')
   beam((a[0],y0,a[2]-1.2),(b[0],y1,b[2]-1.2),.84,.41,'cyber')
 
-def glasswalk(x,a,b,z=23):
+def glasswalk(x,a,b,z=23,piers=None,w=8.0,h_roof=5.5,open_ys=None,open_roof_range=None):
+ from architecture import cloud_column
  group('25 • Crystal bridge frames')
- w=9
- box(x,(a+b)/2,z-1.06,w,b-a,1.06,'marble')
+ slab_t=.52 if h_roof<4.5 else 1.06
+ box(x,(a+b)/2,z-slab_t,w,b-a,slab_t,'marble')
+ olist=open_ys if open_ys is not None else [-106,-62,-34,16,28,ROAD_Y-10,*RAIL]
  for s in (-1,1):
   u=x+s*w/2
-  for h,m in ((-.4,'gold'),(5.5,'chrome'),(5.81,'cyber')):
-   beam((u,a,z+h),(u,b,z+h),.25,.25,m)
-  for y in np.arange(a,b,8):
-   Y=min(y+8,b)
-   opening=any(y<Y0+3 and Y>Y0-3 for Y0 in [-106,-62,-34,16,28,*RAIL])
-   if opening:
-    panel((u,y,z+5.5),(u,Y,z+5.5),(x,Y,z+6.42),(x,y,z+6.42))
+  for h,m in ((-.32,'gold'),(h_roof,'chrome'),(h_roof+.28,'cyber')):
+   if open_roof_range and h>0:
+    r0,r1=open_roof_range
+    if a<r0:beam((u,a,z+h),(u,r0,z+h),.22,.22,m)
+    if b>r1:beam((u,r1,z+h),(u,b,z+h),.22,.22,m)
+   else:
+    beam((u,a,z+h),(u,b,z+h),.22,.22,m)
+  step=[8,16,32][lod]
+  for y in np.arange(a,b,step):
+   Y=min(y+step,b)
+   if open_roof_range and Y>open_roof_range[0] and y<open_roof_range[1]:
     continue
-   box(u,y,z,.22,.22,5.67,'chrome')
-   panel((u,y,z),(u,Y,z),(u,Y,z+5.4),(u,y,z+5.4))
-   panel((u,y,z+5.5),(u,Y,z+5.5),(x,Y,z+6.42),(x,y,z+6.42))
-   beam((u,y,z+5.5),(x,y,z+6.42),.22,.23,'ice')
- for y in [-105,-86,-37,-6,24,54,84,114,144,175,189,215,241,267]:
+   opening=any(y<Y0+3 and Y>Y0-3 for Y0 in olist)
+   if opening:
+    panel((u,y,z+h_roof),(u,Y,z+h_roof),(x,Y,z+h_roof+.75),(x,y,z+h_roof+.75))
+    continue
+   box(u,y,z,.20,.20,h_roof+.12,'chrome')
+   panel((u,y,z),(u,Y,z),(u,Y,z+h_roof-.1),(u,y,z+h_roof-.1))
+   panel((u,y,z+h_roof),(u,Y,z+h_roof),(x,Y,z+h_roof+.75),(x,y,z+h_roof+.75))
+   if not far:beam((u,y,z+h_roof),(x,y,z+h_roof+.75),.20,.20,'ice')
+ pier_list=piers if piers is not None else [-100.5,-86,-37,-6,21.5,56,86,114,134]
+ for y in pier_list:
+  if y<a-1 or y>b+1:continue
   for s in [-1,1]:
-   box(x+s*3.68,y,.1,.95,1.24,z-1.15,'marble')
-   beam((x+s*3.68,y,z-6),(x+s*3.68,y+4,z-1),.55,.64,'gold')
+   cloud_column(x+s*(w/2-.75),y,.0,z-slab_t,.48,'marble',False,'X',False)
+
+def glasswalk_ramp(x,y0,z0,y1,z1,w=8.0):
+ from architecture import cloud_column
+ group('25 • Crystal bridge frames')
+ beam((x,y0,z0-.53),(x,y1,z1-.53),w,1.06,'marble')
+ for s in (-1,1):
+  u=x+s*w/2
+  for h,m in ((-.36,'gold'),(5.5,'chrome'),(5.81,'cyber')):
+   beam((u,y0,z0+h),(u,y1,z1+h),.22,.22,m)
+  panel((u,y0,z0),(u,y1,z1),(u,y1,z1+5.4),(u,y0,z0+5.4))
+  panel((u,y0,z0+5.5),(u,y1,z1+5.5),(x,y1,z1+6.35),(x,y0,z0+6.35))
+  for t in (.25,.5,.75):
+   ym=y0+(y1-y0)*t;zm=z0+(z1-z0)*t
+   box(u,ym,zm,.20,.20,5.65,'chrome')
+   beam((u,ym,zm+5.5),(x,ym,zm+6.35),.20,.20,'ice')
+   cloud_column(x+s*(w/2-.75),ym,.0,zm-1.06,.48,'marble',False,'X',False)
+
+def elevated_roads():
+ # L2 (+12m) elevated bidirectional highway at Y=188 over L1 (0m) sheltered ground bus transitway at Y=188.
+ # All structural slabs stay strictly outside [0.01..5.0] (L1 bus) and [12.01..17.0] (L2 road) vehicle headroom.
+ from architecture import lantern,cloud_column
+ group('27 • L1 bus transitway and L2 elevated highway')
+ z=12
+ # L2 elevated highway deck soffit & balustrades (grounded on cylindrical cloud-ear piers)
+ box(0,ROAD_Y,z-1.55,400,17.6,.72,'marble')
+ box(0,ROAD_Y,z-1.78,400,14.8,.25,'ice')
+ for s in (-1,1):
+  yb=ROAD_Y+s*8.8
+  box(0,yb,z-.85,400,.52,1.95,'marble')
+  box(0,yb,z+1.10,400,.62,.22,'gold')
+  if not far:box(0,yb+s*.28,z+.25,400,.10,.18,'cyber')
+ # South-side L2 drop-off concourse terrace (Y=176.5..179.0) with canopy split cleanly around L2 concourse (|X| in [33.5..42.5])!
+ box(0,ROAD_Y-10.2,z-.42,312,2.8,.56,'pearl')
+ box(0,ROAD_Y-11.5,z+.14,312,.26,1.15,'rosewood')
+ box(0,ROAD_Y-11.5,z+1.29,312,.32,.16,'gold')
+ if not far:
+  for cx,cw in ((-99,114),(0,67),(99,114)):
+   box(cx,ROAD_Y-10.2,z+5.45,cw,3.4,.32,'rosewood')
+   box(cx,ROAD_Y-10.2,z+5.77,cw,3.6,.18,'goldtip')
+  for u in range(-150,151,18):
+   if 33<=abs(u)<=43:continue
+   box(u,ROAD_Y-11.3,z+.14,.34,.34,5.32,'lacquer')
+   if near:lantern(u,ROAD_Y-10.6,z+4.45,.66)
+ # Grounded cylindrical cloud-ear viaduct piers strictly outside L2 highway (16m), L1 bus (14m), and portal frames!
+ for u in [-156,-120,-84,-48,-16,16,48,84,120,156]:
+  for yp in (ROAD_Y-11.1,ROAD_Y+9.2):
+   cloud_column(u,yp,.0,z-1.55,.85,'marble',True,'X',False)
+ # Monumental east/west portal arch frames at X=+-195 for L1 bus + L2 highway (X-only ears: zero intrusion into road/rail!)
+ for sx in (-1,1):
+  px=sx*195
+  box(px,ROAD_Y,z+5.65,2.4,20.2,.95,'rosewood')
+  box(px,ROAD_Y,z+6.60,2.8,20.8,.38,'gold')
+  for s in (-1,1):
+   cloud_column(px,ROAD_Y+s*9.4,.0,z+5.65,.95,'marble',False,'X',False)
+ # West L1 Bus Connector sunken underpass parapet curbs (X=-184+-6.5, split strictly clear of tram Y in [-72, -52])
+ for s in (-1,1):
+  for yc,dy in ((-96,48),(-28,48)):
+   box(-184+s*6.5,yc,.10,.65,dy,.95,'marble',False)
+   box(-184+s*6.5,yc,1.05,.78,dy,.18,'gold',False)
+
+def palace_supports():
+ # Grounded imperial podiums and cylindrical cloud-ear colonnades under the 63.4m rear palace compounds (14/15/16),
+ # eliminating ALL floating overhangs (including 14's 70.22m rear pavilions!) while preserving tram, skywalks, and rear stairs.
+ from architecture import cloud_column
+ group('19 • Grounded palace podiums and cloud-ear colonnade')
+ # 1. Central rear palace (14: X in [-49.9, 49.8], Y in [-59.9, 20.5], Z_base = 63.42, rear pavilions Z_base = 70.22)
+ box(0,-19,61.6,98,80,1.82,'cut')
+ box(0,-19,61.2,99,81,.42,'gold')
+ # Stepped masonry sub-podiums closing the 6.80m gap under 14's two rear pavilions (Z=63.42 -> 70.22m)
+ for sg in (-1,1):
+  box(sg*25.63,2.3,63.42,34,28,6.80,'cut')
+  box(sg*25.63,2.3,69.82,34.8,28.8,.40,'gold')
+ # Grounded lower vermilion hall podium north of tram (Y in [-50, -4])
+ box(0,-27,.0,88,44,18.0,'wine',False)
+ box(0,-27,18.0,91,46,1.2,'marble',False)
+ box(0,-27,19.2,92,47,.38,'gold',False)
+ if not far:
+  for u in range(-38,39,12):
+   box(u,-49.2,1.8,4.2,.35,13.5,'window',False)
+ for x in (-46,-26,0,26,46):
+  for y in (-48,-27,-6):
+   cloud_column(x,y,19.2,42.4,1.45,'marble',True,'X',False)
+ # Perimeter full-height columns framing the rear staircase court (strictly outside stair flights & 30's columns!)
+ for sx in (-1,1):
+  cloud_column(sx*50.5,-2.0,.0,61.6,1.25,'marble',False,'X',False)
+  cloud_column(sx*50.5,22.0,.0,61.6,1.25,'marble',False,'X',False)
+  cloud_column(sx*20,21.0,.0,61.6,1.10,'marble',False,'X',False)
+
+ # 2. Western pagoda (15) & Eastern pavilion (16) rear compounds (|X| in [73..169], Y in [-95..-4], Z_base = 63.42)
+ for s in (-1,1):
+  cx=s*121
+  box(cx,-49,61.6,96,90,1.82,'cut')
+  box(cx,-49,61.2,97,91,.42,'gold')
+  # Grounded podium north of tram (Y in [-50, -6]; south of tram uses open full-height colonnade clear of 12!)
+  box(cx,-28,.0,90,44,18.0,'wine',False)
+  box(cx,-28,18.0,93,46,1.2,'marble',False)
+  box(cx,-28,19.2,94,47,.38,'gold',False)
+  # Grand high-span transfer beams bridging across the tram corridor (Y=-76..-48, Z=15.2..19.2, 10m clear above tram!)
+  for u in (78,106,134,164):
+   box(s*u,-62,15.2,3.4,28,4.0,'marble')
+   box(s*u,-62,14.8,3.8,28,.45,'gold')
+  # Single clean non-overlapping grid of grounded cylindrical cloud-ear columns (no duplicate +-75/+-167!)
+  for u in (78,106,134,164):
+   for y in (-92,-75):
+    cloud_column(s*u,y,.0,61.6,1.45,'marble',False,'X',False)
+   for y in (-48,-28,-6):
+    cloud_column(s*u,y,19.2,42.4,1.45,'marble',True,'X',False)
+
+def main_gate_paifang():
+ # Integrated Five-Bay Six-Column Vermilion & Gold Cloud-Ear Paifang at the main street entrance (X=0, Y=-296).
+ # Anchored directly into the front carved stone boundary walls at X=+-27.5, Y=-302 via solid stone return walls.
+ from architecture import linked_roof,lantern,cloud_column,cloud
+ group('28 • Symmetric wing cloisters and pavilions')
+ y0=-296.0
+ # Carved marble gateway threshold plinths & stone return walls linking flush into front boundary wall (X=+-28.5, Y=-302)
+ for s in (-1,1):
+  box(s*19.5,y0,.10,15.5,4.2,.95,'marble',False)
+  box(s*26,y0,.10,4.2,4.6,3.4,'cut',False)
+  box(s*27.5,-299.0,.10,1.6,6.0,3.25,'cut',False)
+  box(s*27.5,-299.0,3.35,2.0,6.2,.28,'marble',False)
+ # Six grounded cylindrical cloud-ear columns: central bay 18m wide (X=+-9), flanking bays +-16 & +-26
+ col_spec=[(9,12.2,1.05),(16,10.2,.88),(26,8.4,.82)]
+ for s in (-1,1):
+  for cx,ch,cr in col_spec:
+   cloud_column(s*cx,y0,.10,ch,cr,'lacquer',True,'X',True)
+ # Central grand lintel, plaque & ascending 5-bay glazed-tile roofs (central clear headroom > 10.2m!)
+ box(0,y0,11.6,19.8,2.2,1.15,'rosewood')
+ box(0,y0,12.75,20.2,2.4,.36,'gold')
+ festive_logo(0,y0-1.35,12.15,15.2,2.1,'plaque')
+ linked_roof(0,y0,13.1,23.5,8.2,3.6,'EW',2.1)
+ for s in (-1,1):
+  # Inner flanking bay beams & roofs (X=+-12.5)
+  box(s*12.5,y0,9.7,8.4,1.8,.88,'rosewood')
+  linked_roof(s*12.5,y0,10.6,10.2,6.8,2.5,'EW',1.45)
+  # Outer flanking bay beams & roofs (X=+-21) joining directly to the boundary wall piers at X=+-26
+  box(s*21.0,y0,8.0,11.2,1.6,.80,'rosewood')
+  linked_roof(s*21.0,y0,8.8,12.8,6.0,2.2,'EW',1.3)
+  if not far:
+   for lx in (9,16,25):lantern(s*lx,y0-1.55,8.8 if lx==9 else (7.6 if lx==16 else 6.4),.88)
+   cloud(s*9.8,y0-1.1,11.4,3.8,2.2,s,'gold')
+
+def symmetric_wings():
+ # Strictly axially symmetric outer architectural frame at X=+-166 (leaving West X=-184 clear for the L1 bus avenue!).
+ from architecture import linked_roof,pagoda_storey,lantern,cloud_column
+ group('28 • Symmetric wing cloisters and pavilions')
+ for s in (-1,1):
+  # 1. Mirrored outer forecourt cloisters at X=+-166, Y=-276..-172.
+  wx=s*166
+  box(wx,-224,.11,7.6,104,.22,'marble',False)
+  plan(wx,-224,.34,6.2,102,'paver')
+  linked_roof(wx,-224,5.55,106,9.4,2.8,'NS',1.55)
+  for y in range(-272,-174,16):
+   for d in (-1,1):
+    cloud_column(wx+d*3.0,y,.33,5.2,.32,'lacquer',False,'X',False)
+   if near and (y//16)%2==0:lantern(wx,y,4.25,.82)
+  # 2. Four symmetric corner octagonal belvedere pavilions at (+-166, -286) and (+-166, -162) — sleek & strictly clear of 03, 05 & 31!
+  for cy in (-286,-162):
+   n=[8,8,6][lod]
+   cone(wx,cy,.12,7.8,7.4,.65,'marble',n)
+   cone(wx,cy,.77,6.6,6.6,.28,'cut',n)
+   for j in range(8 if not far else 4):
+    a=j*tau/(8 if not far else 4)+pi/8
+    cloud_column(wx+5.6*cos(a),cy+5.6*sin(a),1.05,4.6,.34,'lacquer',False,'X',False)
+   cone(wx,cy,5.65,8.4,5.4,1.8,'tiles',n)
+   if not far:
+    cone(wx,cy,7.45,4.2,4.2,2.1,'teal',n)
+    cone(wx,cy,9.55,6.2,.9,3.0,'tiles',n)
+    cone(wx,cy,12.55,.9,.16,2.0,'gold',n)
+    for j in range(4):
+     a=j*tau/4+pi/4
+     lantern(wx+6.2*cos(a),cy+6.2*sin(a),4.6,.74)
+  # 3. Symmetric arrival avenue marble border strips & lantern plinths (X=+-46, Y=-286..-186).
+  for y in range(-286,-186,25):
+   box(s*46,y,.13,4.2,4.2,.38,'marble',False)
+   if not far:festival_post(s*46,y,6.8,True)
+ main_gate_paifang()
 
 def escalator(a,b):
  group('26 • Escalators')
@@ -577,7 +863,8 @@ def gallery(x,y,length,axis):
  box(x,y,.11,7 if ns else length,length if ns else 7,.16,'ivory',False)
  linked_roof(x,y,5.4,length+1,9,2.6,axis,1.55)
  for s in [-1,1]:
-  for u in np.linspace(-length/2+1,length/2-1,int(length/10)+1):
+  gstep=[12,18,36][lod]
+  for u in np.linspace(-length/2+1,length/2-1,max(2,int(length/gstep)+1)):
    X=x+(3*s if ns else u);Y=y+(u if ns else 3*s)
    box(X,Y,.26,.42,.42,5.25,'lacquer')
    if near:
@@ -599,13 +886,10 @@ def garden():
    arc(x,y,.46,0,9.7,'jade',36)
    cone(x,y,.49,5,3.6,.86,'cut',16)
    cone(x,y,1.35,3,0,5.7,'marble',8)
-  gallery(156*s,102,152,'NS')
-  gallery(s*121,1,54,'NS')
-  gallery(s*121,-90,32,'NS')
-  gallery(s*121,-37,26,'NS')
-  gallery(s*87,-107,64,'EW')
- for y in [28,103,178]:gallery(0,y,312,'EW')
- gallery(0,103,150,'NS')
+  gallery(156*s,96.5,138,'NS')
+  gallery(s*121,11,34,'NS')
+ for y in [28,103,165]:gallery(0,y,312,'EW')
+ gallery(0,96.5,138,'NS')
  group('23 • Garden promenades')
  for x in [-62,62]:
   plan(x,103,.19,5.6,150,'paver')
@@ -622,13 +906,12 @@ def palace_stair():
    box(s*x,y,z-.71,w+.08,d+.08,.16,'gold')
   landing(45,5.5,63.42,6,7)
   landing(45,11,23,6,16)
-  landing(51,16,23,6,6)
+  landing(52.25,16,23,8.5,6)
   landing(15,11,11.635,6,16)
-  box(s*45,19.5,.12,6,13,.15,'marble')
+  box(s*45,18.0,.12,6,10,.15,'marble')
+  from architecture import cloud_column
   for x,y,z in [(47,2,62.74),(47.4,18.65,22.32),(13,11,10.955)]:
-   box(s*x,y,.1,1.45,1.45,z-.1,'lacquer')
-   box(s*x,y,z-1.25,2.6,2.6,1.25,'gold')
-   box(s*x,y,.12,2.4,2.4,1.26,'marble')
+   cloud_column(s*x,y,.1,z-.1,.74,'lacquer',True,'X',False)
   def flight(start,end,y,top,base):
    a=s*start;b=s*end
    # Taper the final soffit into the garden landing without going below grade.
@@ -666,7 +949,8 @@ def palace_stair():
  for y in [3,19]:
   box(0,y,43.21,3,.22,1.22,'rosewood')
   box(0,y,44.43,3,.3,.14,'gold')
- for y in (6,16):box(0,y,.12,1.34,1.34,42.29,'marble')
+ from architecture import cloud_column
+ for y in (6,16):cloud_column(0,y,.12,42.29,.70,'marble',True,'X',False)
 
 # Intervals follow the parking gates, bus lanes, main doors, metro approaches,
 # tram and rail portals. They are measured in the Blender plan, in metres.
@@ -722,14 +1006,14 @@ def precinct():
       q=[pt(a-.13,0,3.04),pt(a+.13,0,3.04),pt(a,0,3.33)]
       face(q,'bronze');face(q[::-1],'bronze')
  for s in [-1,1]:
-  for lo,hi in [(-302,-74),(-50,21),(35,96),(110,171),(185,190),(292,302)]:
+  for lo,hi in [(-302,-74),(-50,21),(35,96),(110,171),(292,302)]:
    section(lo,hi,198*s,True)
- for lo,hi in [(-198,-155),(-113,-106),(-58,-18),(18,82),(98,124),(140,198)]:
+ for lo,hi in [(-198,-192),(-174,-156),(-138,-128),(-58,-28.5),(28.5,60),(84,96),(126,138),(156,174),(192,198)]:
   section(lo,hi,-302,False)
  for lo,hi in [(-198,-10),(10,198)]:section(lo,hi,302,False)
  group('32 • Stone flower baskets')
  for s in [-1,1]:
-  for x,y in [(s*165,v) for v in (38,54,70,86,118,134,150,166)]+[(s*v,19) for v in (74,96,138,154)]+[(s*v,185) for v in (20,39,75,94,114,134,154)]:
+  for x,y in [(s*165,v) for v in (38,54,70,86,118,134,150,162)]+[(s*v,19) for v in (74,96,138,154)]+[(s*v,157) for v in (20,39,75,94,114,134,154)]:
    cone(x,y,.13,1.38,1.94,.79,'cut',8)
    if not far:
     cone(x,y,.92,2,2,.17,'ivory',8)
@@ -748,46 +1032,63 @@ def build(level):
   if name.startswith('B2') and 'Guide rails' in name:transform([name],[1,1,1],[0,144,0])
  A.palace();A.polish()
  transform([n for n in meshes if n[:2] in ['10','11','12','13','14','15','16']],[1.165,1.1,1.4],[0,-144,0])
+ # Mount the grand marble clock & station plaque directly onto the main Vermilion Palace upper facade (ZERO standalone columns, strictly clear of 13 skybridges!).
  group('20 • Clock portal')
  A.imperial_clock()
- transform(['20 • Clock portal'],[1.12,1.12,1.12],[0,-125,27])
- for s in [-1,1]:
-  box(s*32,-159,.13,3.4,4.3,104,'marble')
-  box(s*32,-161.2,.17,1.14,.32,104,'gold')
-  for x in [19,81,120,154]:
-   for y in [-51,-24,-7]:
-    box(x*s,y,.12,3.9,4.4,63.33,'marble')
-    box(x*s,y,56.4,6,6,6.8,'gold')
- # Rear arcade joins six elevated courts. Keep mass over the tracks clear.
- box(0,-15,62.7,321,34,.72,'cut')
+ transform(['20 • Clock portal'],[.95,.95,.95],[0,-88.2,12])
+ # Solid carved masonry anchor bracket tying the integrated clock & plaque seamlessly into the main hall upper wall.
+ box(0,-114.5,76.5,36,12.0,11.5,'marble')
+ box(0,-114.5,87.5,26,12.0,12.0,'cut')
+ palace_supports()
  vault(-166,34,372,106,48,16,'17 • Jade vault ribs')
- vault(189,293,334,31,22,8,'18 • Rail canopy ribs')
+ vault(175,296,368,43,26,10,'18 • Rail canopy ribs',col_ys=[174,220,244,268,292])
  corridor('L1',-62)
- for y in RAIL:corridor('L2',y)
- garden();palace_stair();precinct()
+ # Alternating horizontally staggered L2 (+12m) & L3 (+24m) rail corridors
+ for y in RAIL_L2:corridor('L2',y)
+ for y in RAIL_L3:corridor('L3',y)
+ elevated_roads()
+ garden();palace_stair();precinct();symmetric_wings()
+ # Anti-clipping skywalks strictly inside the open |X| in [52..70] canyon, plus dedicated separate L2 (X=+-38) & L3 (X=+-60) concourses!
  for s in [-1,1]:
-  glasswalk(54*s,-106,284)
-  escalator((54*s,-152,.18),(54*s,-106,23))
-  escalator((4*s,-62,.33),(49.5*s,-62,23))
-  escalator((62*s,74,.24),(62*s,28,23))
-  box(60*s,26,22.4,10,5,.6,'marble')
-  for y in RAIL:escalator((28*s,y,12.87),(49.5*s,y,23))
-  escalator((66*s,-106,23),(63*s,-62,43.7))
-  escalator((63*s,-62,43.7),(66*s,-106,64.57))
+  # Main skywalk from palace canyon to garden (X=+-60, Z=23m; open-topped in transfer bay Y in [-106,-56]) + grounded ramp up to L3 concourse (Z=32m)
+  glasswalk(60*s,-106,134,23,piers=[-100.5,-86,-42,-6,21.5,56,86,114,134],w=8.0,h_roof=5.5,open_ys=[-106,-62,-34,16,28],open_roof_range=(-106,-56))
+  glasswalk_ramp(60*s,134,23,174,32,w=8.0)
+  # Dedicated L3 Glass Concourse (X=+-60, Z=32.0m, flush with 60*s ramp!) serving L3 staggered islands (Y=232, 280)
+  glasswalk(60*s,174,291.5,32,piers=[174.5,197.9,220,244,268,290.5],w=8.0,h_roof=5.5,open_ys=[178,*RAIL_L3])
+  # Dedicated L2 Glass Concourse (X=+-38, Z=17.6m, slab_t=0.52 -> soffit 17.08m > 17.0m!) serving L2 staggered islands (Y=208, 256)
+  glasswalk(38*s,174,267.5,17.6,piers=[174.5,197.9,220,244,266.5],w=7.0,h_roof=3.4,open_ys=[178,*RAIL_L2])
+  # Dedicated access escalator from Moon Garden up to L2 Glass Concourse (clears Y=165 cloister at Z=13.5m!)
+  escalator((38*s,136,.24),(38*s,174,17.6))
+  # Escalators cleanly aligned in open bays (zero clipping with 04 gate, 07 roof, or skywalk piers!)
+  escalator((60*s,-151.5,.18),(60*s,-108.5,23))
+  box(60*s,-107.2,22.4,8.0,4.5,.6,'marble')
+  escalator((4*s,-62,.33),(55.5*s,-62,23))
+  escalator((66.8*s,74,.24),(66.8*s,28,23))
+  box(64.5*s,26,22.4,7.5,5.0,.6,'marble')
+  # Dedicated L2 concourse -> L2 platforms (Y=208, 256)
+  for y in RAIL_L2:escalator((12*s,y,12.87),(34.5*s,y,17.6))
+  # Dedicated L3 concourse -> L3 platforms (Y=232, 280)
+  for y in RAIL_L3:escalator((24*s,y,24.87),(56.0*s,y,32.0))
+  # Side-by-side non-overlapping switchback escalators strictly inside open canyon (|X| in [54.75..65.25])
+  escalator((57.2*s,-103,23),(57.2*s,-62,43.7))
+  box(60*s,-59.5,43.1,10.8,5.8,.6,'marble')
+  escalator((62.8*s,-62,43.7),(62.8*s,-103,64.57))
   group('29 • Gallery transfer towers')
-  box(66*s,-70,63.99,6,72,.58,'marble')
+  box(60*s,-70,63.99,9.6,72,.58,'marble')
   for u in (-1,1):
-   beam((66*s+u*3,-106,65.6),(66*s+u*3,-34,65.6),.25,.25,'gold')
-   panel((66*s+u*3,-106,64.57),(66*s+u*3,-34,64.57),(66*s+u*3,-34,69),(66*s+u*3,-106,69))
-  panel((66*s-3,-106,69),(66*s+3,-106,69),(66*s+3,-34,69),(66*s-3,-34,69))
+   beam((60*s+u*4.6,-106,65.6),(60*s+u*4.6,-34,65.6),.25,.25,'gold')
+   panel((60*s+u*4.6,-106,64.57),(60*s+u*4.6,-34,64.57),(60*s+u*4.6,-34,69),(60*s+u*4.6,-106,69))
+  panel((60*s-4.6,-106,69),(60*s+4.6,-106,69),(60*s+4.6,-34,69),(60*s-4.6,-34,69))
   for y in [-106,-34]:
-   box(66*s,y,.14,6,7,64.9,'teal')
+   # Twin flanking portal columns strictly outside the X=+-60 skywalk & escalators (|X| = 54.8 & 65.2!)
+   for dx in (-5.2,5.2):
+    A.cloud_column(60*s+dx,y,.0,64.0,.80,'teal',False,'X',False)
    for z in [23,64]:
-    box(60*s,y,z-.53,15,6,.53,'marble')
-   box(66*s,y,64,65,6,.57,'marble')
-   for side in [-1,1]:beam((34*s,y+3*side,65.6),(98*s,y+3*side,65.6),.22,.28,'gold')
-   for u in [-1,1]:box(66*s+u*2.8,y-3.55,.18,.3,.36,64.9,'gold')
+    box(60*s,y,z-.53,12.2,6,.53,'marble')
+   box(56.25*s,y,64,44.5,6,.57,'marble')
+   for side in [-1,1]:beam((34.0*s,y+3*side,65.6),(78.5*s,y+3*side,65.6),.22,.28,'gold')
  meshes.pop('L2 • Train projections',None)
+ meshes.pop('L3 • Train projections',None)
  return dict(meshes)
 def shell(name):
  return not name.startswith(('B','Crystal')) and 'Guide rails' not in name

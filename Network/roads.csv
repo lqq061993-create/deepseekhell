@@ -1,0 +1,9 @@
+level,prefab,axis,x0,y0,z0,x1,y1,z1
+L2,Small Road,EW,-200,12,-188,200,12,-188
+L1_EW,Double Public Transport Lane,EW,-200,0,-188,200,0,-188
+L1_WEST,Double Public Transport Lane,NS,184,0,-188,184,0,168
+L1_FEED,Double Public Transport Lane,EW,184,0,168,64,0,168
+L1_BAY1,Double Public Transport Lane,NS,100,0,168,100,0,304
+L1_BAY2,Double Public Transport Lane,NS,88,0,168,88,0,304
+L1_BAY3,Double Public Transport Lane,NS,76,0,168,76,0,304
+L1_BAY4,Double Public Transport Lane,NS,64,0,168,64,0,304

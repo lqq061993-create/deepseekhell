@@ -21,7 +21,7 @@ def frieze(x,y,z,width,height,material):
  box(x,y,z-height/2,width,.48,height,material)
 def lantern(x,y,z,s):
  if S.far:return
- n=8 if S.near else 5
+ n=6 if S.near else 4
  cone(x,y,z-.43*s,.47*s,.73*s,.38*s,'lantern',n,False)
  cone(x,y,z-.05*s,.73*s,.5*s,.76*s,'lantern',n)
  if S.near:
@@ -32,8 +32,8 @@ def lantern(x,y,z,s):
 def roof(x,y,z,w,d,rise,turn,main=False):
  """Concave glazed hip with corner kick, gold arrises and a luminous soffit."""
  W=w*.5;D=d*.5;R=W*.58
- U=[24 if main else 16,10,6][S.lod]
- V=[6,4,2][S.lod]
+ U=[20 if main else 12,8,5][S.lod]
+ V=[5,3,2][S.lod]
  def point(side,u,q,lift=0):
   reach=W-(W-R)*q
   depth=D*(1-q)
@@ -62,7 +62,7 @@ def roof(x,y,z,w,d,rise,turn,main=False):
   if not S.far:
    rod([point(s,2*i/U-1,0,-.82) for i in range(U+1)],.083,'arc')
   # Tiled hip faces taper into the ridge. Winding is outward at each end.
-  sides=[8,4,2][S.lod]
+  sides=[6,3,2][S.lod]
   def lateral(t,q,k=0):
    return (x+s*(W-(W-R)*q),y+D*t*(1-q),z+rise*(.34*q+.66*q*q)+turn*abs(t)**4.5*(1-q)**2.6+k)
   for j in range(V):
@@ -101,7 +101,7 @@ def roof(x,y,z,w,d,rise,turn,main=False):
   cone(x,y,z+rise+1.73,.46,0,2.02,'goldtip',8)
 
 def timber_column(x,y,z,h,r,finest):
- n=[14 if finest else 9,7,5][S.lod]
+ n=[10 if finest else 7,6,4][S.lod]
  box(x,y,z,2.6*r,2.6*r,.54*r,'marble',False)
  cone(x,y,z+.53*r,1.26*r,1.06*r,.81*r,'cut',n)
  cone(x,y,z+1.34*r,r,.88*r,h-1.34*r,'marble',n)
@@ -131,6 +131,55 @@ def cloud(x,y,z,length,h,sg=1,mat='ivory'):
  rod([pt(a,b) for a,b in Q],h*.086,mat,5)
  rod([pt(a,-.16+b*.91,.045) for a,b in Q[:9]],h*.042,'goldtip',4)
  rod([pt(a,b) for a,b in [(.21,-.27),(.17,.03),(.24,.27),(.35,.33),(.42,.22),(.4,.06),(.32,.055)]],h*.072,mat,5)
+
+def cloud_y(x,y,z,length,h,sg=1,mat='ivory'):
+ # Raised ruyi/cloud scroll oriented along the Y axis for 4-way column cloud-ear capitals.
+ def pt(a,b,dx=0):return (x+dx,y+sg*a*length,z+b*h)
+ Q=[(0,-.27),(.13,-.37),(.32,-.21),(.49,.08),(.6,.1),(.67,.29),(.78,.39),(.88,.36),(.94,.23),(.93,.09),(.87,.015),(.82,.04),(.82,.15)]
+ rod([pt(a,b) for a,b in Q],h*.086,mat,5,axis=(1,0,0))
+ rod([pt(a,-.16+b*.91,.045) for a,b in Q[:9]],h*.042,'goldtip',4,axis=(1,0,0))
+
+def cloud_column(x,y,z0,h,r=1.15,shaft='marble',ears=True,ear_axes='XY',detail=True):
+ """Cylindrical carved cloud-relief column with traditional cloud-ear (云耳) capitals."""
+ if h<=.2:return
+ if S.far:
+  cone(x,y,z0,r*1.12,r*.98,h,shaft,4,lid=False)
+  return
+ n=[12,6,4][S.lod]
+ base_h=min(1.6,h*.14,r*1.35)
+ cap_h=min(1.1,h*.10,r*.95)
+ cone(x,y,z0,r*1.45,r*1.28,base_h*.55,'cut',max(6,n//2))
+ cone(x,y,z0+base_h*.55,r*1.22,r*1.04,base_h*.45,'marble',n)
+ if not S.far:
+  cone(x,y,z0+base_h-.06,r*1.12,r*1.12,min(.24,r*.24),'gold',n)
+ shaft_z=z0+base_h
+ shaft_h=max(.2,h-base_h-cap_h)
+ cone(x,y,shaft_z,r,r*.94,shaft_h,shaft,n)
+ if S.near and detail and shaft_h>6.0:
+  step=max(11.0,r*8.5)
+  z_ring=shaft_z+step*.65
+  while z_ring<shaft_z+shaft_h-2.0:
+   cone(x,y,z_ring,r*1.08,r*1.08,.26,'ivory',n)
+   cone(x,y,z_ring+.26,r*1.04,r*1.04,.16,'gold',n)
+   z_ring+=step
+  for k in range(4):
+   a=k*tau/4
+   box(x+r*.95*cos(a),y+r*.95*sin(a),shaft_z+.5,.13*r,.13*r,shaft_h-1.0,'ivory',False)
+ cap_z=z0+h-cap_h
+ cone(x,y,cap_z,r*.98,r*1.28,cap_h*.58,'goldtip',n)
+ cone(x,y,cap_z+cap_h*.58,r*1.32,r*1.42,cap_h*.42,'marble',max(6,n//2))
+ if ears and not S.far and h>3.8:
+  ez=cap_z-min(1.5,r*1.25)
+  el=min(3.2,r*2.4)
+  eh=min(1.9,r*1.45)
+  if S.near:
+   for sg in (-1,1):
+    if 'X' in ear_axes:cloud(x+sg*r*.84,y,ez,el,eh,sg,'ivory')
+    if 'Y' in ear_axes:cloud_y(x,y+sg*r*.84,ez,el,eh,sg,'ivory')
+  else:
+   # Lightweight sculpted cloud-ear brackets for LOD1 (keeps silhouette under budget)
+   if 'X' in ear_axes:box(x,y,ez,r*2+el*1.5,r*.65,eh*.55,'ivory')
+   if 'Y' in ear_axes:box(x,y,ez,r*.65,r*2+el*1.5,eh*.55,'ivory')
 def opening(x,y,z,w,h):
  """The main carved white-stone arch runs in front of the timber hall."""
  group('11 • Jade cloud portal')
@@ -217,21 +266,24 @@ def terrace(x,y,z,w,steps):
      cone(p,y+.63*k,z+1.02+.188*k,.34,.14,.32,'celadon',6)
 def balustrade(x,y,z,w,d):
  # Continuous carved stone balcony, open galleries on each storey.
+ step=4.5 if S.near else 7.0
  for sg in (-1,1):
   yy=y+sg*d*.5
   box(x,yy,z,w,.40,.26,'marble')
   box(x,yy,z+1.22,w,.40,.23,'ivory')
   if not S.far:
-   for i in range(max(3,int(w/2.7))+1):
-    xx=x-w/2+i*w/max(3,int(w/2.7))
+   nw=max(3,int(w/step))
+   for i in range(nw+1):
+    xx=x-w/2+i*w/nw
     box(xx,yy,z,.41,.43,1.45,'cut')
-    if S.near:cone(xx,yy,z+1.45,.28,.13,.28,'celadon',6)
+    if S.near and i%2==0:cone(xx,yy,z+1.45,.28,.13,.28,'celadon',6)
   xx=x+sg*w*.5
   box(xx,y,z,.4,d,.26,'marble')
   box(xx,y,z+1.22,.4,d,.23,'ivory')
   if not S.far:
-   for i in range(max(2,int(d/2.7))+1):
-    yy=y-d/2+i*d/max(2,int(d/2.7))
+   nd=max(2,int(d/step))
+   for i in range(nd+1):
+    yy=y-d/2+i*d/nd
     box(xx,yy,z,.41,.43,1.45,'cut')
 
 def side_walls(x,y,z,w,d,h,cols=5,theme='wine'):
@@ -279,7 +331,7 @@ def oct_frustum(x,y,z,r1,r2,h,mat):
 
 def pagoda_roof(x,y,z,r,rise,curl):
  # Eight folded glazed eaves, vertical hip ridges and a tapered roof ring.
- n=8;V=[7,4,2][S.lod];U=[10,5,2][S.lod]
+ n=8;V=[5,3,2][S.lod];U=[7,4,2][S.lod]
  def pt(i,t,q,lift=0):
   a=pi/8+i*tau/n;b=a+tau/n
   # concave radial profile with corners lifted above each eave mid-point
@@ -594,15 +646,15 @@ def imperial_clock():
   for sg in [-1,1]:
    cloud(sg*12.5,y-1.35,z-3.7,5.9,4.5,sg,'marble')
    cloud(sg*10.2,y-1.36,z+9.2,5.25,3.65,sg,'ivory')
- # Large horizontal gilded signboard sits beneath the clock at the main eave.
- box(0,-31.45,68.3,64,3.9,9.2,'marble')
- box(0,-33.6,68.75,62,1.1,8.32,'rosewood')
- box(0,-34.23,69.22,60.7,.40,7.40,'goldtip')
- box(0,-34.5,69.58,59.2,.29,6.68,'wine')
- sign(0,-34.69,72.91,58.4,6.2,'plaque')
+ # Horizontal gilded signboard sits cleanly beneath the clock within |X| <= 20m (strictly clear of skybridges).
+ box(0,-31.45,68.3,38.0,3.9,9.2,'marble')
+ box(0,-33.6,68.75,36.4,1.1,8.32,'rosewood')
+ box(0,-34.23,69.22,35.2,.40,7.40,'goldtip')
+ box(0,-34.5,69.58,34.0,.29,6.68,'wine')
+ sign(0,-34.69,72.91,33.2,6.2,'plaque')
  for sg in [-1,1]:
-  box(sg*29.9,-34.75,68.5,.71,.6,8.8,'gold')
-  if not S.far:cloud(sg*31.0,-34.5,73.6,5.5,3.8,sg,'ivory')
+  box(sg*17.5,-34.75,68.5,.65,.6,8.8,'gold')
+  if not S.far:cloud(sg*18.1,-34.5,73.6,2.8,2.6,sg,'ivory')
 
 def palace():
  group('10 • Vermilion main hall')

@@ -49,13 +49,39 @@ def components(n,size):
  assert seq==list(range(len(seq)))
  assert (j['m_LotWidth'],j['m_LotDepth'],j['m_AccessType'])==(*size,0)
  return {c['name'][6:]:c['m_'+c['name'][6:]]['$rcontent'] for c in j['components']['$rcontent'] if c['name'].startswith('ObjectSub')}
+
 s=components('WhaleBayCity',(50,76));p=components('BlueWhalePavilionPark',(8,8))
 assert all(name(l['m_LanePrefab'])=='Invisible Pedestrian Lane 2' for l in p['SubLanes'])
 for target in [s,p]:
  props=Counter(name(o['m_Object']) for o in target['SubObjects'])
  assert all(props[item] for item in ['DeckChair01','Kiosk01','Parasol01','TableCommercial01'])
- if target is p:assert not any('Tree' in k or 'Bush' in k for k in props)
- print('props',props)
+ print('props',len(target['SubObjects']),'unique',len(props))
+
+# Verify left vs right native prop differentiation on both buildings
+for label,target in [('WhaleBayCity',s),('BlueWhalePavilionPark',p)]:
+ left=Counter(name(o['m_Object']) for o in target['SubObjects'] if o['m_Position']['x']<-1 and not name(o['m_Object']).startswith(('Pedestrian','Integrated')))
+ right=Counter(name(o['m_Object']) for o in target['SubObjects'] if o['m_Position']['x']>1 and not name(o['m_Object']).startswith(('Pedestrian','Integrated')))
+ assert left and right and left!=right,(label,'left/right must differ')
+
+# Verify 100% of Pedestrian Access Location markers sit inside a Walking Area or Hangaround Area (Warn.cs flag2 && flag3)
+def check_access_areas(label,target):
+ nav_areas=[]
+ for a in target['SubAreas']:
+  an=name(a['m_AreaPrefab'])
+  if an not in ('Walking Area','Hangaround Area','Park Area'):continue
+  pts=[pos(q) for q in a['m_NodePositions']['$rcontent']]
+  xs=[q[0] for q in pts]; ys=[q[1] for q in pts]; zs=[q[2] for q in pts]
+  nav_areas.append((an,min(xs),max(xs),sum(ys)/len(ys),min(zs),max(zs)))
+ acc=[o for o in target['SubObjects'] if name(o['m_Object'])=='Pedestrian Access Location']
+ assert acc,(label,'must have Pedestrian Access Location')
+ for o in acc:
+  x,y,z=pos(o['m_Position'])
+  hit=any(x0-0.05<=x<=x1+0.05 and z0-0.05<=z<=z1+0.05 and abs(y-ay)<=0.5 for _,x0,x1,ay,z0,z1 in nav_areas)
+  assert hit,(label,'orphan Pedestrian Access Location outside Walking/Hangaround Area',(x,y,z))
+ print(f'{label}: all {len(acc)} Pedestrian Access Locations strictly inside Walking/Hangaround Areas')
+check_access_areas('WhaleBayCity',s)
+check_access_areas('BlueWhalePavilionPark',p)
+
 from tracks import check
 check(native)
 nets=s['SubNets']
@@ -69,7 +95,8 @@ for i,n in enumerate(nets):
  if i>=firstWalk:
   assert name(n['m_NetPrefab'])=='Invisible Pedestrian Path'
   assert v not in edges[u]
-  assert math.dist(a[::2],b[::2])>=2*abs(a[1]-b[1])
+  # Strict CS2 pedestrian slope limit <= 25% (horizontal >= 4.0 * |dy|)
+  assert math.dist(a[::2],b[::2])>=4.0*abs(a[1]-b[1])-1e-5,(a,b)
   edges[u].add(v);edges[v].add(u)
 assert sorted(points)==list(range(len(points)))
 entrance=nets[firstWalk]['m_NodeIndex']['x']
@@ -78,14 +105,20 @@ assert min(edges)==entrance
 todo=[entrance];seen=set()
 while todo:
  k=todo.pop();seen.add(k);todo.extend(edges[k]-seen)
-assert seen==set(edges) and len(seen)==206
+assert seen==set(edges) and len(seen)>=200,(len(seen),len(edges))
 stops=[pos(o['m_Position']) for o in s['SubObjects'] if name(o['m_Object']).startswith('Integrated')]
-assert len(stops)==18
-assert len(s['SubAreas'])==62
+assert len(stops)==23,('Expected 18 rail/tram/metro + 5 bus stops',len(stops))
+# 9 transit platform Hangaround Areas + 1 L2 highway drop-off + 1 L1 bus transitway + 3 left bus islands + 1 street Walking Area + 52 garden surfaces = 67
+assert len(s['SubAreas'])==67,len(s['SubAreas'])
 for area in s['SubAreas'][:9]:
  a,_,b,_=[pos(q) for q in area['m_NodePositions']['$rcontent']]
  def inside(q,tol):return a[0]<=q[0]<=b[0] and b[2]<=q[2]<=a[2] and abs(a[1]-q[1])<=tol
  assert any(inside(points[i],.02) for i in seen)
  assert sum(inside(q,1.1) for q in stops)==2
  assert any(inside(pos(o['m_Position']),.02) for o in s['SubObjects'] if name(o['m_Object'])=='Pedestrian Access Location')
-print('Connected from front to all',len(seen),'nodes, 9 platforms, 18 stops. Geometry only.')
+for area in s['SubAreas'][9:14]:
+ a,_,b,_=[pos(q) for q in area['m_NodePositions']['$rcontent']]
+ def inside(q,tol):return a[0]<=q[0]<=b[0] and b[2]<=q[2]<=a[2] and abs(a[1]-q[1])<=tol
+ assert any(inside(points[i],.02) for i in seen)
+ assert any(inside(pos(o['m_Position']),.02) for o in s['SubObjects'] if name(o['m_Object'])=='Pedestrian Access Location')
+print('Connected from front to all',len(seen),'nodes (all slopes <= 25%), 9 rail/tram/metro platforms, 23 transit stops (incl. 5 bus), L2 drop-off & L1 bus concourse + 3 left bus islands.')

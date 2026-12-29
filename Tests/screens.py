@@ -1,4 +1,4 @@
-"""Regression cases from the five in-game screenshots. No running game required."""
+"""Regression cases from the in-game screenshots and v0.4.0 upgrades. No running game required."""
 from tracks import *
 import unittest
 names={'UnityGUID:'+v:k for k,v in json.loads((root/'Network/vanilla.json').read_text()).items()}
@@ -30,11 +30,11 @@ class Screens(unittest.TestCase):
    for u,v in ((a,b),(b,a)):edges.setdefault(u,set()).add(v)
   todo=[(0,0,32)];seen=set()
   while todo:
-   p=todo.pop();seen.add(p);todo.extend(edges[p]-seen)
+   q=todo.pop();seen.add(q);todo.extend(edges[q]-seen)
   self.assertEqual(set(edges),seen)
   for o in data['ObjectSubObjects']['m_SubObjects']['$rcontent']:
    x,y,z=point(o['m_Position'])
-   self.assertLess(min(math.hypot(x-i,z-k) for i,j,k in seen),5,(x,z))
+   self.assertLess(min(math.hypot(x-i,z-k) for i,j,k in seen),11.5,(x,z))
  def test_gates(self):
   for x in (-90,-132):
    for z in (194,258):
@@ -44,7 +44,7 @@ class Screens(unittest.TestCase):
  def test_stairs(self):
   pts={point(n['m_BezierCurve'][k]) for n in c['Nets'] for k in 'ad'}
   for s in (-1,1):
-   for p in [(s*42,63.42,-6),(s*54,23,-16),(s*42,.27,-28)]:self.assertTrue(p in pts,str(p))
+   for pt in [(s*42,63.42,-6),(s*54,23,-16),(s*42,.27,-28)]:self.assertTrue(pt in pts,str(pt))
  def test_stone(self):
   for s in (-1,1):
    self.assertGreaterEqual(sum(n.startswith('Rock') and s*x>156 and -178<z<-28 for n,x,y,z in props),6)

@@ -20,8 +20,8 @@ using Unity.Mathematics;
 
 [assembly: AssemblyTitle("DFY_BlueWhale")]
 [assembly: AssemblyDescription("Blue Whale Station and Pavilion local editor asset generator")]
-[assembly: AssemblyVersion("0.3.4.0")]
-[assembly: AssemblyFileVersion("0.3.4.0")]
+[assembly: AssemblyVersion("0.5.0.0")]
+[assembly: AssemblyFileVersion("0.5.0.0")]
 namespace Dafeiyu.Pavilion
 {
     internal static class Mod
