@@ -1,5 +1,5 @@
 // Offline network check for WhaleBayCity pedestrian graph:
-// all 201 CSV links (walk/stairs/escalator/platform/skywalk/crossing) must be generated into source/BayPaths.cs,
+// all 237 CSV links (walk/stairs/escalator/platform/skywalk/crossing) must be generated into source/BayPaths.cs,
 // zero-length duplicate edges must be removed, and the whole graph must be reachable from South.
 const fs = require('node:fs');
 process.chdir(require('node:path').resolve(__dirname,'..'));
@@ -66,9 +66,9 @@ else {
     for (const t of ['escalator', 'stairs', 'platform', 'skywalk'])
       if (!got[t]) fail('BayPaths missing ' + t + ' links');
     if (got.escalator !== 14) fail('escalator links ' + got.escalator + ' != 14');
-    if (got.stairs !== 16) fail('stairs links ' + got.stairs + ' != 16');
-    if (got.skywalk !== 47) fail('skywalk links ' + got.skywalk + ' != 47');
-    if (!failed) ok('LinkTypes carries all CSV types (escalator 14, stairs 16, skywalk 47 ...)');
+    if (got.stairs !== 46) fail('stairs links ' + got.stairs + ' != 46');
+    if (got.skywalk !== 51) fail('skywalk links ' + got.skywalk + ' != 51');
+    if (!failed) ok('LinkTypes carries all CSV types (escalator 14, stairs 46, skywalk 51 ...)');
   }
 }
 

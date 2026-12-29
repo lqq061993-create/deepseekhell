@@ -108,7 +108,7 @@ def plaza():
     plan(s*27,y,.135,18,2,'paver')
   if not far:
    for x in [72,150]:
-    plan(s*x,82,.117,.5,116,'blue')
+    for y in (48,116):plan(s*x,y,.117,.5,48,'blue')
    for y in [8,32,68,94,128,149]:
     plan(s*111,y,.119,95,.38,'edge')
  group('02 • Halo and reflecting pool')
@@ -282,8 +282,9 @@ def metro():
    a=j*pi/2+pi/4
    line((x+18*cos(a),y+18*sin(a)),(x+42*cos(a),y+42*sin(a)),.78,.163,'gold')
   for sg in (-1,1):
-   for j in [-138,-5]:
-    box(x+sg*22,j,.15,31,10,.45,'marble',False);plan(x+sg*22,j,.61,30,9,'grass')
+   for j in [-138,-35]:
+    for dx in [-10,10]:
+     box(x+sg*21+dx,j,.15,10,9,.45,'marble',False);plan(x+sg*21+dx,j,.61,9.5,8.5,'grass')
    for j in [-128,-102,-82,-62,-40,-23]:
     festival_post(x+sg*43,j,6.6)
  # A grand octagonal Chinese metro lantern pavilion replaces the blue drum.
@@ -312,7 +313,27 @@ def metro():
     box(u+sg*4.2,v-10,.15,.53,5.3,1.56,'marble',False)
     lantern(u+sg*4.15,v-8.7,4.48,.78)
   box(u,v,5.36,11.85,18.7,.47,'rosewood')
-  linked_roof(u,v,5.83,20.0,13.6,3.38,'NS',1.88)
+  # Four identifiable roof silhouettes around the central octagon.
+  if i==0:
+   linked_roof(u,v,5.83,20,14,3.38,'NS',1.88)
+  elif i==1:
+   linked_roof(u,v,5.83,21,15,2.8,'NS',1.42)
+   box(u,v,8.18,7,11,1.85,'teal')
+   linked_roof(u,v,10,14,10,3.2,'NS',1.3)
+  elif i==2:
+   linked_roof(u,v,5.83,19,19.6,4.5,'EW',2.1)
+   if not far:linked_roof(u,v-9.6,5.95,12,6,2.0,'EW',1.2)
+  else:
+   cone(u,v,5.83,11.9,6.5,1.7,'tiles',8)
+   cone(u,v,7.53,6.5,1,4.3,'tiles',8)
+   cone(u,v,11.83,1,.18,2.2,'gold',8)
+   for j in range(8):
+    a=j*pi/4
+    beam((u+11.9*cos(a),v+11.9*sin(a),5.88),(u+6.5*cos(a),v+6.5*sin(a),7.59),.22,.24,'gold')
+    beam((u+6.5*cos(a),v+6.5*sin(a),7.59),(u+cos(a),v+sin(a),11.88),.22,.24,'gold')
+  if not far:
+   for side in [-1,1]:box(u+side*5.14,v-8.21,1.24,.68,.64,4.54,('lacquer','teal','ivory','gold')[i])
+   box(u+(16 if u>111 else -16),v,.14,6.2,36,.035,'grass',False)
   if not far:
    for j in range(6):box(u,v-12.42+j*.64,.17,7.9,.65,.18*(j+1),'paver',False)
    festive_logo(u-1,v-9.70,5.25,7,1.85,'sub')
@@ -510,7 +531,7 @@ def glasswalk(x,a,b,z=23):
    beam((u,a,z+h),(u,b,z+h),.25,.25,m)
   for y in np.arange(a,b,8):
    Y=min(y+8,b)
-   opening=any(y<Y0+3 and Y>Y0-3 for Y0 in [-106,-62,-34,28,*RAIL])
+   opening=any(y<Y0+3 and Y>Y0-3 for Y0 in [-106,-62,-34,16,28,*RAIL])
    if opening:
     panel((u,y,z+5.5),(u,Y,z+5.5),(x,Y,z+6.42),(x,y,z+6.42))
     continue
@@ -535,9 +556,13 @@ def escalator(a,b):
    N=int(L/(.42 if near else 1.2))
    for i in range(N):
     k=(i+.5)/N
-    a1=L/N+.015
-    box(*at(k,f,-.10),a1 if abs(u[0])>.5 else 2,2 if abs(u[0])>.5 else a1,.17,'gun')
-    if near:beam(at((i+1)/N,f-.97,.02),at((i+1)/N,f+.97,.02),.055,.045,'goldtip')
+    # Only the tread, riser and nosing are visible over the solid stringer.
+    def step(t,h):return [at(t,f+j,h) for j in (-1,1)]
+    a0=i/N;a1=(i+1)/N;rise=v[2]/N
+    L0,R0=step(a0,.07);L1,R1=step(a1,.07-rise)
+    quad(L0,L1,R1,R0,'gun')
+    L2,R2=step(a1,.07)
+    quad(L1,R1,R2,L2,'goldtip' if near else 'steel')
   for s in (-1,1):
    r=f+s*1.1
    beam(at(0,r,1.03),at(1,r,1.03),.17,.19,'navy')
@@ -586,6 +611,131 @@ def garden():
   plan(x,103,.19,5.6,150,'paver')
 
 
+
+def palace_stair():
+ group('30 • Palace garden staircase')
+ # Two separate stairs share a central landing above the rear entrance.
+ box(0,11,42.41,3,16,.8,'marble')
+ for s in (-1,1):
+  def landing(x,y,z,w,d):
+   box(s*x,y,z-.68,w,d,.68,'marble')
+   box(s*x,y,z-.71,w+.08,d+.08,.16,'gold')
+  landing(45,5.5,63.42,6,7)
+  landing(45,11,23,6,16)
+  landing(51,16,23,6,6)
+  landing(15,11,11.635,6,16)
+  box(s*45,19.5,.12,6,13,.15,'marble')
+  for x,y,z in [(47,2,62.74),(47.4,18.65,22.32),(13,11,10.955)]:
+   box(s*x,y,.1,1.45,1.45,z-.1,'lacquer')
+   box(s*x,y,z-1.25,2.6,2.6,1.25,'gold')
+   box(s*x,y,.12,2.4,2.4,1.26,'marble')
+  def flight(start,end,y,top,base):
+   a=s*start;b=s*end
+   # Taper the final soffit into the garden landing without going below grade.
+   ends=sorted([(a,top),(b,base)])
+   def edge(x,z,side,lower):return (x,y+3*side,max(.1,z-(.94 if lower else .025)))
+   cross=[[edge(x,z,d,l) for d,l in [(-1,1),(1,1),(1,0),(-1,0)]] for x,z in ends]
+   p,q=cross
+   face(p[::-1],'ivory');face(q,'ivory')
+   for i in range(4):quad(p[i-1],p[i],q[i],q[i-1],'ivory')
+   if far:return
+   n=round((top-base)/(.173 if near else .52))
+   def step(i,dy,j):return (a+(b-a)*i/n,y+dy,top+(base-top)*j/n)
+   for i in range(n):
+    u,v=sorted([step(i,-3,i)[0],step(i+1,-3,i)[0]])
+    plan((u+v)/2,y,step(i,0,i)[2],v-u,6,'ivory')
+    q=[step(i+1,-3,i+1),step(i+1,3,i+1),step(i+1,3,i),step(i+1,-3,i)]
+    face(q if b>a else q[::-1],'cut')
+   for dy in [-2.94,2.94]:
+    for h,m,width in [(.13,'rosewood',.36),(1.25,'gold',.2),(.76,'lacquer',.13)]:
+     beam((a,y+dy,top+h),(b,y+dy,base+h),width,width,m)
+    for t in np.linspace(0,1,round(abs(b-a)/2)+1):
+     box(a+(b-a)*t,y+dy,top+(base-top)*t,.17,.17,1.25,'lacquer')
+  flight(42,1.5,6,63.42,43.21)
+  flight(1.5,42,16,43.21,23)
+  flight(42,18,6,23,11.635)
+  flight(18,42,16,11.635,.27)
+  if not far:
+   for x,y,z in [(45,9,63.42),(45,3,23),(45,19,23),(15,3,11.635),(15,19,11.635)]:
+    for h,m in [(.6,'lacquer'),(1.25,'gold')]:box(x*s,y,z+h,6,.2,.17,m)
+    for dx in [-2.9,0,2.9]:box(x*s+dx,y,z,.2,.2,1.3,'lacquer')
+   for x,z,y0,y1 in [(48,63.42,2,9),(48,23,3,13),(12,11.635,3,19)]:
+    for dz,m in [(.68,'lacquer'),(1.25,'gold')]:
+     beam((x*s,y0,z+dz),(x*s,y1,z+dz),.21,.2,m)
+    for y in np.linspace(y0,y1,6):box(x*s,y,z,.24,.24,1.28,'lacquer')
+ for y in [3,19]:
+  box(0,y,43.21,3,.22,1.22,'rosewood')
+  box(0,y,44.43,3,.3,.14,'gold')
+ for y in (6,16):box(0,y,.12,1.34,1.34,42.29,'marble')
+
+# Intervals follow the parking gates, bus lanes, main doors, metro approaches,
+# tram and rail portals. They are measured in the Blender plan, in metres.
+def precinct():
+ group('31 • Carved stone and iron boundary')
+ def section(lo,hi,fixed,ns):
+  def pt(a,b,z):return (fixed-b,a,z) if ns else (a,fixed+b,z)
+  def block(x,y,z,w,d,h,m):box(*pt(x,y,z),d if ns else w,w if ns else d,h,m,False)
+  n=round((hi-lo)/12) or 1
+  span=(hi-lo)/n
+  block((lo+hi)/2,0,.1,hi-lo,.84,.66,'cut')
+  if far:
+   block((lo+hi)/2,0,.76,hi-lo,.4,1.77,'steel')
+   return
+  for z,h,w,m in [(.76,.18,1,'marble'),(1.1,.12,.15,'gun'),(2.7,.14,.16,'gun'),(2.86,.09,.18,'bronze')]:
+   block((lo+hi)/2,0,z,hi-lo,w,h,m)
+  for j in range(n+1):
+   u=lo+j*span
+   block(u,0,.1,1.28,1.27,3.25,'ivory')
+   block(u,0,3.35,1.64,1.62,.28,'cut')
+   if near:
+    block(u,0,.12,1.56,1.53,.85,'marble')
+    block(u,0,3.63,1.23,1.21,.18,'gold')
+    cone(*pt(u,0,3.81),.58,.15,.54,'marble',6)
+   if j==n:continue
+   c=u+span/2
+   block(c,0,.94,span*.35,.62,2.12,'marble')
+   block(c,0,3.06,span*.35+.34,.96,.24,'cut')
+   for side in [-1,1]:
+    # Raised double lozenge and central bronze boss on both faces.
+    for size,m,d in [(1,'cut',.325),(.77,'ivory',.41),(.31,'bronze',.53)]:
+     if not near and size!=1:continue
+     rim=[pt(c+dx*size,d*side,2+dz*size) for dx,dz in [(-span*.143,0),(0,-.91),(span*.143,0),(0,.91)]]
+     face(rim if side<0 else rim[::-1],m)
+     if near and size==1:
+      for h in range(4):face([rim[h-1],rim[h],pt(c,.59*side,2)] if side<0 else [rim[h],rim[h-1],pt(c,.59*side,2)],'cut')
+    if near:
+     # Faceted carved centre and a gold pin.
+     block(c,side*.545,1.83,.32,.19,.34,'gold')
+     # Recessed stepped scrolls flank the carved centre.
+     for k in [-1,1]:
+      x=c+k*span*.143
+      block(x,side*.336,2.55,.052*span,.065,.08,'bronze')
+      block(x+k*.023*span,side*.336,2.05,.08,.065,.51,'bronze')
+      block(x+k*.013*span,side*.336,2.05,.024*span,.065,.08,'bronze')
+      block(x,side*.336,1.42,.052*span,.065,.08,'bronze')
+      block(x+k*.023*span,side*.336,1.5,.08,.065,.28,'bronze')
+    for t in np.linspace(.205*span,.5*span-.95,7 if near else 4):
+     a=c+side*t
+     q=[pt(a+dx,0,z) for dx,z in [(-.062,.94),(.062,.94),(.062,3.09),(-.062,3.09)]]
+     face(q,'gun');face(q[::-1],'gun')
+     if near:
+      q=[pt(a-.13,0,3.04),pt(a+.13,0,3.04),pt(a,0,3.33)]
+      face(q,'bronze');face(q[::-1],'bronze')
+ for s in [-1,1]:
+  for lo,hi in [(-302,-74),(-50,21),(35,96),(110,171),(185,190),(292,302)]:
+   section(lo,hi,198*s,True)
+ for lo,hi in [(-198,-155),(-113,-106),(-58,-18),(18,82),(98,124),(140,198)]:
+  section(lo,hi,-302,False)
+ for lo,hi in [(-198,-10),(10,198)]:section(lo,hi,302,False)
+ group('32 • Stone flower baskets')
+ for s in [-1,1]:
+  for x,y in [(s*165,v) for v in (38,54,70,86,118,134,150,166)]+[(s*v,19) for v in (74,96,138,154)]+[(s*v,185) for v in (20,39,75,94,114,134,154)]:
+   cone(x,y,.13,1.38,1.94,.79,'cut',8)
+   if not far:
+    cone(x,y,.92,2,2,.17,'ivory',8)
+    cone(x,y,1.09,1.8,1.8,.03,'hedge',8)
+    if near:cone(x,y,.38,1.62,1.68,.09,'bronze',8)
+
 def build(level):
  global meshes,lod,near,far
  import architecture as A
@@ -614,7 +764,7 @@ def build(level):
  vault(189,293,334,31,22,8,'18 • Rail canopy ribs')
  corridor('L1',-62)
  for y in RAIL:corridor('L2',y)
- garden()
+ garden();palace_stair();precinct()
  for s in [-1,1]:
   glasswalk(54*s,-106,284)
   escalator((54*s,-152,.18),(54*s,-106,23))

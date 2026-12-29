@@ -44,7 +44,7 @@ class Screens(unittest.TestCase):
  def test_stairs(self):
   pts={point(n['m_BezierCurve'][k]) for n in c['Nets'] for k in 'ad'}
   for s in (-1,1):
-   for p in [(s*42,63.42,-6),(s*54,23,-16),(s*42,.27,-28)]:self.assertIn(p,pts,str(p))
+   for p in [(s*42,63.42,-6),(s*54,23,-16),(s*42,.27,-28)]:self.assertTrue(p in pts,str(p))
  def test_stone(self):
   for s in (-1,1):
    self.assertGreaterEqual(sum(n.startswith('Rock') and s*x>156 and -178<z<-28 for n,x,y,z in props),6)

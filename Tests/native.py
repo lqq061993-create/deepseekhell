@@ -78,7 +78,7 @@ assert min(edges)==entrance
 todo=[entrance];seen=set()
 while todo:
  k=todo.pop();seen.add(k);todo.extend(edges[k]-seen)
-assert seen==set(edges) and len(seen)==174
+assert seen==set(edges) and len(seen)==206
 stops=[pos(o['m_Position']) for o in s['SubObjects'] if name(o['m_Object']).startswith('Integrated')]
 assert len(stops)==18
 assert len(s['SubAreas'])==62

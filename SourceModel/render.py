@@ -51,6 +51,9 @@ def photo(name,pos,target,scale,wh=(1920,1440),layers='above'):
  s.render.filepath=str(ROOT/('Menu' if layers=='icon' else 'Docs')/(name+'.png'))
  bpy.ops.render.render(write_still=True)
 
+photo('RearStair',(14,116,48),(0,6,33),141,(1440,960),'cutaway')
+photo('MetroGates',(164,-318,175),(111,-226,2),165,(1350,1220))
+photo('IronCourt',(233,42,10),(198,56,2),29,(1280,780))
 photo('GrandStation',(565,-410,530),(0,4,38),865,(1760,1320))
 photo('StationFront',(109,-800,329),(0,-105,54),530,(1560,1024))
 photo('MoonGarden',(102,120,290),(102,103,0),160,(1200,1160))
