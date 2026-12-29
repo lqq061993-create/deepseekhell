@@ -6,9 +6,12 @@ def check_front(name):
  f=next((root/'Native'/name).glob(name+'_*.Prefab'))
  j=json.loads(f.read_text().replace('$fstrref:',''))
  front=j['m_LotDepth']*4
+ assert '|Game.Prefabs.ObjectMeshInfo, Game' in j['m_Meshes']['$rcontent'][0]['$type']
+
  parts={k['name']:k for k in j['components']['$rcontent']}
  def rows(t):return parts['ObjectSub'+t]['m_Sub'+t]['$rcontent']
  def ref(n):return 'UnityGUID:'+ids[n]
+ assert '|Game.Prefabs.ObjectSubObjectInfo, Game' in rows('Objects')[0]['$type']
  entries=[o for o in rows('Objects') if o['m_Object']==ref('Pedestrian Access Location') and point(o['m_Position'])==(0,0,front-.5)]
  assert len(entries)==1 and entries[0]['m_ParentMesh']==-1,'Street access is attached to the building mesh'
  areas=[a for a in rows('Areas') if a['m_AreaPrefab']==ref('Walking Area')]

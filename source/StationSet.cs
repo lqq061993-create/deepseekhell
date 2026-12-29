@@ -95,6 +95,7 @@ namespace Dafeiyu.Pavilion
         private void Place(string name, float3 position, float yaw, float age)
         {
             var prop = StopObject(BuiltIn<ObjectPrefab>(name), position, yaw);
+            if (name == "Pedestrian Access Location" && position.y == 0f) prop.m_ParentMesh = -1;
             prop.m_Age = age;
             prop.m_PreserveAge = age > 0;
             details.Add(prop);
@@ -112,7 +113,7 @@ namespace Dafeiyu.Pavilion
         {
             areas.Add(new ObjectSubAreaInfo {
                 m_AreaPrefab = BuiltIn<AreaPrefab>(name), m_NodePositions = new [] {a,b,c,d},
-                m_ParentMeshes = new int[4]
+                m_ParentMeshes = name == "Walking Area" ? new int[] {-1,-1,-1,-1} : new int[4]
             });
         }
 
@@ -120,7 +121,13 @@ namespace Dafeiyu.Pavilion
         {
             catalog = All().ToArray();
             details.Clear();
-            if(station) StationDetails(); else PavilionDetails();
+            if(station) StationDetails();
+            else {
+                PavilionDetails();
+                areas.Clear();
+                PavilionFront();
+                p.AddOrGetComponent<ObjectSubAreas>().m_SubAreas = areas.ToArray();
+            }
             p.AddOrGetComponent<ObjectSubObjects>().m_SubObjects = details.ToArray();
             catalog = null;
         }
@@ -166,7 +173,7 @@ namespace Dafeiyu.Pavilion
                 if (math.distance(a.xz,b.xz)<0.1f) throw new InvalidOperationException("Vertical path");
                 networks.Add(new ObjectSubNetInfo {
                     m_NetPrefab=path, m_NodeIndex=new int2(first+i,first+j),
-                    m_BezierCurve=StationStraight(a,b), m_ParentMesh=new int2(0,0)
+                    m_BezierCurve=StationStraight(a,b), m_ParentMesh=new int2(a.y==0f ? -1 : 0,b.y==0f ? -1 : 0)
                 });
             }
             PlatformLayout();

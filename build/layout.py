@@ -72,12 +72,14 @@ def obj(name,point,yaw=0,pavilion=False):
  o=copy.deepcopy(origObj)
  o['m_Object']='UnityGUID:'+guids[name]
  o['m_Position']=vec(point)
+ # Ground-facing access locations in the stock park and train station follow terrain.
+ o['m_ParentMesh']=-1 if name=='Pedestrian Access Location' and point[1]==0 else 0
  o['m_PreserveAge']=name in TREES
  o['m_Age']=.45 if name in TREES else 0
  v=o['m_Rotation']['value']
  v.update(x=0,y=round(math.sin(math.radians(yaw/2)),8),z=0,w=round(math.cos(math.radians(yaw/2)),8))
  if pavilion:
-  o['$type']='32|Game.Prefabs.ObjectSubObjectInfo, Game' if not pObjs else 32
+  o['$type']='132|Game.Prefabs.ObjectSubObjectInfo, Game' if not pObjs else 132
   o['m_Position']['$type']=19
   o['m_Rotation']['$type']='24|Unity.Mathematics.quaternion, Unity.Mathematics';v['$type']='25|Unity.Mathematics.float4, Unity.Mathematics'
  (pObjs if pavilion else objs).append(o)
@@ -87,6 +89,8 @@ def line(name,start,end,i,j):
  for k,t in enumerate('abcd'):
   n['m_BezierCurve'][t].update(xyz([round((a*(3-k)+b*k)/3,6) for a,b in zip(start,end)]))
  n['m_NodeIndex'].update(x=i,y=j)
+ if name=='Invisible Pedestrian Path':
+  n['m_ParentMesh'].update(x=-1 if start[1]==0 else 0,y=-1 if end[1]==0 else 0)
  nets.append(n)
 def rectangle(name,x0,x1,y,z0,z1):
  a=copy.deepcopy(origArea);a['m_AreaPrefab']='UnityGUID:'+guids[name]
@@ -208,7 +212,23 @@ def ident(i):return 'South' if i==0 else 'N'+str(i)
 table('walking_nodes','ID,x,y,z',[(ident(i),*p) for p,i in nodes.items()])
 table('walking_links','from,to,type',[(ident(i),ident(j),k) for i,j,k in links])
 # No blanket Walking Area across the sculpture pool, tram or flower gardens.
-rectangle('Walking Area',-10,10,.16,181,304)
+# Like the native frontage, the street-facing side sits at grade and is
+# terrain-relative. The pavilion strip fits between its two whale pools.
+rectangle('Walking Area',-4,4,0,181,304)
+areas[-1]['m_ParentMeshes']['$pcontent']=[-1]*4
+front=copy.deepcopy(C['ObjectSubAreas'])
+front['$type']='50|Game.Prefabs.ObjectSubAreas, Game'
+group=front['m_SubAreas']
+group['$type']='51|Game.Prefabs.ObjectSubAreaInfo[], Game'
+strip=group['$rcontent'][-1]
+group['$rcontent']=[strip]
+strip['$type']='52|Game.Prefabs.ObjectSubAreaInfo, Game'
+strip['m_NodePositions']['$type']='53|Unity.Mathematics.float3[], Unity.Mathematics'
+strip['m_ParentMeshes']['$type']='54|System.Int32[], mscorlib'
+for q,(x,z) in zip(strip['m_NodePositions']['$rcontent'],[(-2.6,32),(-2.6,9.2),(2.6,9.2),(2.6,32)]):
+ q.update({'$type':19,'x':x,'z':z})
+components=park['components']['$rcontent']
+components[:]=[c for c in components if c['name']!='ObjectSubAreas']+[front]
 def patio(x,z,y,park=False):
  def put(n,dx,dz,a=0):obj(n,(x+dx,y,z+dz),a,park)
  put('TableCommercial01',0,0)
@@ -323,6 +343,7 @@ method('PavilionDetails',map(placement,pObjs))
 method('StationDetails',map(placement,objs))
 cs.extend([f'        private const int TrackEdges = {trackEdges};',f'        private const int TrackNodes = {trackNodes};'])
 method('TrackLayout',[f'Track("{lookup[n["m_NetPrefab"]]}", {vector(n["m_BezierCurve"]["a"])}, {vector(n["m_BezierCurve"]["d"])}, {n["m_NodeIndex"]["x"]}, {n["m_NodeIndex"]["y"]})' for n in nets[:trackEdges]])
+method('PavilionFront',["Area(\"Walking Area\", "+', '.join(map(vector,strip['m_NodePositions']['$rcontent']))+')'])
 method('PlatformLayout',[f'Area("{lookup[a["m_AreaPrefab"]]}", '+', '.join(map(vector,a['m_NodePositions']['$rcontent'][:4]))+')' for a in areas])
 cs.extend(['    }','}'])
 (root/'source/StationData.cs').write_text('\n'.join(cs)+'\n',encoding='utf8',newline='\n')

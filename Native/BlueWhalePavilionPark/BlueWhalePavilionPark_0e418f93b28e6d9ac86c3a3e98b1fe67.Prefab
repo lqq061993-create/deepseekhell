@@ -8,7 +8,7 @@
     "components": {
         "$id": 1,
         "$type": "1|System.Collections.Generic.List`1[[Game.Prefabs.ComponentBase, Game]], mscorlib",
-        "$rlength": 14,
+        "$rlength": 15,
         "$rcontent": [
             {
                 "$id": 2,
@@ -911,7 +911,7 @@
                                     "w": 0.0
                                 }
                             },
-                            "m_ParentMesh": 0,
+                            "m_ParentMesh": -1,
                             "m_GroupIndex": -1,
                             "m_Probability": 100,
                             "m_Age": 0,
@@ -1865,17 +1865,77 @@
                         }
                     ]
                 }
+            },
+            {
+                "$id": 73,
+                "$type": "26|Game.Prefabs.ObjectSubAreas, Game",
+                "name": "ObjectSubAreas",
+                "active": true,
+                "m_SubAreas": {
+                    "$id": 74,
+                    "$type": "27|Game.Prefabs.ObjectSubAreaInfo[], Game",
+                    "$rlength": 1,
+                    "$rcontent": [
+                        {
+                            "$id": 75,
+                            "$type": "28|Game.Prefabs.ObjectSubAreaInfo, Game",
+                            "m_AreaPrefab": $fstrref:"UnityGUID:430d3a6a5dbdafc448ca69340fe06172",
+                            "m_NodePositions": {
+                                "$id": 76,
+                                "$type": "29|Unity.Mathematics.float3[], Unity.Mathematics",
+                                "$rlength": 4,
+                                "$rcontent": [
+                                    {
+                                        "$type": 19,
+                                        "x": -2.6,
+                                        "y": 0,
+                                        "z": 32
+                                    },
+                                    {
+                                        "$type": 19,
+                                        "x": -2.6,
+                                        "y": 0,
+                                        "z": 9.2
+                                    },
+                                    {
+                                        "$type": 19,
+                                        "x": 2.6,
+                                        "y": 0,
+                                        "z": 9.2
+                                    },
+                                    {
+                                        "$type": 19,
+                                        "x": 2.6,
+                                        "y": 0,
+                                        "z": 32
+                                    }
+                                ]
+                            },
+                            "m_ParentMeshes": {
+                                "$id": 77,
+                                "$type": "30|System.Int32[], mscorlib",
+                                "$plength": 4,
+                                "$pcontent": [
+                                    -1,
+                                    -1,
+                                    -1,
+                                    -1
+                                ]
+                            }
+                        }
+                    ]
+                }
             }
         ]
     },
     "m_Meshes": {
-        "$id": 73,
-        "$type": "26|Game.Prefabs.ObjectMeshInfo[], Game",
+        "$id": 78,
+        "$type": "31|Game.Prefabs.ObjectMeshInfo[], Game",
         "$rlength": 1,
         "$rcontent": [
             {
-                "$id": 74,
-                "$type": "27|Game.Prefabs.ObjectMeshInfo, Game",
+                "$id": 79,
+                "$type": "32|Game.Prefabs.ObjectMeshInfo, Game",
                 "m_Mesh": $fstrref:"CID:7f5fddd22b35043a6893e2c410500c8b",
                 "m_Position": {
                     "$type": 19,

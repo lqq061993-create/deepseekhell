@@ -993,6 +993,10 @@ namespace Dafeiyu.Pavilion
             Track("Twoway Subway Track", new float3(-138.0f,-24.0f,0.0f), new float3(-138.0f,-24.0f,144.0f), 77, 78);
             Track("Twoway Subway Track", new float3(-138.0f,-24.0f,144.0f), new float3(-138.0f,-24.0f,304.0f), 78, 79);
         }
+        private void PavilionFront()
+        {
+            Area("Walking Area", new float3(-2.6f,0f,32f), new float3(-2.6f,0f,9.2f), new float3(2.6f,0f,9.2f), new float3(2.6f,0f,32f));
+        }
         private void PlatformLayout()
         {
             Area("Hangaround Area", new float3(-96f,12.87f,-197.5f), new float3(-96f,12.87f,-206.5f), new float3(96f,12.87f,-206.5f), new float3(96f,12.87f,-197.5f));
@@ -1004,7 +1008,7 @@ namespace Dafeiyu.Pavilion
             Area("Hangaround Area", new float3(-156f,-11.13f,262.5f), new float3(-156f,-11.13f,253.5f), new float3(-28f,-11.13f,253.5f), new float3(-28f,-11.13f,262.5f));
             Area("Hangaround Area", new float3(-94.5f,-23.13f,296f), new float3(-94.5f,-23.13f,152f), new float3(-85.5f,-23.13f,152f), new float3(-85.5f,-23.13f,296f));
             Area("Hangaround Area", new float3(-136.5f,-23.13f,296f), new float3(-136.5f,-23.13f,152f), new float3(-127.5f,-23.13f,152f), new float3(-127.5f,-23.13f,296f));
-            Area("Walking Area", new float3(-10f,0.16f,304f), new float3(-10f,0.16f,181f), new float3(10f,0.16f,181f), new float3(10f,0.16f,304f));
+            Area("Walking Area", new float3(-4f,0f,304f), new float3(-4f,0f,181f), new float3(4f,0f,181f), new float3(4f,0f,304f));
             Area("Grass Surface 01", new float3(-111f,0.42f,-58f), new float3(-111f,0.42f,-74f), new float3(-93f,0.42f,-74f), new float3(-93f,0.42f,-58f));
             Area("Grass Surface 01", new float3(-137f,0.42f,-41f), new float3(-137f,0.42f,-91f), new float3(-115f,0.42f,-91f), new float3(-115f,0.42f,-41f));
             Area("Pavement Surface 01", new float3(-115f,0.42f,-58f), new float3(-115f,0.42f,-74f), new float3(-111f,0.42f,-74f), new float3(-111f,0.42f,-58f));

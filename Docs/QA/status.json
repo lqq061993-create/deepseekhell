@@ -4,12 +4,12 @@
   "original_preflight": "FAILED: station height",
   "corrected_baseline": "PASS: 6 FBX, 30 textures, 2 icons, 42 hashes",
   "tamper_test": "0.3.0 已验证，本次未重测。",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "preflight": "pass",
-  "install_sandbox": "隔离副本验证，进程检查替换成测试目录断言。全新安装、重复安装、从 0.3.2 升级和恢复、旧 DLL 备份和恢复通过。",
+  "install_sandbox": "隔离副本验证，进程检查替换成测试目录断言。全新安装、重复安装、从 0.3.3 升级和恢复、旧 DLL 备份和恢复通过。",
   "upgrade_restore": "pass",
   "compiled": "1.7.0f1",
-  "reimport_blender": "导入三份上游 FBX，并导出场景和建筑网格。",
+  "reimport_blender": "沿用 0.3.3 模型，本次仅调整预制件。",
   "native_static": {
     "nodes": 206,
     "edges": 237,
@@ -33,7 +33,8 @@
     "stone_baskets": 38,
     "tram_y": 0,
     "tram_platform_y": 0.33,
-    "area_vertices": 4
+    "area_vertices": 4,
+    "frontage": "两座建筑的临街步行区、入口、道路侧端点使用地面坐标，重复生成三次后预制件文件校验一致。"
   },
   "previous_game_test_030": {
     "游戏": "1.7.0f1",
@@ -44,13 +45,10 @@
     "乘客换乘": "未验证"
   },
   "game_test": {
-    "本次版本": "用户自行实测，尚无本版运行结果。",
+    "本次版本": "未实机验证，未覆盖本地 0.3.3。",
     "待复测": [
-      "正常碰撞下重新放置、临路和迁移",
-      "地面电车标高、外接和转向",
-      "蓝鲸馆人行道提示与访客",
-      "楼梯和庭园、停靠与换乘",
-      "保存与重载"
+      "普通道路两侧人行道与正门是否可达",
+      "蓝鲸馆访客、车站站台实际换乘和通行状态"
     ]
   },
   "previous_game_test_031": {
@@ -59,5 +57,8 @@
   },
   "previous_game_test_032": {
     "用户截图": "蓝鲸馆多处提示人行道未连接，车站显示无效形状，用户反馈迁移时电车轨道有高差。"
+  },
+  "previous_game_test_033": {
+    "用户实测": "两座建筑均有大量人行道未连接警告，用户报告无法通行。"
   }
 }
