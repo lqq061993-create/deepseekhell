@@ -1,64 +1,74 @@
 {
-  "base": "e2eeffb18d929ea88749db37ca8f203a70f493f4",
+  "version": "0.6.0",
+  "base": "109caa780ef64e1c3d89dfc6797b1bb025cf4538",
   "clean_start": true,
-  "original_preflight": "FAILED: station height",
-  "corrected_baseline": "PASS: 6 FBX, 30 textures, 2 icons, 42 hashes",
-  "tamper_test": "0.3.0 已验证，本次未重测。",
-  "version": "0.3.4",
-  "preflight": "pass",
-  "install_sandbox": "隔离副本验证，进程检查替换成测试目录断言。全新安装、重复安装、从 0.3.3 升级和恢复、旧 DLL 备份和恢复通过。",
-  "upgrade_restore": "pass",
-  "compiled": "1.7.0f1",
-  "reimport_blender": "沿用 0.3.3 模型，本次仅调整预制件。",
-  "native_static": {
-    "nodes": 206,
-    "edges": 237,
-    "platforms": 9,
-    "stops": 18,
-    "tracks": 18,
-    "segments": 62,
-    "track_nodes": 80,
-    "max_segment_m": 192,
-    "gardens": 4,
-    "specimens": 4,
-    "perimeter_trees": 88,
-    "maples": 12,
-    "reflection_ponds": 0,
-    "fountains": 6,
-    "rocks": 128,
-    "builtins_checked": 48,
-    "content_prerequisites": 0,
-    "pavilion_paths": 18,
-    "metro_trees": 24,
-    "stone_baskets": 38,
-    "tram_y": 0,
-    "tram_platform_y": 0.33,
-    "area_vertices": 4,
-    "frontage": "两座建筑的临街步行区、入口、道路侧端点使用地面坐标，重复生成三次后预制件文件校验一致。"
+  "baseline_050": {
+    "payload_sha256": "161bc31f1bdcc4f1e0da07688a11c74386434558e7359177accf39093a83f8b4",
+    "preflight": "通过，6 个 FBX、30 张贴图、2 个图标、42 个哈希。",
+    "tamper_test": "副本 source/Mod.cs 增加 1 字节后预检退出 1，报 hash mismatch。原清单复核通过。"
   },
-  "previous_game_test_030": {
-    "游戏": "1.7.0f1",
-    "首次加载": "旧版 0.2.0 DLL 仍被加载，两项资产各注册两次，车站用地错误地显示为 40×40 格。",
-    "修订后": "备份改为 .dfybak，重启后两项资产各注册一次，车站用地 50×76 格。",
-    "道路": "在直路旁自动放置失败，用户反馈开启正常碰撞时也无法手动放置。",
-    "列车停靠": "未验证",
-    "乘客换乘": "未验证"
-  },
-  "game_test": {
-    "本次版本": "未实机验证，未覆盖本地 0.3.3。",
-    "待复测": [
-      "普通道路两侧人行道与正门是否可达",
-      "蓝鲸馆访客、车站站台实际换乘和通行状态"
-    ]
-  },
-  "previous_game_test_031": {
-    "启动": "游戏日志报告 WhaleBayCity/ObjectSubObjects 缺少 ParkReflectionPond01。",
-    "复现": "离线检查检出四处引用。该资产存在 ContentPrerequisite。"
-  },
-  "previous_game_test_032": {
-    "用户截图": "蓝鲸馆多处提示人行道未连接，车站显示无效形状，用户反馈迁移时电车轨道有高差。"
-  },
-  "previous_game_test_033": {
-    "用户实测": "两座建筑均有大量人行道未连接警告，用户报告无法通行。"
+  "history_034": {
+    "base": "e2eeffb18d929ea88749db37ca8f203a70f493f4",
+    "clean_start": true,
+    "original_preflight": "FAILED: station height",
+    "corrected_baseline": "PASS: 6 FBX, 30 textures, 2 icons, 42 hashes",
+    "tamper_test": "0.3.0 已验证，本次未重测。",
+    "version": "0.3.4",
+    "preflight": "pass",
+    "install_sandbox": "隔离副本验证，进程检查替换成测试目录断言。全新安装、重复安装、从 0.3.3 升级和恢复、旧 DLL 备份和恢复通过。",
+    "upgrade_restore": "pass",
+    "compiled": "1.7.0f1",
+    "reimport_blender": "沿用 0.3.3 模型，本次仅调整预制件。",
+    "native_static": {
+      "nodes": 206,
+      "edges": 237,
+      "platforms": 9,
+      "stops": 18,
+      "tracks": 18,
+      "segments": 62,
+      "track_nodes": 80,
+      "max_segment_m": 192,
+      "gardens": 4,
+      "specimens": 4,
+      "perimeter_trees": 88,
+      "maples": 12,
+      "reflection_ponds": 0,
+      "fountains": 6,
+      "rocks": 128,
+      "builtins_checked": 48,
+      "content_prerequisites": 0,
+      "pavilion_paths": 18,
+      "metro_trees": 24,
+      "stone_baskets": 38,
+      "tram_y": 0,
+      "tram_platform_y": 0.33,
+      "area_vertices": 4,
+      "frontage": "两座建筑的临街步行区、入口、道路侧端点使用地面坐标，重复生成三次后预制件文件校验一致。"
+    },
+    "previous_game_test_030": {
+      "游戏": "1.7.0f1",
+      "首次加载": "旧版 0.2.0 DLL 仍被加载，两项资产各注册两次，车站用地错误地显示为 40×40 格。",
+      "修订后": "备份改为 .dfybak，重启后两项资产各注册一次，车站用地 50×76 格。",
+      "道路": "在直路旁自动放置失败，用户反馈开启正常碰撞时也无法手动放置。",
+      "列车停靠": "未验证",
+      "乘客换乘": "未验证"
+    },
+    "game_test": {
+      "本次版本": "未实机验证，未覆盖本地 0.3.3。",
+      "待复测": [
+        "普通道路两侧人行道与正门是否可达",
+        "蓝鲸馆访客、车站站台实际换乘和通行状态"
+      ]
+    },
+    "previous_game_test_031": {
+      "启动": "游戏日志报告 WhaleBayCity/ObjectSubObjects 缺少 ParkReflectionPond01。",
+      "复现": "离线检查检出四处引用。该资产存在 ContentPrerequisite。"
+    },
+    "previous_game_test_032": {
+      "用户截图": "蓝鲸馆多处提示人行道未连接，车站显示无效形状，用户反馈迁移时电车轨道有高差。"
+    },
+    "previous_game_test_033": {
+      "用户实测": "两座建筑均有大量人行道未连接警告，用户报告无法通行。"
+    }
   }
 }
