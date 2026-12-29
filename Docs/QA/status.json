@@ -4,15 +4,15 @@
   "original_preflight": "FAILED: station height",
   "corrected_baseline": "PASS: 6 FBX, 30 textures, 2 icons, 42 hashes",
   "tamper_test": "0.3.0 已验证，本次未重测。",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "preflight": "pass",
-  "install_sandbox": "隔离副本验证，进程检查替换成测试目录断言。全新安装、重复安装、从 0.3.1 升级和恢复、旧 DLL 备份和恢复通过。",
+  "install_sandbox": "隔离副本验证，进程检查替换成测试目录断言。全新安装、重复安装、从 0.3.2 升级和恢复、旧 DLL 备份和恢复通过。",
   "upgrade_restore": "pass",
   "compiled": "1.7.0f1",
   "reimport_blender": "导入三份上游 FBX，并导出场景和建筑网格。",
   "native_static": {
-    "nodes": 174,
-    "edges": 201,
+    "nodes": 206,
+    "edges": 237,
     "platforms": 9,
     "stops": 18,
     "tracks": 18,
@@ -25,9 +25,15 @@
     "maples": 12,
     "reflection_ponds": 0,
     "fountains": 6,
-    "rocks": 52,
+    "rocks": 128,
     "builtins_checked": 48,
-    "content_prerequisites": 0
+    "content_prerequisites": 0,
+    "pavilion_paths": 18,
+    "metro_trees": 24,
+    "stone_baskets": 38,
+    "tram_y": 0,
+    "tram_platform_y": 0.33,
+    "area_vertices": 4
   },
   "previous_game_test_030": {
     "游戏": "1.7.0f1",
@@ -38,16 +44,20 @@
     "乘客换乘": "未验证"
   },
   "game_test": {
-    "本次版本": "修正后尚待用户实机启动确认。",
+    "本次版本": "用户自行实测，尚无本版运行结果。",
     "待复测": [
-      "正常碰撞放置及道路接入",
-      "材质与景观",
-      "停靠与换乘",
+      "正常碰撞下重新放置、临路和迁移",
+      "地面电车标高、外接和转向",
+      "蓝鲸馆人行道提示与访客",
+      "楼梯和庭园、停靠与换乘",
       "保存与重载"
     ]
   },
   "previous_game_test_031": {
     "启动": "游戏日志报告 WhaleBayCity/ObjectSubObjects 缺少 ParkReflectionPond01。",
     "复现": "离线检查检出四处引用。该资产存在 ContentPrerequisite。"
+  },
+  "previous_game_test_032": {
+    "用户截图": "蓝鲸馆多处提示人行道未连接，车站显示无效形状，用户反馈迁移时电车轨道有高差。"
   }
 }
