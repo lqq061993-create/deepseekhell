@@ -52,7 +52,7 @@ function UndoChanges {
     Write-Host "已恢复到安装前，备份保留在 $backup"
 }
 $manifest=Join-Path $PSScriptRoot 'native.json'
-if((Digest $manifest) -ne 'd1d4d25ed5c8e6ec2c6489b49ac9cce86d2cbe6781b90b6abe4e1ce554b588e3'){throw '安装清单不完整，请重新解压。'}
+if((Digest $manifest) -ne '54a0f4df1bf7277c0125b0ef050231c3c034481a7abdfceda619c4221b4143b0'){throw '安装清单不完整，请重新解压。'}
 $data=Get-Content -LiteralPath $manifest -Raw -Encoding UTF8|ConvertFrom-Json
 $known=@{}
 foreach($item in $data){$known[$item.path]=$item.after}

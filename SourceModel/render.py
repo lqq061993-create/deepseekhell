@@ -64,7 +64,14 @@ photo('MetroGates',(164,-318,175),(111,-226,2),165,(1350,1220))
 photo('Platform',(135,115,82),(28,236,16),220,(1440,920))
 photo('RearStair',(14,116,48),(0,6,33),141,(1440,960),'cutaway')
 
-if os.environ.get('PREVIEW_ONLY') or os.environ.get('VIEWS'):sys.exit(0)
+if os.environ.get('PREVIEW_ONLY'):sys.exit(0)
+station_icon='WhaleBayCity_Icon'
+if os.environ.get('VIEWS') and station_icon not in os.environ['VIEWS'].split(','):sys.exit(0)
+# Reset state inherited from the cutaway camera. Keep the actual roof and ribs.
+for ob in s.objects:
+ if ob.type=='MESH':ob.hide_render=ob.name.startswith('B')
+cam.data.type='ORTHO'
+s.render.resolution_percentage=100
 pl.hide_render=True
 s.render.film_transparent=True
 def menu(name,loc,target,scale):
@@ -74,7 +81,8 @@ def menu(name,loc,target,scale):
  s.render.resolution_x=s.render.resolution_y=512
  s.render.filepath=str(ROOT/'Menu'/(name+'_Icon.png'))
  bpy.ops.render.render(write_still=True)
-menu('WhaleBayCity',(225,-522,345),(0,0,41),675)
+menu('WhaleBayCity',(175,-620,365),(0,0,36),628)
+if os.environ.get('VIEWS'):sys.exit(0)
 for ob in list(s.objects):
  if ob.type=='MESH':bpy.data.objects.remove(ob,do_unlink=True)
 name='BlueWhalePavilionPark'

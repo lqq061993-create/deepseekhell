@@ -84,7 +84,7 @@
 - `SourceModel/station.py` 的 `girl()` 以手套表面为准，握把和中央横杆采用不同深度。塔楼由 `metro_tower()` 生成。围墙铜嵌饰使用朝外单面片。
 - `SourceModel/architecture.py` 的 `imperial_clock()` 直接在 XZ 平面画刻度与指针。检查 `20 • Clock portal` 和 `20 • Clock masonry` 两个分组。
 - `Tests/landmarks.py` 检查三档手掌接触、钟面射线、飞檐和标识。另用 `Tests/reimport.py` 读回真实交付文件。
-- 对照 `Installer/native.json` 与 v0.5.0，六个更新的文件均保留 `previous050`。本版使用单独的恢复记录。
+- 对照 `Installer/native.json` 与 v0.5.0，七个更新的文件均保留 `previous050`。本版使用单独的恢复记录。
 
 ## 5. 一键复现与验收命令
 
@@ -118,6 +118,11 @@ node build\versions.cjs
 pwsh -NoProfile -File Tests\InstallerSafety.ps1
 # 下面一项另需 UnityPy 和本机 CS2 游戏资源
 python Tests\content.py "<CS2_DIR>\Cities2_Data\resources.assets"
+
+# 单独重绘车站菜单图标时，在生成清单之前运行以下三行
+# $env:VIEWS = 'WhaleBayCity_Icon'
+# blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P SourceModel\render.py
+# Remove-Item Env:VIEWS
 
 # 4. 渲染 10 张预览图
 $env:PREVIEW_ONLY = '1'; $env:SIZE = '65'
