@@ -25,10 +25,10 @@ def canopy(x,y,r,color,seed):
   circle(x+u*r,y+v*r,r*rnd.uniform(.04,.15),'#ffffff34')
  circle(x,y,r*.11,'#173e36')
 text(50,58,'新春宫城    /    四庭种植图',36,bold=1)
-text(1230,55,'0.3.1     •     靠铁路侧',19,anchor='end')
+text(1230,55,'0.3.2     •     靠铁路侧',19,anchor='end')
 text(50,94,'依据车站预制件坐标绘制，四块大花园等比例展示。省略中轴小景和回廊，树冠为示意。',18,'#49645a')
 colors={'BirchTree01':'#72a55d','AppleTree01':'#859e43','SpruceTree01':'#315e57','PineTree01':'#366650','Bamboo01':'#5d9b67','Cypress01':'#497249','CherryBlossom01':'#ea9db0','StonePine01':'#23624e','WhaleBayCityYulanBloom':'#fffaf0','WhaleBayCityRedPlumBloom':'#c64755','WhaleBayCityGinkgoGold':'#e5ac28'}
-for i,(x,z,title,sub) in enumerate([(102,-140,'石松庭','倒影池、喷泉与错落的景石'),(-102,-140,'红梅庭','竹林、石组与一方静水'),(102,-66,'玉兰庭','樱花、喷泉与日光躺椅'),(-102,-66,'银杏庭','双池、花坛与对称林荫道')]):
+for i,(x,z,title,sub) in enumerate([(102,-140,'石松庭','双喷泉与错落的景石'),(-102,-140,'红梅庭','竹林、石组与圆形喷泉'),(102,-66,'玉兰庭','樱花、喷泉与日光躺椅'),(-102,-66,'银杏庭','双池、花坛与对称林荫道')]):
  X=330+i%2*620;Y=380+i//2*452
  text(X-279,Y-214,title,26,bold=1)
  text(X-174,Y-215,sub,18,'#49645a')
@@ -41,10 +41,7 @@ for i,(x,z,title,sub) in enumerate([(102,-140,'石松庭','倒影池、喷泉与
  for n,a,h,b in entries:
   u=x-a;v=b-z
   if abs(u)>35 or abs(v)>25:continue
-  if n=='ParkReflectionPond01':
-   box(u,v,7,14,'#e5e3d6',.5);box(u,v,6.2,13.2,'#55a9b7',.45)
-   for t in [-2,1,4]:box(u+.4,v+t,3,.13,'#a3d9d5')
-  elif n=='LargeFountain01':
+  if n=='LargeFountain01':
    circle(u,v,4.45,'#55a9b7','#fff9ea',.55)
    for k in [1,2.6]:circle(u,v,k,'none','#bfedea',.23)
   elif n in colors:canopy(u,v,7.1 if (u,v)==(0,0) else 2.55 if n in ('Bamboo01','Cypress01') else 3.65,colors[n],a*100+b)

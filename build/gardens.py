@@ -43,13 +43,13 @@ def dress(obj,x,z):
   hedge(sx*5,16,0,2.35,4,mix)
   hedge(sx*5,-16,0,-2.35,4,mix[::-1])
  if theme=='gold':
-  # Double reflecting pools flank a formal axis.
+  # Twin fountains flank a formal axis.
   for sx in (-1,1):
-   put('ParkReflectionPond01',sx*21,0)
+   put('LargeFountain01',sx*21,0)
    stone(sx*23,sx*11,1 if sx>0 else 3)
    seat(sx*16,-sx*10,False)
    put('GardenBench03',sx*15,0,sx*90)
-   hedge(sx*26,-7,0,2.25,7,mix)
+   hedge(sx*27.5,-7,0,2.25,7,mix)
  elif theme=='jade':
   # Fountain garden, open sun terrace and orchard.
   put('LargeFountain01',-21,0)
@@ -61,8 +61,8 @@ def dress(obj,x,z):
    hedge(26,3*k,0,2.2*k,6,mix)
   hedge(16,0,2.7,0,5,('Flowerbed01','Flowerbed02'))
  elif theme=='plum':
-  # A rock garden with a bamboo screen and a narrow pool.
-  put('ParkReflectionPond01',20,0)
+  # A rock garden with a bamboo screen and a fountain pool.
+  put('LargeFountain01',20,0)
   for u,v,i in [(-22,-7,1),(-17,-11,4),(-17,10,2),(-25,11,3),(18,11,7)]:
    stone(u,v,i)
   seat(-17,0)
@@ -71,7 +71,7 @@ def dress(obj,x,z):
  else:
   # Stone pine, mountain rocks and offset pools.
   tree('StonePine01',0,0)
-  put('ParkReflectionPond01',-20,-4)
+  put('LargeFountain01',-21.25,-4)
   put('LargeFountain01',21,7)
   for u,v,i in [(-23,8,5),(-18,12,4),(17,-11,3),(23,-11,7)]:stone(u,v,i)
   seat(17,-2,False)

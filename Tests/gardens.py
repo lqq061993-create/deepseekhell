@@ -19,7 +19,7 @@ for (x,z),specimen in centers.items():
  profiles.add(tuple(sorted(count.items())))
  assert sum(1 for n,i,k in local if n in species and (abs(x-i)>=18 or abs(z-k)>=16))>=18
  assert sum(v for n,v in count.items() if n.startswith('Boulder'))>=2
- assert count['ParkReflectionPond01']+count['LargeFountain01']>=1
+ assert count['LargeFountain01']==(2 if (x,z) in [(-102,-66),(102,-140)] else 1)
  assert count['DeckChair01']>=2 and count['FlowerBushCity02']>=2 and count['GreenBushCity01']>=2
  print(specimen,'perimeter trees',sum(1 for n,i,k in local if n in species and (i,k)!=(x,z)))
 assert len(profiles)==4
