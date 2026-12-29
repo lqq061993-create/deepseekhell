@@ -36,8 +36,10 @@ vt=np.asarray(M['29 • Gallery transfer towers'].v,dtype=np.float64)
 low=vt[vt[:,2]<60.0]
 assert (np.abs(low[:,0])>=51.5).all() and (np.abs(low[:,0])<=70.5).all(),('transfer tower shaft outside open canyon',np.abs(low[:,0]).min(),np.abs(low[:,0]).max())
 
-# 4. Mascot must include the diamond Fu plaque vertices protruding cleanly in front of her hands (Y < -154 after shift)
-vm=np.asarray(M['01 • Mascot'].v,dtype=np.float64)
-assert vm[:,1].min()<-154.0,('mascot Fu plaque missing in front of hands',vm[:,1].min())
-
-print('PASS: geometry grounding, integrated facade clock, open-canyon transfer towers, and mascot Fu plaque verified')
+# Test the actual source triangles at every LOD, including the coarse mittens.
+sys.path.insert(0,str(root/'Tests'))
+from landmarks import check_grips
+for level in range(3):
+ parts=M if level==0 else S.build(level)
+ check_grips(parts, level)
+print('PASS: structural grounding, facade clock, canyon and mascot palm contacts')

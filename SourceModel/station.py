@@ -88,9 +88,30 @@ def girl():
  v[:,2]-=min(v[:,2]);v*=46/max(v[:,2]);v[:,2]+=4.3
  uv*=1632/2048;uv[:,:,1]+=1-1632/2048
  G.model(v,dat['f'],uv)
- # Festive red-and-gold diamond '福' (Fu) plaque held securely in both hands, tilted slightly toward the entrance.
- cx,cy,cz=-1.0,-9.8,19.8
- D=5.6; thick=.55; tilt=.14
+ # The mitten fronts are at Y=-3.7, while the scarf reaches Y=-8.
+ # Bend the scroll ends back to the palms, keeping the crossbar clear of the body.
+ from architecture import rod
+ n=[12,8,6][lod]
+ grip_y=-3.70 if not far else -3.40
+ bar_y=-9.25
+ bar_z=18.7
+ rod([(-5.8,bar_y,bar_z),(5.8,bar_y,bar_z)],.43,'lacquer',n)
+ for side in (-1,1):
+  elbow=side*(8.0 if side<0 else 8.65)
+  end=elbow+side*3.0
+  rod([(side*5.6,bar_y,bar_z),(side*6.9,bar_y+.48,bar_z),
+       (elbow,grip_y-.35,bar_z),(elbow+side*.35,grip_y,bar_z),
+       (end,grip_y,bar_z)],.39,'lacquer',n)
+  for x,y,width,r in [(side*5.5,bar_y,.38,.52),(elbow+side*.3,grip_y,.32,.49),(end,grip_y,.65,.63)]:
+   rod([(x-width/2,y,bar_z),(x+width/2,y,bar_z)],r,'goldtip',n)
+  # Stepped end cap, closed on the outside.
+  cap=end+side*.53
+  rod([(end,grip_y,bar_z),(cap,grip_y,bar_z)],.42,'teal',n)
+  for i in range(n):
+   def rim(j):return (cap,grip_y+.42*cos(j*tau/n),bar_z+side*.42*sin(j*tau/n))
+   face([(cap,grip_y,bar_z),rim(i),rim(i+1)],'gold')
+ cx,cy,cz=0,-10.3,17.6
+ D=5.55; thick=.52; tilt=.045
  def dpt(dx,dz,dy=0):return (cx+dx,cy+dy-dz*tilt,cz+dz)
  def diamond_plate(rad,dy0,dy1,mat):
   f=[dpt(0,rad,dy0),dpt(rad,0,dy0),dpt(0,-rad,dy0),dpt(-rad,0,dy0)]
@@ -101,14 +122,15 @@ def girl():
  diamond_plate(D*.91,-thick*.66,thick*.66,'lacquer')
  diamond_plate(D*.83,-thick*.76,thick*.76,'wine')
  # Upright square 'fu' calligraphy inset on both front & back of the diamond plaque.
- s=D*.58
+ s=D*.485
  for side in (-1,1):
   dy=side*(thick*.84)
   p0=dpt(-s,-s,dy);p1=dpt(s,-s,dy);p2=dpt(s,s,dy);p3=dpt(-s,s,dy)
   quad(p0,p1,p2,p3,'fu') if side<0 else quad(p1,p0,p3,p2,'fu')
- # Support brackets anchored directly into her hands/forearms (zero air gap!) + twin golden silk tassels.
- beam(dpt(-2.2,0,thick*.4),(-1.6,-6.5,19.2),.68,.68,'gold')
- beam(dpt(2.2,0,thick*.4),(2.0,-6.5,19.2),.68,.68,'gold')
+ # Twin gold clasps bridge the gap from the bar to the upper edges.
+ for side in (-1,1):
+  x=side*4.1
+  beam((x,bar_y,bar_z),dpt(x,bar_z-cz,-.28),.43,.58,'goldtip')
  if not far:
   tip=dpt(0,-D,0)
   cone(tip[0],tip[1],tip[2]-.75,.42,.24,.82,'goldtip',8)
