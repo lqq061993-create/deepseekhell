@@ -3,8 +3,15 @@ import csv,json,math
 from collections import defaultdict
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
+def building(name,native=root/"Native"):
+ # Directory enumeration order varies. Exclude _LOD1/2 Mesh and reject duplicates.
+ files=[f for f in (native/name).glob(name+'_*.Prefab') if ' Mesh' not in f.name]
+ assert len(files)==1,(name,files)
+ j=json.loads(files[0].read_text(encoding='utf8').replace('$fstrref:',''))
+ assert j['name']==name
+ return j
 def station(native=root/"Native"):
- j=json.loads(next((native/'WhaleBayCity').glob('WhaleBayCity_578*.Prefab')).read_text().replace('$fstrref:',''))
+ j=building('WhaleBayCity',native)
  c={o['name']:o for o in j['components']['$rcontent']}
  return j,{t:c['ObjectSub'+t]['m_Sub'+t]['$rcontent'] for t in ['Objects','Nets','Areas']}
 def point(p):return tuple(p[k] for k in 'xyz')

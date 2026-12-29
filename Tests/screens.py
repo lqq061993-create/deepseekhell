@@ -22,7 +22,7 @@ class Screens(unittest.TestCase):
     self.assertIn(z,(56,68))
   self.assertEqual(sorted(y for n,x,y,z in props if n=='Integrated Tram Stop'),[0,0])
  def test_park(self):
-  p=json.loads(next((root/'Native/BlueWhalePavilionPark').glob('BlueWhalePavilionPark_*.Prefab')).read_text().replace('$fstrref:',''))
+  p=building('BlueWhalePavilionPark')
   data={t['name']:t for t in p['components']['$rcontent']}
   edges={}
   for l in data['ObjectSubLanes']['m_SubLanes']['$rcontent']:

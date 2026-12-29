@@ -3,8 +3,7 @@ from tracks import *
 import unittest
 ids=json.loads((root/'Network/vanilla.json').read_text())
 def check_front(name):
- f=next((root/'Native'/name).glob(name+'_*.Prefab'))
- j=json.loads(f.read_text().replace('$fstrref:',''))
+ j=building(name)
  front=j['m_LotDepth']*4
  assert '|Game.Prefabs.ObjectMeshInfo, Game' in j['m_Meshes']['$rcontent'][0]['$type']
 
