@@ -611,37 +611,44 @@ def clock_disc(x,y,z,r,thick,mat,n=64):
  p=[(x+r*cos(i*tau/n),y-thick/2,z+r*sin(i*tau/n)) for i in range(n)]
  q=[(a,y+thick/2,c) for a,_,c in p]
  for i in range(n):
-  j=(i+1)%n;quad(p[i],p[j],q[j],q[i],mat)
-  face([(x,y-thick/2,z),p[j],p[i]],mat)
-  face([(x,y+thick/2,z),q[i],q[j]],mat)
+  j=(i+1)%n;quad(p[i],q[i],q[j],p[j],mat)
+  face([(x,y-thick/2,z),p[i],p[j]],mat)
+  face([(x,y+thick/2,z),q[j],q[i]],mat)
 def clock_ring(x,y,z,r,R,mat,n=64):
  for i in range(n):
   a=i*tau/n;b=(i+1)*tau/n
   def pt(t,d):return (x+d*cos(t),y,z+d*sin(t))
-  quad(pt(a,r),pt(b,r),pt(b,R),pt(a,R),mat)
+  quad(pt(a,r),pt(a,R),pt(b,R),pt(b,r),mat)
 def imperial_clock():
  # The stone clock is mounted above the entrance eave, with a roof-integrated
  # masonry pedestal and a large Chinese gold calligraphy station plaque.
  n=[80,40,20][S.lod]
- x=0;y=-32.1;z=89.3
- box(0,-27.4,76.8,28,11.2,2.2,'marble')
+ x=0;y=-32.1;z=91.6
+ box(0,-27.4,77.5,28,11.2,1.5,'marble')
  box(0,-28.8,79,23,8.4,2.4,'cut')
- clock_disc(x,y,z,13.4,2.5,'marble',n)
+ # Extend only the back into the anchor. The face stays ahead of the plinth.
+ clock_disc(x,y+.35,z,13.4,3.2,'marble',n)
  clock_disc(x,y-1.28,z,11.6,.30,'ivory',n)
  clock_ring(x,y-1.46,z,11.45,12.66,'goldtip',n)
  clock_ring(x,y-1.48,z,10.35,10.55,'gold',n)
  clock_ring(x,y-1.49,z,12.88,13.2,'cut',n)
+ # Draw marks and hands in the XZ plane so their visible width is
+ # independent of angle. A generic horizontal beam swaps width and depth.
+ def stroke(a,start,end,width,depth,thickness,mat):
+  def corners(d):
+   return [(x+t*cos(a)-w*sin(a),y-d,z+t*sin(a)+w*cos(a))
+           for t,w in [(start,-width/2),(end,-width/2),(end,width/2),(start,width/2)]]
+  front=corners(depth);back=corners(depth-thickness)
+  face(front,mat);face(back[::-1],mat)
+  for j in range(4):quad(front[j-1],back[j-1],back[j],front[j],mat)
  for i in range(12):
-  a=pi/2-i*tau/12
-  R2=10.2;r=8.55 if i%3==0 else 9.2
-  u=(x+r*cos(a),y-1.61,z+r*sin(a));v=(x+R2*cos(a),y-1.61,z+R2*sin(a))
-  beam(u,v,.48 if i%3 else .83,.27,'gold' if i%3 else 'wine')
- # Static showpiece dial set to 10:08. Gold edges over dark hands.
+  major=i%3==0
+  stroke(pi/2-i*tau/12,8.55 if major else 9.2,10.2,.83 if major else .48,1.75,.34,'wine' if major else 'gold')
+ # Static dial at 10:08. The hub covers the joint of the two hands.
  for a,L,w in [(pi/2-(10+8/60)*tau/12,6.0,.82),(pi/2-8*tau/60,8.7,.50)]:
-  u=(x-.9*cos(a),y-1.72,z-.9*sin(a));v=(x+L*cos(a),y-1.72,z+L*sin(a))
-  beam(u,v,w,.42,'wine')
-  if not S.far:beam((u[0],y-1.98,u[2]),(v[0],y-1.98,v[2]),w*.32,.19,'goldtip')
- clock_disc(x,y-1.95,z,.86,.44,'goldtip',n//2)
+  stroke(a,-.5,L,w,1.94,.21,'wine')
+  if not S.far:stroke(a,0,L-.25,w*.32,1.99,.06,'goldtip')
+ clock_disc(x,y-1.8,z,.86,.8,'goldtip',n//2)
  if not S.far:
   for sg in [-1,1]:
    cloud(sg*12.5,y-1.35,z-3.7,5.9,4.5,sg,'marble')

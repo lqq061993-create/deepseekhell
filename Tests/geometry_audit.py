@@ -38,8 +38,9 @@ assert (np.abs(low[:,0])>=51.5).all() and (np.abs(low[:,0])<=70.5).all(),('trans
 
 # Test the actual source triangles at every LOD, including the coarse mittens.
 sys.path.insert(0,str(root/'Tests'))
-from landmarks import check_grips
+from landmarks import check_grips, check_clock
 for level in range(3):
  parts=M if level==0 else S.build(level)
  check_grips(parts, level)
+ check_clock(parts, level)
 print('PASS: structural grounding, facade clock, canyon and mascot palm contacts')

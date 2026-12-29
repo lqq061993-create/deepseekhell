@@ -1059,8 +1059,9 @@ def build(level):
  A.imperial_clock()
  transform(['20 • Clock portal'],[.95,.95,.95],[0,-88.2,12])
  # Solid carved masonry anchor bracket tying the integrated clock & plaque seamlessly into the main hall upper wall.
- box(0,-114.5,76.5,36,12.0,11.5,'marble')
- box(0,-114.5,87.5,26,12.0,12.0,'cut')
+ group('20 • Clock masonry')
+ box(0,-112.85,76.5,34,8.7,11.2,'marble')
+ box(0,-112.85,87.5,22,8.7,15,'cut')
  palace_supports()
  vault(-166,34,372,106,48,16,'17 • Jade vault ribs')
  vault(175,296,368,43,26,10,'18 • Rail canopy ribs',col_ys=[174,220,244,268,292])

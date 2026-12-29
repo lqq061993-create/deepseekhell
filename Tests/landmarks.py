@@ -20,3 +20,27 @@ def check_grips(parts, level):
     assert (abs(points[:, 0]) > 7).all(), (level, 'scroll penetrates torso')
     uv = np.asarray(mascot.uv[count*3:])
     assert np.count_nonzero(np.isclose(uv, S.ATLAS['fu'][:2]).all(axis=1)) >= 4, 'missing two-sided Fu'
+
+
+def check_clock(parts, level):
+    # Cast from the street through actual triangles, including large faces whose
+    # corners lie outside the dial. Ignore only the clock's own decoration.
+    clock = parts['20 • Clock portal']
+    dial = BVHTree.FromPolygons(clock.v, clock.f, all_triangles=True)
+    z = .95*91.6+12
+    for name, part in parts.items():
+        if not name.startswith(('10 ', '13 ', '20 ')) or part is clock:
+            continue
+        blocker = BVHTree.FromPolygons(part.v, part.f, all_triangles=True)
+        for x in np.arange(-12.6, 12.61, .3):
+            for h in np.arange(-12.6, 12.61, .3):
+                if x*x+h*h <= 12.6**2:
+                    hit = blocker.ray_cast((x, -126, z+h), (0, 1, 0), 6.1)[0]
+                    assert hit is None, (level, 'clock obscured', name, hit)
+    for i in range(12):
+        a = i*tau/12
+        # Check the twelve raised marks and the face just inside them.
+        for r, front in ((9.2, -120.28), (7.2, -120.0)):
+            p, normal, _, _ = dial.ray_cast((r*sin(a), -126, z+r*cos(a)), (0, 1, 0))
+            assert p and -120.9 < p.y < front and normal.y < -.9, (level, 'dial/mark', i, r, p, normal)
+    assert z - .95*13.4 > max(v[2] for v in clock.v if v[1] < -120.95), 'clock overlaps plaque'
