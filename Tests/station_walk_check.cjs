@@ -1,5 +1,5 @@
 // Offline network check for WhaleBayCity pedestrian graph:
-// all 169 CSV links (walk/stairs/escalator/platform/skywalk/crossing) must be generated into source/BayPaths.cs,
+// all 201 CSV links (walk/stairs/escalator/platform/skywalk/crossing) must be generated into source/BayPaths.cs,
 // zero-length duplicate edges must be removed, and the whole graph must be reachable from South.
 const fs = require('node:fs');
 process.chdir(require('node:path').resolve(__dirname,'..'));
@@ -72,7 +72,7 @@ else {
   }
 }
 
-// Graph reachability from South across BayPaths edges (node indices are 36+node in the prefab).
+// Graph reachability from South across BayPaths edges (node indices are 80+node in the prefab).
 if (edges.length) {
   const adj = ur.map(() => []);
   for (const [a, b] of edges) { if (a < ur.length && b < ur.length) { adj[a].push(b); adj[b].push(a); } }

@@ -20,8 +20,8 @@ using Unity.Mathematics;
 
 [assembly: AssemblyTitle("DFY_BlueWhale")]
 [assembly: AssemblyDescription("Blue Whale Station and Pavilion local editor asset generator")]
-[assembly: AssemblyVersion("0.3.0.0")]
-[assembly: AssemblyFileVersion("0.3.0.0")]
+[assembly: AssemblyVersion("0.3.1.0")]
+[assembly: AssemblyFileVersion("0.3.1.0")]
 namespace Dafeiyu.Pavilion
 {
     internal static class Mod
@@ -129,8 +129,8 @@ namespace Dafeiyu.Pavilion
             bay.Locales = new string[] { "zh-HANS", "zh-HANT", "en-US" };
             bay.Titles = new string[] { "蓝色大肥鱼站 · 新春宫城", "藍色大肥魚站 · 新春宮城", "Blue Whale Bay Station · Spring Palace City" };
             bay.Descs = new string[] {
-                "穿过钟楼下的站厅和水庭花园，可沿空中连廊前往后方铁路站台。前部一层设有轨电车，地下设两层地铁。",
-                "穿過鐘樓下的站廳和水庭花園，可沿空中連廊前往後方鐵路月台。前部一樓設有軌電車，地下設兩層地鐵。",
+                "穿过钟楼下的站厅和银杏花园，可沿空中连廊前往后方铁路站台。前部一层设有轨电车，地下设两层地铁。",
+                "穿過鐘樓下的站廳和銀杏花園，可沿空中連廊前往後方鐵路月台。前部一樓設有軌電車，地下設兩層地鐵。",
                 "Glass walkways span the gardens between the palace and the railway platforms. Trams stop at street level, with two metro levels below." };
             return new Target[] { pavilion, bay };
         }

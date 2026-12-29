@@ -70,12 +70,7 @@ def convert(group,parts,flat=False):
   scene.collection.children.link(co);co.objects.link(ob)
   ob['CS2_shell']=shell(group)
  return ob
-info={}
-for lev in [2,1,0]:
- M=build(lev)
- key=NAME+('_LOD'+str(lev) if lev else '')
- ob=convert(key,[part for n,part in M.items() if shell(n)],True)
- ob.select_set(True);bpy.context.view_layer.objects.active=ob
+def native_data(ob,key):
  if os.environ.get('NATIVE_TMP'):
   base=Path(os.environ['NATIVE_TMP'])/key
   me=ob.data
@@ -98,6 +93,13 @@ for lev in [2,1,0]:
   enc[w[:,0]>0,1] |= 0x8000
   np.savez(str(base),pos=v,nor=np.rint(n*32767).astype('<i2'),tan=enc.astype('<u2'),uv=arr(me.uv_layers.active.data,'uv',2).astype('<f2'))
   me.free_tangents()
+info={}
+for lev in [2,1,0]:
+ M=build(lev)
+ key=NAME+('_LOD'+str(lev) if lev else '')
+ ob=convert(key,[part for n,part in M.items() if shell(n)],True)
+ ob.select_set(True);bpy.context.view_layer.objects.active=ob
+ native_data(ob,key)
  bpy.context.view_layer.update()
  print('Export',key,len(ob.data.polygons),ob.dimensions[:],flush=True)
  info[key]={'triangles':len(ob.data.polygons),'bounds_m':list(ob.dimensions)}
@@ -107,6 +109,40 @@ bpy.ops.object.select_all(action='DESELECT')
 for k in sorted(M):
  if k.startswith('Coverage'):continue
  ob=convert(k,[M[k]]);ob.select_set(True)
+# Use the upstream double-sided FBX cutouts unchanged, with root-level instancing.
+from garden_assets import species,placements,scales
+from math import radians
+station_parts=list(bpy.context.selected_objects)
+for tag in species:
+ folder=ROOT/'SourceModel'/'Trees'/tag
+ bpy.ops.object.select_all(action='DESELECT')
+ bpy.ops.import_scene.fbx(filepath=str(folder/(tag+'.fbx')),use_image_search=False,bake_space_transform=True)
+ tree=next(o for o in bpy.context.selected_objects if o.type=='MESH')
+ bpy.context.view_layer.objects.active=tree
+ bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+ me=tree.data
+ assert all(len(f.vertices)==3 for f in me.polygons)
+ assert abs(tree.dimensions.z-{'GinkgoGold':13,'YulanBloom':7.5,'RedPlumBloom':4.46}[tag])<.02
+ tree.scale=(scales[tag],)*3
+ bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+ print('Upstream tree',tag,tree.dimensions[:],len(me.polygons),flush=True)
+ native_data(tree,NAME+tag)
+ leaves=bpy.data.materials.new(tag);leaves.use_nodes=True
+ me.materials.clear();me.materials.append(leaves)
+ shader=leaves.node_tree.nodes.get('Principled BSDF')
+ image=leaves.node_tree.nodes.new('ShaderNodeTexImage')
+ image.image=bpy.data.images.load(str(folder/(tag+'_BaseColor.png')))
+ image.image.pack();image.image.filepath='//../SourceModel/Trees/'+tag+'/'+tag+'_BaseColor.png'
+ leaves.node_tree.links.new(image.outputs[0],shader.inputs['Base Color'])
+ leaves.node_tree.links.new(image.outputs['Alpha'],shader.inputs['Alpha'])
+ leaves.blend_method='CLIP'
+ for species_name,x,y,z,yaw in placements():
+  if species_name!=tag:continue
+  ob=bpy.data.objects.new('Garden '+tag,me)
+  scene.collection.objects.link(ob);ob.location=(-x,-z,y);ob.rotation_euler.z=radians(yaw)
+  station_parts.append(ob)
+ bpy.data.objects.remove(tree,do_unlink=True)
+for ob in station_parts:ob.select_set(True)
 info['assembly']={k:len(bpy.data.objects[k].data.polygons) for k in M if k in bpy.data.objects}
 (ROOT/'Docs'/'mesh.json').write_text(json.dumps(info,indent=2,ensure_ascii=False),encoding='utf8')
 bpy.ops.export_scene.gltf(filepath=str(model/(NAME+'.glb')),export_format='GLB',use_selection=True,export_extras=True,export_yup=True,export_image_format='AUTO',export_cameras=False,export_lights=False,export_materials='EXPORT',export_texcoords=True,export_normals=True,export_animations=False)

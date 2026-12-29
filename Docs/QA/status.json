@@ -3,26 +3,45 @@
   "clean_start": true,
   "original_preflight": "FAILED: station height",
   "corrected_baseline": "PASS: 6 FBX, 30 textures, 2 icons, 42 hashes",
-  "tamper_test": "rejected",
-  "game_test": {
+  "tamper_test": "0.3.0 已验证，0.3.1 未重测。",
+  "version": "0.3.1",
+  "preflight": "pass",
+  "install_sandbox": "隔离副本验证，进程检查替换成测试目录断言。全新安装、重复安装、从 0.3.0 升级和恢复、旧 DLL 备份和恢复通过。",
+  "upgrade_restore": "pass",
+  "compiled": "1.7.0f1",
+  "reimport_blender": "导入三份上游 FBX，并导出场景和建筑网格。",
+  "native_static": {
+    "nodes": 174,
+    "edges": 201,
+    "platforms": 9,
+    "stops": 18,
+    "tracks": 18,
+    "segments": 62,
+    "track_nodes": 80,
+    "max_segment_m": 192,
+    "gardens": 4,
+    "specimens": 4,
+    "perimeter_trees": 88,
+    "maples": 12,
+    "reflection_ponds": 4,
+    "fountains": 2,
+    "rocks": 52
+  },
+  "previous_game_test_030": {
     "游戏": "1.7.0f1",
     "首次加载": "旧版 0.2.0 DLL 仍被加载，两项资产各注册两次，车站用地错误地显示为 40×40 格。",
     "修订后": "备份改为 .dfybak，重启后两项资产各注册一次，车站用地 50×76 格。",
-    "道路": "600 米直路建成，自动临路放置车站被游戏校验拒绝，原因待查。",
+    "道路": "在直路旁自动放置失败，用户反馈开启正常碰撞时也无法手动放置。",
     "列车停靠": "未验证",
-    "乘客换乘": "未验证",
-    "修订后恢复测试": "待运行"
+    "乘客换乘": "未验证"
   },
-  "version": "0.3.0",
-  "preflight": "pass",
-  "install_sandbox": "pass",
-  "upgrade_restore": "pass",
-  "compiled": "1.7.0f1",
-  "reimport_blender": "pass",
-  "native_static": {
-    "nodes": 146,
-    "edges": 169,
-    "platforms": 9,
-    "stops": 18
+  "game_test": {
+    "本次版本": "尚未安装到本机游戏，实机交接期间仅改工作区。",
+    "待复测": [
+      "正常碰撞放置及道路接入",
+      "材质与景观",
+      "停靠与换乘",
+      "保存与重载"
+    ]
   }
 }

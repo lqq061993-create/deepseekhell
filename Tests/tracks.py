@@ -2,13 +2,13 @@
 import csv,json,math
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
-def station():
- j=json.loads(next((root/'Native/WhaleBayCity').glob('WhaleBayCity_578*.Prefab')).read_text().replace('$fstrref:',''))
+def station(native=root/"Native"):
+ j=json.loads(next((native/'WhaleBayCity').glob('WhaleBayCity_578*.Prefab')).read_text().replace('$fstrref:',''))
  c={o['name']:o for o in j['components']['$rcontent']}
  return j,{t:c['ObjectSub'+t]['m_Sub'+t]['$rcontent'] for t in ['Objects','Nets','Areas']}
 def point(p):return tuple(p[k] for k in 'xyz')
-def check():
- j,c=station()
+def check(native=root/"Native"):
+ j,c=station(native)
  names={'UnityGUID:'+v:k for k,v in json.loads((root/'Network/vanilla.json').read_text()).items()}
  tracks=[e for e in c['Nets'] if 'Track' in names[e['m_NetPrefab']]]
  nodes=set()

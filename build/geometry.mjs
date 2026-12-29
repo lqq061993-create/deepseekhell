@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 await Promise.all([E.ready,D.ready]);
 const dir=fileURLToPath(new URL('../Native/',import.meta.url));
-for(const lod of ['','_LOD1','_LOD2']){
+for(const lod of ['','_LOD1','_LOD2','GinkgoGold','YulanBloom','RedPlumBloom']){
  const key='WhaleBayCity'+lod, input=process.argv[2]+'/'+key+'.';
  const h=read(input+'header'), n=h.readUInt32LE(86), chunks=[h];
  assert.equal(h.readUInt32LE(82),1);

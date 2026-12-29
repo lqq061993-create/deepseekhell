@@ -5,7 +5,7 @@ Import-Module Microsoft.PowerShell.Utility -ErrorAction Stop
 $root=Split-Path $PSScriptRoot
 $ProfileRoot=[IO.Path]::GetFullPath($ProfileRoot)
 $target=Join-Path $ProfileRoot 'ImportedData'
-$state=Join-Path $ProfileRoot 'ModBackups\DFY-native-030'
+$state=Join-Path $ProfileRoot 'ModBackups\DFY-native-031'
 $journal=Join-Path $state 'active.json'
 function AssertIdle {
     if(Get-Process -Name Cities2 -ErrorAction SilentlyContinue){throw '请先退出游戏。'}
@@ -52,7 +52,7 @@ function UndoChanges {
     Write-Host "已恢复到安装前，备份保留在 $backup"
 }
 $manifest=Join-Path $PSScriptRoot 'native.json'
-if((Digest $manifest) -ne 'a935a53c8f8959e0ebb275e96c3361aaa7f8491d69a43e2af50a588373143711'){throw '安装清单不完整，请重新解压。'}
+if((Digest $manifest) -ne '9df8ee6657f75be8846e483a04aa7c790f718f79563377c9db318c2b820d73ac'){throw '安装清单不完整，请重新解压。'}
 $data=Get-Content -LiteralPath $manifest -Raw -Encoding UTF8|ConvertFrom-Json
 $known=@{}
 foreach($item in $data){$known[$item.path]=$item.after}
@@ -73,7 +73,7 @@ foreach($item in $data){
     }
     $now=Digest $path
     if($now -eq $item.after){continue}
-    if($now -and $now -ne $item.before){throw "同名文件与已知版本不符，已保留 $path"}
+    if($now -and $now -ne $item.before -and $now -ne $item.previous){throw "同名文件与已知版本不符，已保留 $path"}
     $changes+=@{path=$item.path;before=$now}
 }
 foreach($name in 'BlueWhalePavilionPark','WhaleBayCity'){

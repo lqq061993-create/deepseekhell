@@ -559,7 +559,6 @@ def gallery(x,y,length,axis):
     box(X,Y,.29,.67,.67,.7,'marble')
 
 def garden():
- from architecture import pagoda_storey
  group('21 • Moon garden')
  plan(0,102,.116,360,158,'walk')
  for s in [-1,1]:
@@ -567,19 +566,7 @@ def garden():
    for y in (66,140):
     box(x*s,y,.133,w,52,.27,'marble',False)
     plan(x*s,y,.41,w-1,51,'grass')
-    for side in [-1,1]:
-     box(x*s+side*(w/2-2),y,.42,1.6,47,.66,'hedge',False)
-     if not far:
-      for j in range(11):
-       box(x*s+side*(w/2-2),y-21+j*4.2,1.09,1.25,2.15,.17,'coral' if j%2 else 'ivory',False)
-  for y in [66,140]:
-   x=102*s
-   arc(x,y,.46,0,22,'ivory',48)
-   arc(x,y,.48,0,20,'pool',48)
-   for r in (9,16,19):arc(x,y,.51,r,r+.27,'foam',48)
-   cone(x,y,.52,6,5,1,'marble',16)
-   pagoda_storey(x,y,1.52,4.6,3.9,3.1,1.3,True)
-   for side in [-1,1]:box(x,y+side*15,.54,3.4,23,.26,'gold')
+    # Keep the existing lawn as a base. Native surfaces and props dress it in-game.
   for y in [61,144]:
    x=s*28
    arc(x,y,.44,0,11,'pearl',36)
@@ -594,10 +581,9 @@ def garden():
  for y in [28,103,178]:gallery(0,y,312,'EW')
  gallery(0,103,150,'NS')
  group('23 • Garden promenades')
- for x in [-102,-62,62,102]:
+ for x in [-62,62]:
   plan(x,103,.19,5.6,150,'paver')
- for y in [66,140]:
-  for x in [-102,102]:plan(x,y,.53,3.6,51,'pearl')
+
 
 def build(level):
  global meshes,lod,near,far

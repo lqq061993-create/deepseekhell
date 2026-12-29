@@ -26,3 +26,7 @@ SOFTWARE.
 Station model source and original atlas inputs
 https://github.com/lqq061993-create/Deepseek/tree/0487ca2217a4dbd9b94f7c62c12dad0732eeffb6/Source
 Modified station generator, architecture, export and rendering scripts. Game prop references refer to the installed game. No game assemblies are included.
+
+Garden tree source supplied by the project owner
+https://github.com/lqq061993-create/city-skylines/tree/b854bbe4a8711f0ca92f4794f22a1986d54231c7/assets
+GinkgoGold, YulanBloom and RedPlumBloom. FBX and corresponding textures were verified against the upstream SHA256SUMS. Uniform scale and placement applied in the station. Other plants, stones and pools reference installed game prefabs only.

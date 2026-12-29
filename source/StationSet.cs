@@ -92,9 +92,12 @@ namespace Dafeiyu.Pavilion
             return result;
         }
 
-        private void Place(string name, float3 position, float yaw)
+        private void Place(string name, float3 position, float yaw, float age)
         {
-            details.Add(StopObject(BuiltIn<ObjectPrefab>(name), position, yaw));
+            var prop = StopObject(BuiltIn<ObjectPrefab>(name), position, yaw);
+            prop.m_Age = age;
+            prop.m_PreserveAge = age > 0;
+            details.Add(prop);
         }
 
         private void Track(string name, float3 a, float3 b, int i, int j)

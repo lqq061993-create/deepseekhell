@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parents[1]
 native=Path(sys.argv[1]) if len(sys.argv)>1 else root/'Native'
 ids={v:k for k,v in json.loads((root/'Network/vanilla.json').read_text()).items()}
 cids={f.read_text().strip():f for f in native.rglob('*.cid') if 'Whale' in f.name}
-assert len(cids)==58
+assert len(cids)==82 and len([p for p in native.rglob("*.cid") if "Whale" in p.name])==82
 for cid,path in cids.items():assert path.with_suffix('').is_file()
 for f in native.rglob('*Whale*.Prefab'):
  for ref in re.findall(r'(?:CID:|assetdb://global/)([a-f0-9]{32})',f.read_text()):
@@ -22,10 +22,10 @@ for f in native.glob('*Whale*.Geometry'):
  assert struct.unpack_from('<HII',b)==(1,1,3)
  count,idx=struct.unpack_from('<2I',b,86)
  assert len(b)==138+sum(struct.unpack_from('<15I',b,22))
- mesh=next((native/f.name.split('_')[0]).glob(f.name.rsplit('_',1)[0]+' Mesh_*.Prefab'))
+ mesh=next((native/('WhaleBayCity' if f.name.startswith('WhaleBayCity') else 'BlueWhalePavilionPark')).glob(f.name.rsplit('_',1)[0]+' Mesh_*.Prefab'))
  for key,val in [('Index',idx),('Vertex',count)]:
   assert int(re.search('"m_'+key+'Count": (\\d+)',mesh.read_text())[1])==val
-print('All 58 asset IDs and geometry/texture references checked')
+print('All 82 asset IDs and geometry/texture references checked')
 def pos(p):return (p['x'],p['y'],p['z'])
 def name(ref):return ids[ref.split(':')[1]]
 def components(n,size):
@@ -54,10 +54,10 @@ assert all(name(l['m_LanePrefab'])=='Invisible Pedestrian Lane 2' for l in p['Su
 for target in [s,p]:
  props=Counter(name(o['m_Object']) for o in target['SubObjects'])
  assert all(props[item] for item in ['DeckChair01','Kiosk01','Parasol01','TableCommercial01'])
- assert not any('Tree' in k or 'Bush' in k for k in props)
+ if target is p:assert not any('Tree' in k or 'Bush' in k for k in props)
  print('props',props)
 from tracks import check
-check()
+check(native)
 nets=s['SubNets']
 firstWalk=next(i for i,n in enumerate(nets) if name(n['m_NetPrefab'])=='Invisible Pedestrian Path')
 edges=defaultdict(set);points={}
@@ -78,10 +78,10 @@ assert min(edges)==entrance
 todo=[entrance];seen=set()
 while todo:
  k=todo.pop();seen.add(k);todo.extend(edges[k]-seen)
-assert seen==set(edges) and len(seen)==146
+assert seen==set(edges) and len(seen)==174
 stops=[pos(o['m_Position']) for o in s['SubObjects'] if name(o['m_Object']).startswith('Integrated')]
 assert len(stops)==18
-assert len(s['SubAreas'])==10
+assert len(s['SubAreas'])==62
 for area in s['SubAreas'][:9]:
  a,_,b,_,close=[pos(q) for q in area['m_NodePositions']['$rcontent']]
  assert close==a

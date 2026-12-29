@@ -1,6 +1,6 @@
 {
   "WhaleBayCity_LOD2": {
-    "triangles": 61837,
+    "triangles": 58193,
     "bounds_m": [
       400.0,
       608.0,
@@ -8,7 +8,7 @@
     ]
   },
   "WhaleBayCity_LOD1": {
-    "triangles": 290572,
+    "triangles": 278192,
     "bounds_m": [
       400.0,
       608.0,
@@ -16,7 +16,7 @@
     ]
   },
   "WhaleBayCity": {
-    "triangles": 798382,
+    "triangles": 771410,
     "bounds_m": [
       400.0,
       608.0,
@@ -53,9 +53,9 @@
     "L1 • Guide rails": 4912,
     "L2 • Structure": 4080,
     "L2 • Guide rails": 19648,
-    "21 • Moon garden": 13786,
-    "22 • Vermilion garden cloisters": 76396,
-    "23 • Garden promenades": 16,
+    "21 • Moon garden": 306,
+    "22 • Vermilion garden cloisters": 62916,
+    "23 • Garden promenades": 4,
     "25 • Crystal bridge frames": 6328,
     "26 • Escalators": 73944,
     "29 • Gallery transfer towers": 480

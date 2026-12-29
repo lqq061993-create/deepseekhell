@@ -1,14 +1,14 @@
-# 0.3.0 离线验收
+# 0.3.1 离线验收
 
-基线为 deepseekhell 的 e2eeffb。目标环境为 Windows 下的《都市：天际线 II》1.7.0f1。未启动游戏，未操作城市。
+目标版本为《都市：天际线 II》1.7.0f1。0.3.0 的实机测试曾出现同名资产重复注册，用 .dfybak 保存旧文件后已恢复为单一车站和 50 × 76 格用地。但正常碰撞下放置未通过。0.3.1 没有操作游戏或存档。
 
-## 验收记录
+## 变更和复核
 
-- Blender 4.3.2 回读 6 个 FBX。车站三档为 798382、290572、61837 个三角面，宽 400 米、深 608 米、高 154.46 米。幻想馆三档为 50634、16301、487 个三角面，宽深各 64 米。移除了原先合并在幻想馆模型中的 12 组树池和车站的程序化树木。GLB 回读 35 个网格，带独立半透明玻璃和参考轨道。
-- 三档车站模型沿 8 条铁路、2 条电车轨迹逐三角面检查，轨心两侧各 1.7 米、轨面以上 0.1 至 5 米无建筑网格侵入。地下轨道由游戏生成。接线高度见 Ready-Package.txt。
-- 原步道包含平面长度为零的竖向边。新布局按站台和连廊重建，取消横跨水池的整块可步行区。169 条步道使用连续的节点编号，146 个节点从正门可达。9 个候车区分别包含两个停靠点以及至少一个步道节点和接入标记。14 组主换乘扶梯和两座塔楼内的折返梯只表达高差和行走方向。
-- 车站原生 Geometry 由 Blender 导出的顶点和索引重新编码，逐数据流解码核对。幻想馆近中景同时过滤 FBX 和游戏索引。原生包沿用旧版内容标识，检查了 58 个资源及其 58 个 CID 文件。新装、重复安装、未知文件拒绝、旧版副本升级与恢复均在隔离目录运行。
-- 仍需在测试城市核对菜单、地块上限、临路提示、材质与夜景、站台寻路、实际运行线路和重载。请分别检查两座建筑。公交区和停车区为景观，未新增可运营线路。若已有旧版存档，先另存，勿直接覆盖原存档。
+- 上版铁路、地铁和电车单段为 400 或 608 米。根据本机版本的网络长度校验，分为 62 段，共用 80 个轨道节点。18 条轨迹逐条核对方向、外接点和连续性，最大段长 192 米，停靠中心距接缝至少 50 米。仍可能存在其他影响放置的条件。
+- 174 个人行节点、201 段步道、9 个站台候车区与 18 个停靠点通过静态检查。四条绕树步道都连到正门。静态检查无法证明游戏能放置或模拟乘客换乘。
+- 车站三档网格为 771410、278192、58193 个三角面。三棵来自素材分支的树分别有 16868、17657、17120 个三角面，单独引用渲染网格。树木尺寸和贴图通道已核对。52 块铺地由 28 块草地和 24 块路面构成。主树与外围树干均通过地面步道间距检查。
+- 已检查 82 个资源及其标识，解码校验重建的几何数据，编译开发代码。安装测试仅在工作区副本进行，测试脚本用固定的隔离目录断言代替进程查询，发行脚本保留运行中禁止安装的检查。全新安装、重复安装、从 0.3.0 升级和恢复、旧版 DLL 备份与恢复通过。
+- 下一次实机检查请记录正常碰撞下的选址提示、临路状态、站台接轨、线路车辆和乘客行为。检查银杏、玉兰与红梅的透明裁切，四座倒影池和两座喷泉的显示，草地与地面高差，保存后重载。平面图是坐标示意，Blender 预览只包含上游树木和主体建筑。
 
 ## 开发者复核
 
@@ -20,6 +20,8 @@ $env:NATIVE_TMP=(New-Item -ItemType Directory -Force dist/streams).FullName
 npm install --no-save --ignore-scripts meshoptimizer@1.3.0
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P SourceModel/export.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P SourceModel/render.py
+py -m pip install numpy pillow texture2ddecoder ispc_texcomp
+py build/trees.py
 py build/geometry.py $env:NATIVE_TMP
 node build/geometry.mjs $env:NATIVE_TMP
 py build/layout.py
@@ -32,6 +34,8 @@ py build/manifest.py
 ~~~powershell
 py Tests/preflight.py
 py Tests/native.py
+py Tests/gardens.py
+py build/plan.py
 node Tests/station_walk_check.cjs
 node Tests/station_road_check.cjs
 pwsh -NoProfile -File Tests/InstallerSafety.ps1

@@ -3,7 +3,7 @@ import numpy as np,sys,re,struct
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 tmp=Path(sys.argv[1])
-for lod in ('','_LOD1','_LOD2'):
+for lod in ('','_LOD1','_LOD2','GinkgoGold','YulanBloom','RedPlumBloom'):
  key='WhaleBayCity'+lod
  d=np.load(tmp/(key+'.npz'))
  p=d['pos']

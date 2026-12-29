@@ -7,7 +7,7 @@ bpy.ops.wm.open_mainfile(filepath=str(ROOT/'Model/WhaleBayCity.blend'),load_ui=F
 s=bpy.context.scene
 s.render.engine='CYCLES'
 s.render.use_stamp_filename=False
-s.cycles.samples=6
+s.cycles.samples=4 if os.environ.get('PREVIEW_ONLY') else 6
 s.cycles.max_bounces=4
 s.cycles.transparent_max_bounces=16
 s.cycles.use_denoising=True
@@ -16,7 +16,7 @@ try:
  prefs.compute_device_type='CUDA'
  prefs.refresh_devices()
  for d in prefs.devices:d.use=d.type=='CUDA'
- if any(d.use for d in prefs.devices):s.cycles.device='GPU'
+ if not os.environ.get('PREVIEW_ONLY') and any(d.use for d in prefs.devices):s.cycles.device='GPU'
 except Exception as ex:print('Using CPU',ex)
 s.view_settings.view_transform='Khronos PBR Neutral'
 s.world=bpy.data.worlds.new('Soft sky')
@@ -53,9 +53,11 @@ def photo(name,pos,target,scale,wh=(1920,1440),layers='above'):
 
 photo('GrandStation',(565,-410,530),(0,4,38),865,(1760,1320))
 photo('StationFront',(109,-800,329),(0,-105,54),530,(1560,1024))
-photo('MoonGarden',(-328,506,355),(0,91,52),630,(1560,1120))
+photo('MoonGarden',(102,120,290),(102,103,0),160,(1200,1160))
+photo('Trees',(85,23,27),(102,66,9),43,(1280,848))
 photo('Platform',(130,130,78),(31,218,12),210,(1344,864))
 
+if os.environ.get('PREVIEW_ONLY'):sys.exit(0)
 pl.hide_render=True
 s.render.film_transparent=True
 def menu(name,loc,target,scale):

@@ -1,6 +1,10 @@
 from pathlib import Path
 import json,math,csv,re,copy
 root=Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0,str(root/'SourceModel'))
+from garden_assets import placements,asset_id
+from gardens import dress,TREES
 native=root/'Native'
 network=root/'Network'
 guids=json.loads((network/'vanilla.json').read_text(encoding='utf8'))
@@ -57,6 +61,8 @@ def obj(name,point,yaw=0,pavilion=False):
  o=copy.deepcopy(origObj)
  o['m_Object']='UnityGUID:'+guids[name]
  o['m_Position']=vec(point)
+ o['m_PreserveAge']=name in TREES
+ o['m_Age']=.45 if name in TREES else 0
  v=o['m_Rotation']['value']
  v.update(x=0,y=round(math.sin(math.radians(yaw/2)),8),z=0,w=round(math.cos(math.radians(yaw/2)),8))
  if pavilion:
@@ -152,7 +158,13 @@ for s in (-1,1):
   row=[0,62,102,156] if z!=-28 else [0,62,102,121,156]
   chain('walk',*((u*s,.27,z) for u in row))
  for z in [-66,-140]:
-  chain('walk',(102*s,.27,-28 if z==-66 else -103),(102*s,.8,z),(102*s,.27,-103 if z==-66 else -178))
+  cx=102*s
+  top=(cx,.43,z+10);bottom=(cx,.43,z-10)
+  chain('walk',(cx,.27,-28 if z==-66 else -103),top)
+  chain('walk',bottom,(cx,.27,-103 if z==-66 else -178))
+  for k in (-1,1):
+   u=cx+k*11
+   chain('walk',top,(u,.43,z+10),(u,.43,z),(u,.43,z-10),bottom)
 chain('skywalk',(0,63.39,106),(0,65.21,34))
 chain('walk',(0,.27,-28),(0,.27,-103),(0,.27,-178))
 chain('platform',(-4,.51,62),(4,.51,62))
@@ -192,15 +204,46 @@ for s in (-1,1):
  obj('GardenBench03',(s*6.2,.07,-25.7),0,True)
  for z in (207,232,257,282):loungers(s*26,z,.14)
  obj('Kiosk01',(s*26,.14,186),-90*s)
- for x in [18,33]:patio(s*x,191,.14)
+ for x in [18,30]:patio(s*x,191,.14)
  for z in [-49,-84,-121,-156]:
-  for x in (73,131,21,35):obj('Flowerbed02',(s*x,.41,z))
+  for x in (21,35):obj('Flowerbed02',(s*x,.41,z))
  for z in [-59,-85,-122,-150]:
   loungers(s*147,z,.14)
   patio(s*45,z,.14)
  for z in [-94,-112]:obj('Kiosk01',(s*81,.14,z),0 if z<-100 else 180)
  for x in (15,32,70,88,117,134):
   for z in [-35,-171]:obj('GardenBench03',(s*x,.14,z),0 if z<-100 else 180)
+# Actual game sub-areas, kept disjoint so their rendering order is immaterial.
+for x in (-102,102):
+ for z in (-66,-140):
+  def tile(type,a,b,c,d):rectangle(type+' Surface 01',x+a,x+b,.42,z+c,z+d)
+  tile('Grass',-9,9,-8,8)
+  for k in (-1,1):
+   def span(a,b):return sorted((a*k,b*k))
+   tile('Grass',*span(13,35),-25,25)
+   tile('Pavement',*span(9,13),-8,8)
+   tile('Pavement',-13,13,*span(8,12))
+   tile('Pavement',-2,2,*span(12,25))
+   for l in (-1,1):
+    tile('Grass',*span(2,13),*sorted((12*l,25*l)))
+  dress(obj,x,z)
+for s in (-1,1):
+ for z in (191,210,229,248,267,286):
+  obj('SycamoreMaple01',(s*35,.14,z),z*9%360)
+  for k in (-1,1):
+   obj('Flowerbed01',(s*35,.14,z+5*k),90)
+   obj('FlowerBushCity02',(s*38,.14,z+4*k),s*k*50)
+ for z in (202,224,245,272,291):
+  obj('Flowerbed02',(s*18.9,.14,z),90)
+# Share one RenderPrefab per upstream FBX. Keep the original shell at index 0.
+meshes=bay['m_Meshes']['$rcontent']
+del meshes[1:]
+for tag,x,y,z,angle in placements():
+ m=copy.deepcopy(meshes[0]);m['m_Mesh']='CID:'+asset_id('WhaleBayCity'+tag+' Mesh.Prefab')
+ m['m_Position']=vec((x,y,z))
+ m['m_Rotation']['value'].update(y=round(math.sin(math.radians(angle/2)),8),w=round(math.cos(math.radians(angle/2)),8))
+ meshes.append(m)
+
 write(bf,bay);write(pf,park)
 print(len(nodes),'nodes',len(links),'links',len(objs),'station objects',len(pObjs),'pavilion objects')
 
@@ -217,7 +260,7 @@ def method(name,rows):
 def placement(o):
  q=o['m_Rotation']['value']
  yaw=round(2*math.degrees(math.atan2(q['y'],q['w'])),4)
- return f'Place("{lookup[o["m_Object"]]}", {vector(o["m_Position"])}, {yaw}f)'
+ return f'Place("{lookup[o["m_Object"]]}", {vector(o["m_Position"])}, {yaw}f, {o["m_Age"]}f)'
 method('PavilionDetails',map(placement,pObjs))
 method('StationDetails',map(placement,objs))
 cs.extend([f'        private const int TrackEdges = {trackEdges};',f'        private const int TrackNodes = {trackNodes};'])
