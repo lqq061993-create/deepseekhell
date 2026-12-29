@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build DFY_BlueWhale.dll against a local Cities: Skylines II install.
 # One mod carries both local buildings: BlueWhalePavilionPark (8x8 landmark) and
-# WhaleBayCity (40x40 station model). The game ships its own Mono profile in
+# WhaleBayCity (50x76 station model). The game ships its own Mono profile in
 # Cities2_Data/Managed, so the mod is compiled with the SDK Roslyn csc against
 # those assemblies instead of a .NET targeting pack.
 # Usage: ./build/build.sh ["D:/steam/steamapps/common/Cities Skylines II"]

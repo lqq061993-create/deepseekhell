@@ -1,0 +1,72 @@
+{
+  "WhaleBayCity_LOD2": {
+    "triangles": 51283,
+    "bounds_m": [
+      400.0,
+      608.0,
+      154.4597625732422
+    ]
+  },
+  "WhaleBayCity_LOD1": {
+    "triangles": 292460,
+    "bounds_m": [
+      400.0,
+      608.0,
+      154.45989990234375
+    ]
+  },
+  "WhaleBayCity": {
+    "triangles": 786012,
+    "bounds_m": [
+      400.0,
+      608.0,
+      154.45994567871094
+    ]
+  },
+  "assembly": {
+    "01 • Mascot": 31140,
+    "00 • Concourse ground": 680,
+    "02 • Halo and reflecting pool": 3044,
+    "09 • Avenue signs": 140,
+    "03 • West parking": 18770,
+    "04 • West bus terminal": 18566,
+    "05 • Metro entries": 42984,
+    "Crystal • Glass sheets": 2544,
+    "B1 • Metro lifts upper": 632,
+    "B2 • Metro lifts lower": 632,
+    "07 • Covered transfers": 18370,
+    "B1 • Underground": 472,
+    "B1 • Guide rails": 8144,
+    "B2 • Underground": 524,
+    "B2 • Guide rails": 8144,
+    "10 • Vermilion main hall": 52250,
+    "11 • Jade cloud portal": 8298,
+    "12 • East and west pavilions": 124172,
+    "13 • Jade skybridges": 25880,
+    "14 • Imperial rear palace compound": 54172,
+    "15 • Western pagoda compound": 33070,
+    "16 • Eastern pavilion compound": 50840,
+    "20 • Clock portal": 3034,
+    "20 • Clock masonry": 24,
+    "19 • Grounded palace podiums and cloud-ear colonnade": 30484,
+    "17 • Jade vault ribs": 20476,
+    "18 • Rail canopy ribs": 13204,
+    "L1 • Structure": 22,
+    "L1 • Guide rails": 4912,
+    "L2 • Structure": 15576,
+    "L2 • Guide rails": 9824,
+    "L3 • Structure": 15576,
+    "L3 • Guide rails": 9824,
+    "27 • L1 bus transitway and L2 elevated highway": 15980,
+    "21 • Moon garden": 306,
+    "22 • Vermilion garden cloisters": 46620,
+    "23 • Garden promenades": 4,
+    "30 • Palace garden staircase": 13660,
+    "31 • Carved stone and iron boundary": 29880,
+    "32 • Stone flower baskets": 3648,
+    "28 • Symmetric wing cloisters and pavilions": 33582,
+    "25 • Crystal bridge frames": 22160,
+    "26 • Escalators": 17272,
+    "29 • Gallery transfer towers": 1776
+  }
+}

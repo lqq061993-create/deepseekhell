@@ -1,7 +1,8 @@
 // Offline network check for WhaleBayCity pedestrian graph:
-// all 94 CSV links (walk/stairs/lift/platform/skywalk/crossing) must be generated into source/BayPaths.cs,
+// all CSV links (walk/stairs/escalator/platform/skywalk/crossing) must be generated into source/BayPaths.cs,
 // zero-length duplicate edges must be removed, and the whole graph must be reachable from South.
 const fs = require('node:fs');
+process.chdir(require('node:path').resolve(__dirname,'..'));
 let failed = 0;
 function ok(m) { console.log('OK   ' + m); }
 function fail(m) { console.log('FAIL ' + m); failed++; }
@@ -28,7 +29,7 @@ for (const r of nr) {
 const types = {};
 for (const r of lr) types[r[2]] = (types[r[2]] || 0) + 1;
 console.log('INFO CSV nodes=' + nr.length + ' (unique ' + ur.length + ') links=' + lr.length + ' types=' + JSON.stringify(types));
-for (const t of ['walk', 'stairs', 'lift', 'platform', 'skywalk', 'crossing'])
+for (const t of ['walk', 'stairs', 'escalator', 'platform', 'skywalk', 'crossing'])
   if (!types[t]) fail('CSV missing link type ' + t);
 
 const src = fs.readFileSync('source/BayPaths.cs', 'utf8');
@@ -43,12 +44,14 @@ const lnums = src.slice(lt + 1, le).split(',').map(x => x.trim()).filter(x => x.
 const edges = []; for (let i = 0; i + 1 < lnums.length; i += 2) edges.push([lnums[i], lnums[i + 1]]);
 // Expected valid edges = CSV links minus zero-length ones (Bhall/B2X same position)
 const pos = {}; ur.forEach((r, i) => { pos[i] = [+r[1], +r[2], +r[3]]; });
-let expected = 0, zero = 0;
+const valid = [];
+let zero = 0;
 for (const r of lr) {
   const a = idmap[r[0]], b = idmap[r[1]];
   const dx = pos[a][0] - pos[b][0], dy = pos[a][1] - pos[b][1], dz = pos[a][2] - pos[b][2];
-  if (Math.sqrt(dx * dx + dy * dy + dz * dz) < 0.001) zero++; else expected++;
+  if (Math.sqrt(dx * dx + dy * dy + dz * dz) < 0.001) zero++; else valid.push([a, b, r[2]]);
 }
+const expected = valid.length;
 console.log('INFO CSV valid edges=' + expected + ' zero=' + zero);
 if (edges.length !== expected) fail('BayPaths.Links has ' + edges.length + ' edges, expected ' + expected + ' (all CSV types, zero-length removed)');
 else ok('BayPaths.Links includes all valid CSV edges (' + edges.length + ')');
@@ -62,16 +65,16 @@ else {
   else {
     const got = {}; ltypes.forEach(t => { got[t] = (got[t] || 0) + 1; });
     console.log('INFO BayPaths types=' + JSON.stringify(got));
-    for (const t of ['lift', 'stairs', 'platform', 'skywalk'])
-      if (!got[t]) fail('BayPaths missing ' + t + ' links');
-    if (got.lift !== 21) fail('lift links ' + got.lift + ' != 21');
-    if (got.stairs !== 2) fail('stairs links ' + got.stairs + ' != 2');
-    if (got.skywalk !== 21) fail('skywalk links ' + got.skywalk + ' != 21');
-    if (!failed) ok('LinkTypes carries all CSV types (lift 21, stairs 2, skywalk 21 ...)');
+    if (lnums.length !== 2 * valid.length) fail('Unexpected Links length');
+    valid.forEach(([a, b, type], i) => {
+      if (edges[i]?.[0] !== a || edges[i]?.[1] !== b || ltypes[i] !== type)
+        fail('CSV mismatch at link ' + i + ', expected ' + [a, b, type]);
+    });
+    if (!failed) ok('Endpoints and types match every nonzero CSV link');
   }
 }
 
-// Graph reachability from South across BayPaths edges (node indices are 1000+node in the prefab).
+// Graph reachability from South across BayPaths edges (node indices are 80+node in the prefab).
 if (edges.length) {
   const adj = ur.map(() => []);
   for (const [a, b] of edges) { if (a < ur.length && b < ur.length) { adj[a].push(b); adj[b].push(a); } }

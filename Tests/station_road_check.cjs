@@ -1,7 +1,8 @@
 // Offline regression for station road placement: the import template must carry the final lot
-// (TrainStation01 clone default lot is 25x14; on a 40x40 station the front road anchor is z=160m,
+// (TrainStation01 clone default lot is 25x14; on a 50x76 station the front road anchor is z=304m,
 //  while the template lot would put it at z=56m -> the game reports no road access).
 const fs = require('node:fs');
+process.chdir(require('node:path').resolve(__dirname,'..'));
 let failed = 0;
 function ok(m) { console.log('OK   ' + m); }
 function fail(m) { console.log('FAIL ' + m); failed++; }
@@ -24,8 +25,8 @@ else {
 
 // Static target expectation
 const m = /bay\.LotW\s*=\s*([0-9]+);\s*bay\.LotD\s*=\s*([0-9]+)/.exec(src);
-if (!m || m[1] != '40' || m[2] != '40') fail('WhaleBayCity target lot is not 40x40 in CreateTargets');
-else ok('target lot is 40x40 (front road anchor z = 160m)');
+if (!m || m[1] != '50' || m[2] != '76') fail('WhaleBayCity target lot is not 50x76 in CreateTargets');
+else ok('target lot is 50x76 (front road anchor z = 304m)');
 
 // Optional: validate the saved user prefab if present (set CS2_PROFILE to the game profile folder).
 const prof = (process.env && process.env.CS2_PROFILE) ? process.env.CS2_PROFILE : null;
@@ -33,27 +34,31 @@ const dir = prof ? prof + '/ImportedData/WhaleBayCity' : null;
 if (!dir) console.log('SKIP saved prefab check (set CS2_PROFILE)');
 else try {
   const files = fs.readdirSync(dir).filter(f => f.endsWith('.Prefab') && f.indexOf('Mesh') < 0);
-  if (files.length !== 1) { console.log('SKIP saved prefab not present (offline only)'); }
+  if (files.length !== 1) { fail('saved prefab missing or duplicated'); }
   else {
     let s = fs.readFileSync(dir + '/' + files[0], 'utf8').replaceAll('$fstrref:', '');
     const j = JSON.parse(s);
-    if (j.m_LotWidth !== 40 || j.m_LotDepth !== 40) fail('saved prefab lot is ' + j.m_LotWidth + 'x' + j.m_LotDepth + ', expected 40x40');
-    else ok('saved prefab lot = 40x40');
+    if (j.m_LotWidth !== 50 || j.m_LotDepth !== 76) fail('saved prefab lot is ' + j.m_LotWidth + 'x' + j.m_LotDepth + ', expected 50x76');
+    else ok('saved prefab lot = 50x76');
     if (j.m_AccessType !== 0) fail('saved prefab access type is not Front(0)');
     else ok('saved prefab access type = Front');
     const meshes = j.m_Meshes.$rcontent;
-    if (!meshes || meshes.length !== 1) fail('saved prefab has unexpected main mesh count');
-    else ok('saved prefab has one main mesh');
-    // Mesh prefab bounds: must fit inside lot*8 + 0.5m
-    const mf = fs.readdirSync(dir).filter(f => f.endsWith('.Prefab') && f.indexOf('Mesh') >= 0 && f.indexOf('LOD') < 0)[0];
+    // The three courtyard trees are separate meshes. Resolve the station by CID.
+    const mains = fs.readdirSync(dir).filter(f => /^WhaleBayCity Mesh_[a-f0-9]{32}\.Prefab$/.test(f));
+    if (mains.length !== 1) throw new Error('missing or duplicate station mesh');
+    const mf = mains[0];
+    const cid = 'CID:' + fs.readFileSync(dir + '/' + mf + '.cid', 'utf8').trim();
+    if (meshes.filter(m => m.m_Mesh === cid).length !== 1 || meshes[0].m_Mesh !== cid)
+      fail('expected exactly one station mesh at index 0');
+    else ok('saved prefab references the station mesh once at index 0');
     const ms = fs.readFileSync(dir + '/' + mf, 'utf8');
-    const xmin = /"x":\s*([-0-9.]+)/.exec(ms.slice(ms.indexOf('"m_Bounds"'), ms.indexOf('"m_Bounds"') + 500));
-    const zminMatch = /"z":\s*([-0-9.]+)/.exec(ms.slice(ms.indexOf('"m_Bounds"'), ms.indexOf('"m_Bounds"') + 500));
-    console.log('INFO mesh bounds head: ' + ms.slice(ms.indexOf('"m_Bounds"'), ms.indexOf('"m_Bounds"') + 280).replace(/\n/g, ' ').slice(0, 240));
+    const bounds=ms.slice(ms.indexOf('"m_Bounds"'));
+    const values=[...bounds.matchAll(/"[xz]":\s*([-0-9.]+)/g)].map(m=>+m[1]);
+    if(values.join(',') !== '-200,-304,200,304') fail('unexpected saved bounds '+values);
     ok('saved prefab main mesh is present; the game computes the front road anchor at m_LotDepth*4 = ' + (j.m_LotDepth * 4) + 'm');
   }
 } catch (e) {
-  console.log('SKIP saved prefab check unavailable: ' + e.message);
+  fail('saved prefab check unavailable: ' + e.message);
 }
 
 if (failed) throw new Error('station_road_check: ' + failed + ' failure(s)');

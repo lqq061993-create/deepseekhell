@@ -1,0 +1,2883 @@
+{
+    "$id": 0,
+    "$type": "0|Game.Prefabs.BuildingPrefab, Game",
+    "name": "BlueWhalePavilionPark",
+    "active": true,
+    "version": 1,
+    "m_prefabFormat": 0,
+    "components": {
+        "$id": 1,
+        "$type": "1|System.Collections.Generic.List`1[[Game.Prefabs.ComponentBase, Game]], mscorlib",
+        "$rlength": 15,
+        "$rcontent": [
+            {
+                "$id": 2,
+                "$type": "2|Game.Prefabs.ServiceConsumption, Game",
+                "name": "ServiceConsumption",
+                "active": true,
+                "m_Upkeep": 40000,
+                "m_ElectricityConsumption": 800,
+                "m_WaterConsumption": 400,
+                "m_GarbageAccumulation": 600,
+                "m_TelecomNeed": 0
+            },
+            {
+                "$id": 3,
+                "$type": "3|Game.Prefabs.ServiceObject, Game",
+                "name": "ServiceObject",
+                "active": true,
+                "m_Service": $fstrref:"UnityGUID:5c1f656a5ea20284197a71e4997b4187"
+            },
+            {
+                "$id": 4,
+                "$type": "4|Game.Prefabs.PlaceableObject, Game",
+                "name": "PlaceableObject",
+                "active": true,
+                "m_ConstructionCost": 800000,
+                "m_XPReward": 1000
+            },
+            {
+                "$id": 5,
+                "$type": "5|Game.Prefabs.ServiceCoverage, Game",
+                "name": "ServiceCoverage",
+                "active": true,
+                "m_Range": 5000,
+                "m_Capacity": 5000,
+                "m_Magnitude": 16
+            },
+            {
+                "$id": 6,
+                "$type": "6|Game.Prefabs.CityServiceBuilding, Game",
+                "name": "CityServiceBuilding",
+                "active": true,
+                "m_Upkeeps": {
+                    "$id": 7,
+                    "$type": "7|Game.Prefabs.ServiceUpkeepItem[], Game",
+                    "$rlength": 0,
+                    "$rcontent": []
+                }
+            },
+            {
+                "$id": 8,
+                "$type": "8|Game.Prefabs.Park, Game",
+                "name": "Park",
+                "active": true,
+                "m_MaintenancePool": 3000,
+                "m_AllowHomeless": false
+            },
+            {
+                "$id": 9,
+                "$type": "9|Game.Prefabs.Attraction, Game",
+                "name": "Attraction",
+                "active": true,
+                "m_Attractiveness": 75
+            },
+            {
+                "$id": 10,
+                "$type": "10|Game.Prefabs.LeisureProvider, Game",
+                "name": "LeisureProvider",
+                "active": true,
+                "m_Efficiency": 30,
+                "m_Resources": 0,
+                "m_LeisureType": 3
+            },
+            {
+                "$id": 11,
+                "$type": "11|Game.Prefabs.UIObject, Game",
+                "name": "UIObject",
+                "active": true,
+                "m_Group": $fstrref:"UnityGUID:7bd45b0da3625cb4083f2d83d504316d",
+                "m_Priority": 245,
+                "m_Icon": "assetdb://global/a6e641b20b83b84a20dc58d5ad579750",
+                "m_IsDebugObject": false
+            },
+            {
+                "$id": 12,
+                "$type": "12|Game.Prefabs.LeisureProfile, Game",
+                "name": "LeisureProfile",
+                "active": true,
+                "m_LeisureTier": 100,
+                "m_CustomLeisurePoints": 25
+            },
+            {
+                "$id": 13,
+                "$type": "13|Game.Prefabs.VisitLocation, Game",
+                "name": "VisitLocation",
+                "active": true,
+                "m_Capacity": 30
+            },
+            {
+                "$id": 14,
+                "$type": "14|Game.Prefabs.UniqueObject, Game",
+                "name": "UniqueObject",
+                "active": true
+            },
+            {
+                "$id": 15,
+                "$type": "15|Game.Prefabs.ObjectSubLanes, Game",
+                "name": "ObjectSubLanes",
+                "active": true,
+                "m_SubLanes": {
+                    "$id": 16,
+                    "$type": "16|Game.Prefabs.ObjectSubLaneInfo[], Game",
+                    "$rlength": 18,
+                    "$rcontent": [
+                        {
+                            "$id": 17,
+                            "$type": "17|Game.Prefabs.ObjectSubLaneInfo, Game",
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": "18|Colossal.Mathematics.Bezier4x3, Colossal.Mathematics",
+                                "a": {
+                                    "$type": "19|Unity.Mathematics.float3, Unity.Mathematics",
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 32.0
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": 0.0,
+                                    "y": 0.026667,
+                                    "z": 25.566667
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": 0.0,
+                                    "y": 0.053333,
+                                    "z": 19.133333
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": 0.0,
+                                    "y": 0.08,
+                                    "z": 12.7
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": "20|Unity.Mathematics.int2, Unity.Mathematics",
+                                "x": 0,
+                                "y": 1
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 18,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": 0.0,
+                                    "y": 0.08,
+                                    "z": 12.7
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": 0.0,
+                                    "y": 0.08,
+                                    "z": 11.533333
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": 0.0,
+                                    "y": 0.08,
+                                    "z": 10.366667
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": 0.0,
+                                    "y": 0.08,
+                                    "z": 9.2
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 1,
+                                "y": 2
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 19,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": 0.0,
+                                    "y": 0.08,
+                                    "z": 12.7
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": -8.666667,
+                                    "y": 0.08,
+                                    "z": 12.7
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": -17.333333,
+                                    "y": 0.08,
+                                    "z": 12.7
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": -26.0,
+                                    "y": 0.08,
+                                    "z": 12.7
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 1,
+                                "y": 3
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 20,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": -26.0,
+                                    "y": 0.08,
+                                    "z": 12.7
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": -24.666667,
+                                    "y": 0.08,
+                                    "z": 10.016667
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": -23.333333,
+                                    "y": 0.08,
+                                    "z": 7.333333
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": -22.0,
+                                    "y": 0.08,
+                                    "z": 4.65
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 3,
+                                "y": 4
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 21,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": -22.0,
+                                    "y": 0.08,
+                                    "z": 4.65
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": -22.0,
+                                    "y": 0.08,
+                                    "z": 0.1
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": -22.0,
+                                    "y": 0.08,
+                                    "z": -4.45
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": -22.0,
+                                    "y": 0.08,
+                                    "z": -9.0
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 4,
+                                "y": 5
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 22,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": -22.0,
+                                    "y": 0.08,
+                                    "z": -9.0
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": -22.0,
+                                    "y": 0.08,
+                                    "z": -13.566667
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": -22.0,
+                                    "y": 0.08,
+                                    "z": -18.133333
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": -22.0,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 5,
+                                "y": 6
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 23,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": -22.0,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": -19.333333,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": -16.666667,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": -14.0,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 6,
+                                "y": 7
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 24,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": -14.0,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": -11.4,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": -8.8,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": -6.2,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 7,
+                                "y": 8
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 25,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": -6.2,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": -4.133333,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": -2.066667,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": 0.0,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 8,
+                                "y": 9
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 26,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": -26.0,
+                                    "y": 0.08,
+                                    "z": 12.7
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": -26.666667,
+                                    "y": 0.08,
+                                    "z": 14.666667
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": -27.333333,
+                                    "y": 0.08,
+                                    "z": 16.633333
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": -28.0,
+                                    "y": 0.08,
+                                    "z": 18.6
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 3,
+                                "y": 10
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 27,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": 0.0,
+                                    "y": 0.08,
+                                    "z": 12.7
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": 8.666667,
+                                    "y": 0.08,
+                                    "z": 12.7
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": 17.333333,
+                                    "y": 0.08,
+                                    "z": 12.7
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": 26.0,
+                                    "y": 0.08,
+                                    "z": 12.7
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 1,
+                                "y": 11
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 28,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": 26.0,
+                                    "y": 0.08,
+                                    "z": 12.7
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": 24.666667,
+                                    "y": 0.08,
+                                    "z": 10.016667
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": 23.333333,
+                                    "y": 0.08,
+                                    "z": 7.333333
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": 22.0,
+                                    "y": 0.08,
+                                    "z": 4.65
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 11,
+                                "y": 12
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 29,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": 22.0,
+                                    "y": 0.08,
+                                    "z": 4.65
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": 22.0,
+                                    "y": 0.08,
+                                    "z": 0.1
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": 22.0,
+                                    "y": 0.08,
+                                    "z": -4.45
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": 22.0,
+                                    "y": 0.08,
+                                    "z": -9.0
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 12,
+                                "y": 13
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 30,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": 22.0,
+                                    "y": 0.08,
+                                    "z": -9.0
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": 22.0,
+                                    "y": 0.08,
+                                    "z": -13.566667
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": 22.0,
+                                    "y": 0.08,
+                                    "z": -18.133333
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": 22.0,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 13,
+                                "y": 14
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 31,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": 22.0,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": 19.333333,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": 16.666667,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": 14.0,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 14,
+                                "y": 15
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 32,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": 14.0,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": 11.4,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": 8.8,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": 6.2,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 15,
+                                "y": 16
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 33,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": 6.2,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": 4.133333,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": 2.066667,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": 0.0,
+                                    "y": 0.08,
+                                    "z": -22.7
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 16,
+                                "y": 9
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 34,
+                            "$type": 17,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 18,
+                                "a": {
+                                    "$type": 19,
+                                    "x": 26.0,
+                                    "y": 0.08,
+                                    "z": 12.7
+                                },
+                                "b": {
+                                    "$type": 19,
+                                    "x": 26.666667,
+                                    "y": 0.08,
+                                    "z": 14.666667
+                                },
+                                "c": {
+                                    "$type": 19,
+                                    "x": 27.333333,
+                                    "y": 0.08,
+                                    "z": 16.633333
+                                },
+                                "d": {
+                                    "$type": 19,
+                                    "x": 28.0,
+                                    "y": 0.08,
+                                    "z": 18.6
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 20,
+                                "x": 11,
+                                "y": 17
+                            },
+                            "m_ParentMesh": {
+                                "$type": 20,
+                                "x": -1,
+                                "y": -1
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "$id": 35,
+                "$type": "21|Game.Prefabs.ObjectSubObjects, Game",
+                "name": "ObjectSubObjects",
+                "active": true,
+                "m_SubObjects": {
+                    "$id": 36,
+                    "$type": "22|Game.Prefabs.ObjectSubObjectInfo[], Game",
+                    "$rlength": 70,
+                    "$rcontent": [
+                        {
+                            "$id": 37,
+                            "$type": "23|Game.Prefabs.ObjectSubObjectInfo, Game",
+                            "m_Object": $fstrref:"UnityGUID:d69b0d6310cb4f5469934fd93238e54b",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 0,
+                                "y": 0,
+                                "z": 31.5
+                            },
+                            "m_Rotation": {
+                                "$type": "24|Unity.Mathematics.quaternion, Unity.Mathematics",
+                                "value": {
+                                    "$type": "25|Unity.Mathematics.float4, Unity.Mathematics",
+                                    "x": 0,
+                                    "y": 1.0,
+                                    "z": 0,
+                                    "w": 0.0
+                                }
+                            },
+                            "m_ParentMesh": -1,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 38,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:c30226ded1fc8d64abee5d0bd2554bc4",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 0,
+                                "y": 0.08,
+                                "z": 9.2
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 39,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:4aff0b7b1ba345e4b9387123ea33125f",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -3.8,
+                                "y": 0.08,
+                                "z": 28.5
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 40,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:4aff0b7b1ba345e4b9387123ea33125f",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -3.8,
+                                "y": 0.08,
+                                "z": 15.5
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 41,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:4aff0b7b1ba345e4b9387123ea33125f",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -27.5,
+                                "y": 0.08,
+                                "z": 0
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 42,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:4aff0b7b1ba345e4b9387123ea33125f",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -16,
+                                "y": 0.08,
+                                "z": -28.5
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 43,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:3f0fcb46c948bb3458be9e6cc9ef4d70",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -3.6,
+                                "y": 0.08,
+                                "z": 22.0
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 44,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:26d7f7c0799717e4bbba4b9b34dce12a",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -19.5,
+                                "y": 0.08,
+                                "z": 11.0
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 45,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:2872425bd809b0b449d8031f6a8df98a",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 3.8,
+                                "y": 0.08,
+                                "z": 28.5
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 46,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:2872425bd809b0b449d8031f6a8df98a",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 3.8,
+                                "y": 0.08,
+                                "z": 15.5
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 47,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:2872425bd809b0b449d8031f6a8df98a",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 27.5,
+                                "y": 0.08,
+                                "z": 0
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 48,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:2872425bd809b0b449d8031f6a8df98a",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 16,
+                                "y": 0.08,
+                                "z": -28.5
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 49,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:c1c270507d2eb754fb2d30c164209f09",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 3.6,
+                                "y": 0.08,
+                                "z": 22.0
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 50,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:4192f77bc9bd9f647a290e97fdb74c32",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 19.5,
+                                "y": 0.08,
+                                "z": 11.0
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 51,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:93b1148f1800bf94884ac9f3a676e513",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -28.5,
+                                "y": 0.08,
+                                "z": 28.0
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.3007058,
+                                    "z": 0,
+                                    "w": 0.95371695
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0.45,
+                            "m_PreserveAge": true,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 52,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:93b1148f1800bf94884ac9f3a676e513",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -28.5,
+                                "y": 0.08,
+                                "z": 8.5
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.84339145,
+                                    "z": 0,
+                                    "w": 0.53729961
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0.45,
+                            "m_PreserveAge": true,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 53,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:f3450ec3dce153a4098055a4358a9483",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -28.5,
+                                "y": 0.08,
+                                "z": -2.0
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.17364818,
+                                    "z": 0,
+                                    "w": 0.98480775
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0.45,
+                            "m_PreserveAge": true,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 54,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:f3450ec3dce153a4098055a4358a9483",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -28.5,
+                                "y": 0.08,
+                                "z": -16.0
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.93969262,
+                                    "z": 0,
+                                    "w": 0.34202014
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0.45,
+                            "m_PreserveAge": true,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 55,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:f3450ec3dce153a4098055a4358a9483",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -27.5,
+                                "y": 0.08,
+                                "z": -27.5
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.60876143,
+                                    "z": 0,
+                                    "w": 0.79335334
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0.45,
+                            "m_PreserveAge": true,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 56,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:f3450ec3dce153a4098055a4358a9483",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -19.0,
+                                "y": 0.08,
+                                "z": -28.5
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.96592583,
+                                    "z": 0,
+                                    "w": -0.25881905
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0.45,
+                            "m_PreserveAge": true,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 57,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:c0ee43577f27539438fedf3cddf54023",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -26.2,
+                                "y": 0.08,
+                                "z": -14.8
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 58,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:ce990f22bf3578a44b44206a7b1c2174",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -27.5,
+                                "y": 0.08,
+                                "z": -21.2
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.38268343,
+                                    "z": 0,
+                                    "w": 0.92387953
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 59,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:f4a2350a50bb5b748a38273d9cf79125",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -25.8,
+                                "y": 0.08,
+                                "z": -22.2
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.8660254,
+                                    "z": 0,
+                                    "w": 0.5
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 60,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:6c9933401caaf134a83eecf8763fe872",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -27.0,
+                                "y": 0.08,
+                                "z": 23.5
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.64278761,
+                                    "z": 0,
+                                    "w": 0.76604444
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 61,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:8f14967e3688ebf4681c474b9f99f180",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -25,
+                                "y": 0.07,
+                                "z": -9
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 62,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:f90b0eedaea0f87498842445a7e9d7c1",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -25.0,
+                                "y": 0.07,
+                                "z": 4.65
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 63,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:d4731877cfc14ec48b59d763dce54732",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -14.0,
+                                "y": 0.07,
+                                "z": -25.67
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 64,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:f90b0eedaea0f87498842445a7e9d7c1",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -6.2,
+                                "y": 0.07,
+                                "z": -25.7
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 65,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:583af137584f69042bbdd9240532f782",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -28,
+                                "y": 0.08,
+                                "z": 15
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.25881905,
+                                    "z": 0,
+                                    "w": 0.96592583
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 66,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:f707ce3af416cb64ea63afcd977c197d",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -26.7,
+                                "y": 0.08,
+                                "z": 14.2
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 67,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:583af137584f69042bbdd9240532f782",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -28,
+                                "y": 0.08,
+                                "z": 2
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.25881905,
+                                    "z": 0,
+                                    "w": 0.96592583
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 68,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:f707ce3af416cb64ea63afcd977c197d",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -26.7,
+                                "y": 0.08,
+                                "z": 1.2
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 69,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:583af137584f69042bbdd9240532f782",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -28,
+                                "y": 0.08,
+                                "z": -11
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.25881905,
+                                    "z": 0,
+                                    "w": 0.96592583
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 70,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:f707ce3af416cb64ea63afcd977c197d",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -26.7,
+                                "y": 0.08,
+                                "z": -11.8
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 71,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:583af137584f69042bbdd9240532f782",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -11,
+                                "y": 0.08,
+                                "z": -28
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.25881905,
+                                    "z": 0,
+                                    "w": 0.96592583
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 72,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:f707ce3af416cb64ea63afcd977c197d",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -9.7,
+                                "y": 0.08,
+                                "z": -28.8
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 73,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:583af137584f69042bbdd9240532f782",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -24,
+                                "y": 0.08,
+                                "z": -28
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.25881905,
+                                    "z": 0,
+                                    "w": 0.96592583
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 74,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:f707ce3af416cb64ea63afcd977c197d",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": -22.7,
+                                "y": 0.08,
+                                "z": -28.8
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 75,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:a253068c2aa7d294884f66a39321ae8c",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 28.5,
+                                "y": 0.08,
+                                "z": 28.0
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.46174861,
+                                    "z": 0,
+                                    "w": 0.88701083
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0.45,
+                            "m_PreserveAge": true,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 76,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:c623f6a488b2e2e40bd02006e8365a58",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 28.5,
+                                "y": 0.08,
+                                "z": 8.5
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.95371695,
+                                    "z": 0,
+                                    "w": 0.3007058
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0.45,
+                            "m_PreserveAge": true,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 77,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:a253068c2aa7d294884f66a39321ae8c",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 28.5,
+                                "y": 0.08,
+                                "z": -16.0
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.90630779,
+                                    "z": 0,
+                                    "w": -0.42261826
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0.45,
+                            "m_PreserveAge": true,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 78,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:c623f6a488b2e2e40bd02006e8365a58",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 27.5,
+                                "y": 0.08,
+                                "z": -27.5
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.13052619,
+                                    "z": 0,
+                                    "w": 0.99144486
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0.45,
+                            "m_PreserveAge": true,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 79,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:b882133e5a886af40b6f277ac48eb2e4",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 19.0,
+                                "y": 0.08,
+                                "z": -28.5
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.73727734,
+                                    "z": 0,
+                                    "w": 0.67559021
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0.45,
+                            "m_PreserveAge": true,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 80,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:1f5e0587075000e4296996e2c936223a",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 26.2,
+                                "y": 0.08,
+                                "z": -14.8
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 81,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:d3d99d2b6451c1e439b53dab52e46092",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 25,
+                                "y": 0.07,
+                                "z": -9
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": -0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 82,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:2c6adb288dffdae459015eeb5761bbd8",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 25,
+                                "y": 0.07,
+                                "z": 4.65
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 83,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:7af7f5ea219fdb04db88b83d654e499b",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 23.77,
+                                "y": 0.07,
+                                "z": 4.65
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 84,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:7af7f5ea219fdb04db88b83d654e499b",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 26.23,
+                                "y": 0.07,
+                                "z": 4.65
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": -0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 85,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:c31f0c7e6a3af7b47bce30b668e9e977",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 25,
+                                "y": 0.07,
+                                "z": 3.3100000000000005
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 86,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:2c6adb288dffdae459015eeb5761bbd8",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 14,
+                                "y": 0.07,
+                                "z": -25.67
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 87,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:7af7f5ea219fdb04db88b83d654e499b",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 12.77,
+                                "y": 0.07,
+                                "z": -25.67
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 88,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:7af7f5ea219fdb04db88b83d654e499b",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 15.23,
+                                "y": 0.07,
+                                "z": -25.67
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": -0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 89,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:c31f0c7e6a3af7b47bce30b668e9e977",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 14,
+                                "y": 0.07,
+                                "z": -27.01
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 90,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:4793b4e079a025e4990fa6589567ada6",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 23.77,
+                                "y": 0.07,
+                                "z": -23.77
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": -0.0784591,
+                                    "z": 0,
+                                    "w": 0.99691733
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 91,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:4793b4e079a025e4990fa6589567ada6",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 26.23,
+                                "y": 0.07,
+                                "z": -23.77
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0784591,
+                                    "z": 0,
+                                    "w": 0.99691733
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 92,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:c31f0c7e6a3af7b47bce30b668e9e977",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 25,
+                                "y": 0.07,
+                                "z": -25.29
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 93,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:4793b4e079a025e4990fa6589567ada6",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 26.37,
+                                "y": 0.07,
+                                "z": 21.62
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": -0.0784591,
+                                    "z": 0,
+                                    "w": 0.99691733
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 94,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:4793b4e079a025e4990fa6589567ada6",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 28.830000000000002,
+                                "y": 0.07,
+                                "z": 21.62
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0784591,
+                                    "z": 0,
+                                    "w": 0.99691733
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 95,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:c31f0c7e6a3af7b47bce30b668e9e977",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 27.6,
+                                "y": 0.07,
+                                "z": 20.1
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 96,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:37c2b903b9a849c40b583328cfda5188",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 6.2,
+                                "y": 0.07,
+                                "z": -25.7
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.0,
+                                    "z": 0,
+                                    "w": 1.0
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 97,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:c1c270507d2eb754fb2d30c164209f09",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 28,
+                                "y": 0.08,
+                                "z": 15
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 98,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:ee4c898b8b534d24c8c90ddc90ca87ca",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 26.8,
+                                "y": 0.08,
+                                "z": 15.8
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.38268343,
+                                    "z": 0,
+                                    "w": 0.92387953
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 99,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:c1c270507d2eb754fb2d30c164209f09",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 28,
+                                "y": 0.08,
+                                "z": 2
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 100,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:ee4c898b8b534d24c8c90ddc90ca87ca",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 26.8,
+                                "y": 0.08,
+                                "z": 2.8
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.38268343,
+                                    "z": 0,
+                                    "w": 0.92387953
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 101,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:c1c270507d2eb754fb2d30c164209f09",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 28,
+                                "y": 0.08,
+                                "z": -11
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 102,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:ee4c898b8b534d24c8c90ddc90ca87ca",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 26.8,
+                                "y": 0.08,
+                                "z": -10.2
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.38268343,
+                                    "z": 0,
+                                    "w": 0.92387953
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 103,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:c1c270507d2eb754fb2d30c164209f09",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 11,
+                                "y": 0.08,
+                                "z": -28
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 104,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:ee4c898b8b534d24c8c90ddc90ca87ca",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 9.8,
+                                "y": 0.08,
+                                "z": -27.2
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.38268343,
+                                    "z": 0,
+                                    "w": 0.92387953
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 105,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:c1c270507d2eb754fb2d30c164209f09",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 24,
+                                "y": 0.08,
+                                "z": -28
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 106,
+                            "$type": 23,
+                            "m_Object": $fstrref:"UnityGUID:ee4c898b8b534d24c8c90ddc90ca87ca",
+                            "m_Position": {
+                                "$type": 19,
+                                "x": 22.8,
+                                "y": 0.08,
+                                "z": -27.2
+                            },
+                            "m_Rotation": {
+                                "$type": 24,
+                                "value": {
+                                    "$type": 25,
+                                    "x": 0,
+                                    "y": 0.38268343,
+                                    "z": 0,
+                                    "w": 0.92387953
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        }
+                    ]
+                }
+            },
+            {
+                "$id": 107,
+                "$type": "26|Game.Prefabs.ObjectSubAreas, Game",
+                "name": "ObjectSubAreas",
+                "active": true,
+                "m_SubAreas": {
+                    "$id": 108,
+                    "$type": "27|Game.Prefabs.ObjectSubAreaInfo[], Game",
+                    "$rlength": 1,
+                    "$rcontent": [
+                        {
+                            "$id": 109,
+                            "$type": "28|Game.Prefabs.ObjectSubAreaInfo, Game",
+                            "m_AreaPrefab": $fstrref:"UnityGUID:430d3a6a5dbdafc448ca69340fe06172",
+                            "m_NodePositions": {
+                                "$id": 110,
+                                "$type": "29|Unity.Mathematics.float3[], Unity.Mathematics",
+                                "$rlength": 4,
+                                "$rcontent": [
+                                    {
+                                        "$type": 19,
+                                        "x": -2.6,
+                                        "y": 0,
+                                        "z": 32
+                                    },
+                                    {
+                                        "$type": 19,
+                                        "x": -2.6,
+                                        "y": 0,
+                                        "z": 9.2
+                                    },
+                                    {
+                                        "$type": 19,
+                                        "x": 2.6,
+                                        "y": 0,
+                                        "z": 9.2
+                                    },
+                                    {
+                                        "$type": 19,
+                                        "x": 2.6,
+                                        "y": 0,
+                                        "z": 32
+                                    }
+                                ]
+                            },
+                            "m_ParentMeshes": {
+                                "$id": 111,
+                                "$type": "30|System.Int32[], mscorlib",
+                                "$plength": 4,
+                                "$pcontent": [
+                                    -1,
+                                    -1,
+                                    -1,
+                                    -1
+                                ]
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "m_Meshes": {
+        "$id": 112,
+        "$type": "31|Game.Prefabs.ObjectMeshInfo[], Game",
+        "$rlength": 1,
+        "$rcontent": [
+            {
+                "$id": 113,
+                "$type": "32|Game.Prefabs.ObjectMeshInfo, Game",
+                "m_Mesh": $fstrref:"CID:7f5fddd22b35043a6893e2c410500c8b",
+                "m_Position": {
+                    "$type": 19,
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "m_Rotation": {
+                    "$type": 24,
+                    "value": {
+                        "$type": 25,
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    }
+                },
+                "m_RequireState": 0,
+                "m_IsPlaceholder": false
+            }
+        ]
+    },
+    "m_Circular": false,
+    "m_AccessType": 0,
+    "m_LotWidth": 8,
+    "m_LotDepth": 8
+}

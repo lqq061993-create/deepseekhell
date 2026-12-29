@@ -1,5 +1,5 @@
 // Regenerate source/BayPaths.cs from Network/walking_nodes.csv and Network/walking_links.csv.
-// All link types are kept (walk, stairs, lift, platform, skywalk, crossing); zero-length links are dropped.
+// All link types are kept (walk, stairs, escalator, platform, skywalk, crossing); zero-length links are dropped.
 const fs = require('node:fs');
 function rows(p) {
   let s = fs.readFileSync(p, 'utf8');
@@ -36,7 +36,7 @@ for (const r of lr) {
   L.push(a + ', ' + b); T.push('"' + r[2] + '"');
 }
 let out = '// Generated from Network/walking_nodes.csv and walking_links.csv by build/gen-baypaths.cjs.\n';
-out += '// All link types (walk, stairs, lift, platform, skywalk, crossing) become pedestrian sub-nets; zero-length links are skipped.\n';
+out += '// All link types (walk, stairs, escalator, platform, skywalk, crossing) become pedestrian sub-nets; zero-length links are skipped.\n';
 out += 'using Unity.Mathematics;\n\nnamespace Dafeiyu.Pavilion\n{\n    internal static class BayPaths\n    {\n';
 out += '        internal static readonly float3[] Nodes = new float3[]\n        {\n' + N.join(',\n') + '\n        };\n';
 out += '        internal static readonly int[] Links = new int[]\n        {\n';

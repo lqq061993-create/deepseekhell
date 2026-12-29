@@ -20,8 +20,8 @@ using Unity.Mathematics;
 
 [assembly: AssemblyTitle("DFY_BlueWhale")]
 [assembly: AssemblyDescription("Blue Whale Station and Pavilion local editor asset generator")]
-[assembly: AssemblyVersion("0.2.0.0")]
-[assembly: AssemblyFileVersion("0.2.0.0")]
+[assembly: AssemblyVersion("0.6.0.0")]
+[assembly: AssemblyFileVersion("0.6.0.0")]
 namespace Dafeiyu.Pavilion
 {
     internal static class Mod
@@ -99,8 +99,9 @@ namespace Dafeiyu.Pavilion
         private int targetIndex;
         private Target current;
         private bool dumped;
+        private readonly HashSet<string> connected = new HashSet<string>();
         private string[] receipts;
-        private const string Signature = "DFY.BlueWhale.0.2";
+        private const string Signature = "DFY.BlueWhale.0.3";
 
         private static Target[] CreateTargets()
         {
@@ -109,7 +110,7 @@ namespace Dafeiyu.Pavilion
             pavilion.IconFile = Paths.PavilionId + "_Icon.png";
             pavilion.LotW = 8;
             pavilion.LotD = 8;
-            pavilion.Lanes = 4;
+            pavilion.Lanes = PavilionCount;
             pavilion.IsPavilion = true;
             pavilion.Locales = new string[] { "zh-HANS", "zh-HANT", "en-US" };
             pavilion.Titles = new string[] { "大肥鱼 · 蓝鲸幻想馆", "大肥魚 · 藍鯨幻想館", "Dafeiyu · Blue Whale Pavilion" };
@@ -120,17 +121,17 @@ namespace Dafeiyu.Pavilion
             var bay = new Target();
             bay.Id = Paths.BayId;
             bay.IconFile = Paths.BayId + "_Icon.png";
-            bay.LotW = 40;
-            bay.LotD = 40;
+            bay.LotW = 50;
+            bay.LotD = 76;
             bay.Lanes = BayPaths.Links.Length / 2;
             bay.IsPavilion = false;
             bay.TemplateNames = new string[] { "TrainStation01", "TrainStation02", "TrainStation03", "SubwayStationElevated02" };
             bay.Locales = new string[] { "zh-HANS", "zh-HANT", "en-US" };
             bay.Titles = new string[] { "蓝色大肥鱼站 · 新春宫城", "藍色大肥魚站 · 新春宮城", "Blue Whale Bay Station · Spring Palace City" };
             bay.Descs = new string[] {
-                "大型换乘站：含两层铁路、两层地铁的轨道、岛式站台与停靠点；站内步道按站体节点表生成，景观使用游戏自带树木与街道设施。",
-                "大型換乘站：含兩層鐵路、兩層地鐵的軌道、島式站台與停靠點；站內步道按站體節點表生成，景觀使用遊戲自帶樹木與街道設施。",
-                "Large interchange station with two train levels, two subway levels, island platforms, stops and in-station walk paths derived from the station node table; native game trees and street props are used." };
+                "穿过钟楼下的站厅和银杏花园，可沿空中连廊前往后方铁路站台。前部一层设有轨电车，地下设两层地铁。",
+                "穿過鐘樓下的站廳和銀杏花園，可沿空中連廊前往後方鐵路月台。前部一樓設有軌電車，地下設兩層地鐵。",
+                "Glass walkways span the gardens between the palace and the railway platforms. Trams stop at street level, with two metro levels below." };
             return new Target[] { pavilion, bay };
         }
 
@@ -235,7 +236,7 @@ namespace Dafeiyu.Pavilion
                     else
                     {
                         var sn = Part<ObjectSubNets>(p); var so = Part<ObjectSubObjects>(p); var sa = Part<ObjectSubAreas>(p);
-                        kept = kept && sn != null && sn.m_SubNets != null && sn.m_SubNets.Length > 0
+                        kept = kept && sn != null && sn.m_SubNets != null && sn.m_SubNets.Length == TrackEdges+t.Lanes
                             && so != null && so.m_SubObjects != null && so.m_SubObjects.Length > 0
                             && sa != null && sa.m_SubAreas != null && sa.m_SubAreas.Length > 0;
                     }
@@ -243,11 +244,12 @@ namespace Dafeiyu.Pavilion
                         throw new InvalidOperationException(Mod.Text("重启后 " + t.Id + " 的地块、道路或组件未完整保留。", t.Id + " did not keep its lot, road or components after restart."));
                     if (menu.Length == 0) menu = ui.m_Group.name;
                 }
-                Paths.Note("RELOADED", Mod.Text("已在城市回读两座地标组件，菜单组 " + menu + "。请沿道路手动放置。", "Read back both landmark components in the city; menu group " + menu + ". Place them manually by roads."));
+                Paths.Note("RELOADED", Mod.Text("已在城市回读两座建筑组件，菜单组 " + menu + "。请沿道路手动放置。", "Read back both landmark components in the city; menu group " + menu + ". Place them manually by roads."));
                 announced=true;
             }
             foreach (var t in targets)
             {
+                if(connected.Contains(t.Id)) continue;
                 BuildingPrefab p = FindBuilding(t.Id);
                 Entity type;
                 if (p == null || !registry.TryGetEntity(p, out type) || !EntityManager.Exists(type)) continue;
@@ -266,9 +268,14 @@ namespace Dafeiyu.Pavilion
                             if(road == Entity.Null || !EntityManager.Exists(road))
                             {
                                 Paths.Note("NO_ROAD", Mod.Text("检测到 " + t.Id + "，等待接入道路。请核对临街方向。", t.Id + " was detected; waiting for a road connection. Check the street-facing side."));
-                                return;
+                                continue;
                             }
-                            File.WriteAllText(Paths.In("placed.ok"),t.Id+" / "+DateTime.UtcNow.ToString("o"));
+                            connected.Add(t.Id);
+                            if (connected.Count < targets.Length) {
+                                Paths.Note("ROAD_OK",t.Id);
+                                break;
+                            }
+                            File.WriteAllText(Paths.In("placed.ok"),string.Join(",",connected)+" / "+DateTime.UtcNow.ToString("o"));
                             Paths.Note("PLACED", Mod.Text("已读到 " + t.Id + " 与道路连接。游客到访与存档重载请另行核对。", "Read " + t.Id + " and its road connection. Check visitors and save reload separately."));
                             finished=true;
                             return;
@@ -408,7 +415,7 @@ namespace Dafeiyu.Pavilion
                     .OrderByDescending(Rank).ThenBy(b=>b.name, StringComparer.Ordinal).FirstOrDefault();
                 if (original == null) throw new InvalidOperationException(Mod.Text("当前游戏没有找到可用的临街公园或地标模板，未导入。", "No usable road-facing park or landmark template was found in this game; nothing was imported."));
             }
-            walkway = Walkway(buildings);
+            walkway = everything.OfType<NetLanePrefab>().FirstOrDefault(l => l.isBuiltin && l.name == "Invisible Pedestrian Lane 2");
             if (walkway == null)
                 walkway = everything.OfType<NetLanePrefab>().Where(l => l.isBuiltin && l.components != null &&
                     Part<PedestrianLane>(l) != null && !Part<PedestrianLane>(l).m_OnWater &&
@@ -426,8 +433,8 @@ namespace Dafeiyu.Pavilion
             ILog sink = LogManager.GetLogger("DFY.PavilionImport");
             // The importer clones the template and activates it BEFORE our Configure step. If the template still has
             // its own lot (TrainStation01: 25x14), the first BuildingData gets that lot and the road anchor is
-            // computed at z=14*4=56m instead of the station's 40*4=160m. Hand the importer a template clone that
-            // already carries the target lot so the very first prefab entity is built with 40x40.
+            // computed at z=14*4=56m instead of the station's 76*4=304m. Hand the importer a template clone that
+            // already carries the target lot so the very first prefab entity is built with 50x76.
             PrefabBase lotTemplate = original;
             if (original is BuildingPrefab)
             {
@@ -492,16 +499,7 @@ namespace Dafeiyu.Pavilion
             var paths = target.AddOrGetComponent<ObjectSubLanes>();
             if (current.IsPavilion)
             {
-                // +Z is the lot front. T-junction stays in front of the facade, behind the pools.
-                float3 entry = new float3(0f,0f,32f);
-                float3 cross = new float3(0f,.08f,12.7f);
-                float3 door = new float3(0f,.08f,9.20f);
-                paths.m_SubLanes = new ObjectSubLaneInfo[]
-                {
-                    Line(0,1,entry,cross), Line(1,2,cross,door),
-                    Line(1,3,cross,new float3(-15f,.08f,12.7f)),
-                    Line(1,4,cross,new float3(15f,.08f,12.7f))
-                };
+                paths.m_SubLanes = PavilionPaths();
                 return;
             }
             int count = BayPaths.Links.Length / 2;
@@ -563,6 +561,7 @@ namespace Dafeiyu.Pavilion
                 if(coverage!=null){coverage.m_Range=5000;coverage.m_Capacity=5000;coverage.m_Magnitude=16;}
             }
             PathsToDoor(p);
+            AttachProps(p,false);
             ui.m_Icon = AddIcon(p);
             for (int i = 0; i < current.Locales.Length; i++)
                 AddLocale(p, current.Locales[i], current.Titles[i], current.Descs[i]);
@@ -618,7 +617,7 @@ namespace Dafeiyu.Pavilion
             else
             {
                 var sn=Part<ObjectSubNets>(p); var so=Part<ObjectSubObjects>(p); var sa=Part<ObjectSubAreas>(p);
-                ok = ok && sn!=null && sn.m_SubNets!=null && sn.m_SubNets.Length>0
+                ok = ok && sn!=null && sn.m_SubNets!=null && sn.m_SubNets.Length==TrackEdges+current.Lanes
                     && so!=null && so.m_SubObjects!=null && so.m_SubObjects.Length>0
                     && sa!=null && sa.m_SubAreas!=null && sa.m_SubAreas.Length>0;
             }

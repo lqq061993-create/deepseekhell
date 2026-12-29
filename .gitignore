@@ -13,3 +13,5 @@ __pycache__/
 *.cid
 *.pdb
 .DS_Store
+!Native/**/*.cid
+node_modules/

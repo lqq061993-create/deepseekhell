@@ -3,3 +3,7 @@
 *.png -text
 *.cmd text eol=crlf
 *.sha256 text eol=lf
+Native/** -text whitespace=cr-at-eol
+*.blend -text
+*.glb -text
+*.npz -text
