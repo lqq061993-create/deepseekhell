@@ -91,7 +91,8 @@ def girl():
 def plaza():
  group('00 • Concourse ground')
  # Ground level and the forecourt
- box(0,144,0,400,608,.10,'stone',False)
+ # Leave both ground-level track beds exposed, including at the lot edge.
+ for lo,hi in [(-160,72),(92,448)]:box(0,(lo+hi)/2,0,400,hi-lo,.10,'stone',False)
  plan(0,-80,.11,102,160,'walk')
  for s in (-1,1):
   plan(s*46,-80,.12,18,160,'paver')
@@ -346,7 +347,7 @@ def lift(x,y,z,k,mat):
 def corridor(kind,c):
  # Local longitudinal coordinate along X, or along Y with right-handed rotation
  vertical=kind in ['L3','B2']
- z={'L2':12,'L3':24,'L1':.18,'B1':-12,'B2':-24}[kind]
+ z={'L2':12,'L3':24,'L1':0,'B1':-12,'B2':-24}[kind]
  under=z<0; elevated=z>=12
  mid,leng={'L2':(0,192),'L3':(64,176),'L1':(0,112),'B1':(92,128),'B2':(-80,144)}[kind]
  a=mid-leng/2;b=mid+leng/2
@@ -383,8 +384,8 @@ def corridor(kind,c):
    block(0,s*9.25,3.54,(608 if vertical else 400),.48,.32,'goldtip')
   block(mid,0,-.25,leng,8.5,1.12,'marble')
  if kind=='L1':
-  paint(0,0,-.036,(608 if vertical else 400),17,'paver')
-  block(mid,0,-.03,leng,8.45,.36,'pearl')
+  paint(0,0,.006,400,17,'paver')
+  block(mid,0,0,leng,8.45,.33,'pearl')
  if elevated:block(mid,0,-.23,leng,8.46,1.10,'pearl')
  h=.33 if kind=='L1' else .87
  if not far:
@@ -617,7 +618,7 @@ def build(level):
  for s in [-1,1]:
   glasswalk(54*s,-106,284)
   escalator((54*s,-152,.18),(54*s,-106,23))
-  escalator((4*s,-62,.51),(49.5*s,-62,23))
+  escalator((4*s,-62,.33),(49.5*s,-62,23))
   escalator((62*s,74,.24),(62*s,28,23))
   box(60*s,26,22.4,10,5,.6,'marble')
   for y in RAIL:escalator((28*s,y,12.87),(49.5*s,y,23))

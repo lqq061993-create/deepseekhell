@@ -54,7 +54,18 @@ if 'ObjectSubObjects' not in P:
 pObjs=content(P,'SubObjects')
 for item in [nets,objs,areas,pObjs]:item.clear()
 lane='Invisible Pedestrian Lane 2'
-for line in content(P,'SubLanes'):line['m_LanePrefab']='UnityGUID:'+guids[lane]
+parkLanes=content(P,'SubLanes')
+prototype=copy.deepcopy(parkLanes[0]);parkLanes.clear()
+parkNodes={}
+def parkPath(*points):
+ for a,b in zip(points,points[1:]):
+  l=copy.deepcopy(prototype)
+  l['m_LanePrefab']='UnityGUID:'+guids[lane]
+  l['m_NodeIndex'].update(x=parkNodes.setdefault(a,len(parkNodes)),y=parkNodes.setdefault(b,len(parkNodes)))
+  for k,t in enumerate('abcd'):
+   l['m_BezierCurve'][t].update(xyz([round((u*(3-k)+v*k)/3,6) for u,v in zip(a,b)]))
+  parkLanes.append(l)
+
 def xyz(p):return dict(zip('xyz',p))
 def vec(p):return {'$type':15,**xyz(p)}
 def obj(name,point,yaw=0,pavilion=False):
@@ -79,13 +90,16 @@ def line(name,start,end,i,j):
  nets.append(n)
 def rectangle(name,x0,x1,y,z0,z1):
  a=copy.deepcopy(origArea);a['m_AreaPrefab']='UnityGUID:'+guids[name]
- for p,(x,z) in zip(a['m_NodePositions']['$rcontent'],[(x0,z1),(x1,z1),(x1,z0),(x0,z0),(x0,z1)]):
+ # Game adds its own closing point. Match the winding of built-in station areas.
+ del a['m_NodePositions']['$rcontent'][4:]
+ a['m_ParentMeshes'].update({'$plength':4,'$pcontent':[0]*4})
+ for p,(x,z) in zip(a['m_NodePositions']['$rcontent'],[(x0,z1),(x0,z0),(x1,z0),(x1,z1)]):
   p.update(x=x,y=y,z=z)
  areas.append(a)
 tracks=[];trackNodes=0
 # mode, axis, island center, track elevation, platform elevation, start, end
 islands=[('rail','EW',-y,12,12.87,-96,96) for y in (202,228,254,280)]
-islands+=[('tram','EW',62,.18,.51,-56,56)]
+islands+=[('tram','EW',62,0,.33,-56,56)]
 islands+=[('metro','EW',z,-12,-11.13,-156,-28) for z in (194,258)]
 islands+=[('metro','NS',x,-24,-23.13,152,296) for x in (-90,-132)]
 for k,(mode,axis,center,h,deck,lo,hi) in enumerate(islands):
@@ -111,7 +125,7 @@ for k,(mode,axis,center,h,deck,lo,hi) in enumerate(islands):
   trackNodes+=1
   t=lateral+side*(2.5 if mode=='rail' else 1.5)
   yaw=(90 if side<0 else -90) if ns else (0 if side<0 else 180)
-  obj(stop,coord(t,mid,h+(1 if mode=='metro' else -.2)),yaw)
+  obj(stop,coord(t,mid,h+(1 if mode=='metro' else 0 if mode=='tram' else -.2)),yaw)
   obj('Pedestrian Spawn Location',coord(center-side*2.9,mid+side*1.8,deck),yaw)
 table('tracks','ID,mode,axis,x0,y0,z0,x1,y1,z1,stopStartX,stopStartY,stopStartZ,stopEndX,stopEndY,stopEndZ,stopX,stopY,stopZ,length_m',tracks)
 trackEdges=len(nets)
@@ -149,8 +163,8 @@ for s in (-1,1):
   chain('platform',(28*s,12.87,-y),(0,12.87,-y))
   access.add((28*s,12.87,-y))
  chain('skywalk',(x,23,62),(49.5*s,23,62))
- chain('escalator',(49.5*s,23,62),(s*4,.51,62))
- access.add((s*4,.51,62))
+ chain('escalator',(49.5*s,23,62),(s*4,.33,62))
+ access.add((s*4,.33,62))
  chain('walk',(121*s,.27,-28),(121*s,.27,0),(121*s,.27,26))
  chain('walk',ground(x,160),ground(s*70,160),ground(s*82,160),ground(s*94,160),ground(s*121,160),ground(s*121,119))
  chain('walk',(156*s,.27,-28),(156*s,.27,-103),(156*s,.27,-178))
@@ -167,7 +181,7 @@ for s in (-1,1):
    chain('walk',top,(u,.43,z+10),(u,.43,z),(u,.43,z-10),bottom)
 chain('skywalk',(0,63.39,106),(0,65.21,34))
 chain('walk',(0,.27,-28),(0,.27,-103),(0,.27,-178))
-chain('platform',(-4,.51,62),(4,.51,62))
+chain('platform',(-4,.33,62),(4,.33,62))
 for x in (70,82,94):
  chain('crossing',ground(x,160),ground(x,172),(x-1,.39,203),(x-1,.39,243))
 chain('walk',ground(-94,160),ground(-90,194))
@@ -197,7 +211,16 @@ def patio(x,z,y,park=False):
 def loungers(x,z,y,park=False):
  for s in (-1,1):obj('DeckChair01',(x+s*1.23,y,z),s*9,park)
  obj('Parasol01',(x,y,z-1.52),0,park)
+# A continuous perimeter walk, two pool-side branches and the front door.
+def pp(x,z):return (x,.08,z)
+parkPath((0,0,32),pp(0,12.7),pp(0,9.2))
+obj('Pedestrian Access Location',(0,0,31.5),180,True)
+obj('Pedestrian Spawn Location',pp(0,9.2),0,True)
 for s in (-1,1):
+ parkPath(pp(0,12.7),pp(s*26,12.7),pp(s*22,4.65),pp(s*22,-9),
+          pp(s*22,-22.7),pp(s*14,-22.7),pp(s*6.2,-22.7),pp(0,-22.7))
+ parkPath(pp(s*26,12.7),pp(s*28,18.6))
+ obj('Pedestrian Access Location',pp(s*28,18.6),0,True)
  obj('Kiosk01',(s*25,.07,-9),-90*s,True)
  patio(s*25,4.65,.07,True);patio(s*14,-25.67,.07,True)
  loungers(s*25,-23.77,.07,True);loungers(s*27.6,21.62,.07,True)
@@ -261,6 +284,12 @@ def placement(o):
  q=o['m_Rotation']['value']
  yaw=round(2*math.degrees(math.atan2(q['y'],q['w'])),4)
  return f'Place("{lookup[o["m_Object"]]}", {vector(o["m_Position"])}, {yaw}f, {o["m_Age"]}f)'
+cs.append(f'        private const int PavilionCount = {len(parkLanes)};')
+cs.append('        private ObjectSubLaneInfo[] PavilionPaths() => new ObjectSubLaneInfo[] {')
+for l in parkLanes:
+ i=l['m_NodeIndex'];b=l['m_BezierCurve']
+ cs.append(f'            Line({i["x"]},{i["y"]},{vector(b["a"])},{vector(b["d"])}),')
+cs.append('        };')
 method('PavilionDetails',map(placement,pObjs))
 method('StationDetails',map(placement,objs))
 cs.extend([f'        private const int TrackEdges = {trackEdges};',f'        private const int TrackNodes = {trackNodes};'])

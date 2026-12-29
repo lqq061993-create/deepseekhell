@@ -111,8 +111,8 @@ namespace Dafeiyu.Pavilion
         private void Area(string name, float3 a, float3 b, float3 c, float3 d)
         {
             areas.Add(new ObjectSubAreaInfo {
-                m_AreaPrefab = BuiltIn<AreaPrefab>(name), m_NodePositions = new [] {a,b,c,d,a},
-                m_ParentMeshes = new int[5]
+                m_AreaPrefab = BuiltIn<AreaPrefab>(name), m_NodePositions = new [] {a,b,c,d},
+                m_ParentMeshes = new int[4]
             });
         }
 

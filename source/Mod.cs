@@ -110,7 +110,7 @@ namespace Dafeiyu.Pavilion
             pavilion.IconFile = Paths.PavilionId + "_Icon.png";
             pavilion.LotW = 8;
             pavilion.LotD = 8;
-            pavilion.Lanes = 4;
+            pavilion.Lanes = PavilionCount;
             pavilion.IsPavilion = true;
             pavilion.Locales = new string[] { "zh-HANS", "zh-HANT", "en-US" };
             pavilion.Titles = new string[] { "大肥鱼 · 蓝鲸幻想馆", "大肥魚 · 藍鯨幻想館", "Dafeiyu · Blue Whale Pavilion" };
@@ -499,16 +499,7 @@ namespace Dafeiyu.Pavilion
             var paths = target.AddOrGetComponent<ObjectSubLanes>();
             if (current.IsPavilion)
             {
-                // +Z is the lot front. T-junction stays in front of the facade, behind the pools.
-                float3 entry = new float3(0f,0f,32f);
-                float3 cross = new float3(0f,.08f,12.7f);
-                float3 door = new float3(0f,.08f,9.20f);
-                paths.m_SubLanes = new ObjectSubLaneInfo[]
-                {
-                    Line(0,1,entry,cross), Line(1,2,cross,door),
-                    Line(1,3,cross,new float3(-15f,.08f,12.7f)),
-                    Line(1,4,cross,new float3(15f,.08f,12.7f))
-                };
+                paths.m_SubLanes = PavilionPaths();
                 return;
             }
             int count = BayPaths.Links.Length / 2;

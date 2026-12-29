@@ -4,8 +4,32 @@ namespace Dafeiyu.Pavilion
 {
     public sealed partial class PavilionSystem
     {
+        private const int PavilionCount = 18;
+        private ObjectSubLaneInfo[] PavilionPaths() => new ObjectSubLaneInfo[] {
+            Line(0,1,new float3(0.0f,0.0f,32.0f),new float3(0.0f,0.08f,12.7f)),
+            Line(1,2,new float3(0.0f,0.08f,12.7f),new float3(0.0f,0.08f,9.2f)),
+            Line(1,3,new float3(0.0f,0.08f,12.7f),new float3(-26.0f,0.08f,12.7f)),
+            Line(3,4,new float3(-26.0f,0.08f,12.7f),new float3(-22.0f,0.08f,4.65f)),
+            Line(4,5,new float3(-22.0f,0.08f,4.65f),new float3(-22.0f,0.08f,-9.0f)),
+            Line(5,6,new float3(-22.0f,0.08f,-9.0f),new float3(-22.0f,0.08f,-22.7f)),
+            Line(6,7,new float3(-22.0f,0.08f,-22.7f),new float3(-14.0f,0.08f,-22.7f)),
+            Line(7,8,new float3(-14.0f,0.08f,-22.7f),new float3(-6.2f,0.08f,-22.7f)),
+            Line(8,9,new float3(-6.2f,0.08f,-22.7f),new float3(0.0f,0.08f,-22.7f)),
+            Line(3,10,new float3(-26.0f,0.08f,12.7f),new float3(-28.0f,0.08f,18.6f)),
+            Line(1,11,new float3(0.0f,0.08f,12.7f),new float3(26.0f,0.08f,12.7f)),
+            Line(11,12,new float3(26.0f,0.08f,12.7f),new float3(22.0f,0.08f,4.65f)),
+            Line(12,13,new float3(22.0f,0.08f,4.65f),new float3(22.0f,0.08f,-9.0f)),
+            Line(13,14,new float3(22.0f,0.08f,-9.0f),new float3(22.0f,0.08f,-22.7f)),
+            Line(14,15,new float3(22.0f,0.08f,-22.7f),new float3(14.0f,0.08f,-22.7f)),
+            Line(15,16,new float3(14.0f,0.08f,-22.7f),new float3(6.2f,0.08f,-22.7f)),
+            Line(16,9,new float3(6.2f,0.08f,-22.7f),new float3(0.0f,0.08f,-22.7f)),
+            Line(11,17,new float3(26.0f,0.08f,12.7f),new float3(28.0f,0.08f,18.6f)),
+        };
         private void PavilionDetails()
         {
+            Place("Pedestrian Access Location", new float3(0f,0f,31.5f), 180.0f, 0f);
+            Place("Pedestrian Spawn Location", new float3(0f,0.08f,9.2f), 0.0f, 0f);
+            Place("Pedestrian Access Location", new float3(-28f,0.08f,18.6f), 0.0f, 0f);
             Place("Kiosk01", new float3(-25f,0.07f,-9f), 90.0f, 0f);
             Place("TableCommercial01", new float3(-25f,0.07f,4.65f), 0.0f, 0f);
             Place("ChairCommercial01", new float3(-26.23f,0.07f,4.65f), 90.0f, 0f);
@@ -22,6 +46,7 @@ namespace Dafeiyu.Pavilion
             Place("DeckChair01", new float3(-26.37f,0.07f,21.62f), 9.0f, 0f);
             Place("Parasol01", new float3(-27.6f,0.07f,20.1f), 0.0f, 0f);
             Place("GardenBench03", new float3(-6.2f,0.07f,-25.7f), 0.0f, 0f);
+            Place("Pedestrian Access Location", new float3(28f,0.08f,18.6f), 0.0f, 0f);
             Place("Kiosk01", new float3(25f,0.07f,-9f), -90.0f, 0f);
             Place("TableCommercial01", new float3(25f,0.07f,4.65f), 0.0f, 0f);
             Place("ChairCommercial01", new float3(23.77f,0.07f,4.65f), 90.0f, 0f);
@@ -57,10 +82,10 @@ namespace Dafeiyu.Pavilion
             Place("Pedestrian Spawn Location", new float3(-1.8f,12.87f,-277.1f), 0.0f, 0f);
             Place("Integrated Passenger Train Stop", new float3(0.0f,11.8f,-283.5f), 180.0f, 0f);
             Place("Pedestrian Spawn Location", new float3(1.8f,12.87f,-282.9f), 180.0f, 0f);
-            Place("Integrated Tram Stop", new float3(0.0f,-0.020000000000000018f,66.5f), 0.0f, 0f);
-            Place("Pedestrian Spawn Location", new float3(-1.8f,0.51f,64.9f), 0.0f, 0f);
-            Place("Integrated Tram Stop", new float3(0.0f,-0.020000000000000018f,57.5f), 180.0f, 0f);
-            Place("Pedestrian Spawn Location", new float3(1.8f,0.51f,59.1f), 180.0f, 0f);
+            Place("Integrated Tram Stop", new float3(0.0f,0f,66.5f), 0.0f, 0f);
+            Place("Pedestrian Spawn Location", new float3(-1.8f,0.33f,64.9f), 0.0f, 0f);
+            Place("Integrated Tram Stop", new float3(0.0f,0f,57.5f), 180.0f, 0f);
+            Place("Pedestrian Spawn Location", new float3(1.8f,0.33f,59.1f), 180.0f, 0f);
             Place("Integrated Subway Stop - Middle", new float3(-92.0f,-11f,198.5f), 0.0f, 0f);
             Place("Pedestrian Spawn Location", new float3(-93.8f,-11.13f,196.9f), 0.0f, 0f);
             Place("Integrated Subway Stop - Middle", new float3(-92.0f,-11f,189.5f), 180.0f, 0f);
@@ -93,8 +118,8 @@ namespace Dafeiyu.Pavilion
             Place("Pedestrian Access Location", new float3(-28f,12.87f,-254f), 0.0f, 0f);
             Place("Pedestrian Access Location", new float3(-28f,12.87f,-228f), 0.0f, 0f);
             Place("Pedestrian Access Location", new float3(-28f,12.87f,-202f), 0.0f, 0f);
-            Place("Pedestrian Access Location", new float3(-4f,0.51f,62f), 0.0f, 0f);
-            Place("Pedestrian Access Location", new float3(4f,0.51f,62f), 0.0f, 0f);
+            Place("Pedestrian Access Location", new float3(-4f,0.33f,62f), 0.0f, 0f);
+            Place("Pedestrian Access Location", new float3(4f,0.33f,62f), 0.0f, 0f);
             Place("Pedestrian Access Location", new float3(28f,12.87f,-280f), 0.0f, 0f);
             Place("Pedestrian Access Location", new float3(28f,12.87f,-254f), 0.0f, 0f);
             Place("Pedestrian Access Location", new float3(28f,12.87f,-228f), 0.0f, 0f);
@@ -670,12 +695,12 @@ namespace Dafeiyu.Pavilion
             Track("Twoway Train Track", new float3(-200.0f,12.0f,-286.0f), new float3(-96.0f,12.0f,-286.0f), 28, 29);
             Track("Twoway Train Track", new float3(-96.0f,12.0f,-286.0f), new float3(96.0f,12.0f,-286.0f), 29, 30);
             Track("Twoway Train Track", new float3(96.0f,12.0f,-286.0f), new float3(200.0f,12.0f,-286.0f), 30, 31);
-            Track("Oneway Tram Track", new float3(-200.0f,0.18f,68.0f), new float3(-64.0f,0.18f,68.0f), 32, 33);
-            Track("Oneway Tram Track", new float3(-64.0f,0.18f,68.0f), new float3(64.0f,0.18f,68.0f), 33, 34);
-            Track("Oneway Tram Track", new float3(64.0f,0.18f,68.0f), new float3(200.0f,0.18f,68.0f), 34, 35);
-            Track("Oneway Tram Track", new float3(200.0f,0.18f,56.0f), new float3(64.0f,0.18f,56.0f), 36, 37);
-            Track("Oneway Tram Track", new float3(64.0f,0.18f,56.0f), new float3(-64.0f,0.18f,56.0f), 37, 38);
-            Track("Oneway Tram Track", new float3(-64.0f,0.18f,56.0f), new float3(-200.0f,0.18f,56.0f), 38, 39);
+            Track("Oneway Tram Track", new float3(-200.0f,0.0f,68.0f), new float3(-64.0f,0.0f,68.0f), 32, 33);
+            Track("Oneway Tram Track", new float3(-64.0f,0.0f,68.0f), new float3(64.0f,0.0f,68.0f), 33, 34);
+            Track("Oneway Tram Track", new float3(64.0f,0.0f,68.0f), new float3(200.0f,0.0f,68.0f), 34, 35);
+            Track("Oneway Tram Track", new float3(200.0f,0.0f,56.0f), new float3(64.0f,0.0f,56.0f), 36, 37);
+            Track("Oneway Tram Track", new float3(64.0f,0.0f,56.0f), new float3(-64.0f,0.0f,56.0f), 37, 38);
+            Track("Oneway Tram Track", new float3(-64.0f,0.0f,56.0f), new float3(-200.0f,0.0f,56.0f), 38, 39);
             Track("Twoway Subway Track", new float3(-200.0f,-12.0f,200.0f), new float3(-168.0f,-12.0f,200.0f), 40, 41);
             Track("Twoway Subway Track", new float3(-168.0f,-12.0f,200.0f), new float3(-16.0f,-12.0f,200.0f), 41, 42);
             Track("Twoway Subway Track", new float3(-16.0f,-12.0f,200.0f), new float3(96.0f,-12.0f,200.0f), 42, 43);
@@ -711,68 +736,68 @@ namespace Dafeiyu.Pavilion
         }
         private void PlatformLayout()
         {
-            Area("Hangaround Area", new float3(-96f,12.87f,-197.5f), new float3(96f,12.87f,-197.5f), new float3(96f,12.87f,-206.5f), new float3(-96f,12.87f,-206.5f));
-            Area("Hangaround Area", new float3(-96f,12.87f,-223.5f), new float3(96f,12.87f,-223.5f), new float3(96f,12.87f,-232.5f), new float3(-96f,12.87f,-232.5f));
-            Area("Hangaround Area", new float3(-96f,12.87f,-249.5f), new float3(96f,12.87f,-249.5f), new float3(96f,12.87f,-258.5f), new float3(-96f,12.87f,-258.5f));
-            Area("Hangaround Area", new float3(-96f,12.87f,-275.5f), new float3(96f,12.87f,-275.5f), new float3(96f,12.87f,-284.5f), new float3(-96f,12.87f,-284.5f));
-            Area("Hangaround Area", new float3(-56f,0.51f,66.5f), new float3(56f,0.51f,66.5f), new float3(56f,0.51f,57.5f), new float3(-56f,0.51f,57.5f));
-            Area("Hangaround Area", new float3(-156f,-11.13f,198.5f), new float3(-28f,-11.13f,198.5f), new float3(-28f,-11.13f,189.5f), new float3(-156f,-11.13f,189.5f));
-            Area("Hangaround Area", new float3(-156f,-11.13f,262.5f), new float3(-28f,-11.13f,262.5f), new float3(-28f,-11.13f,253.5f), new float3(-156f,-11.13f,253.5f));
-            Area("Hangaround Area", new float3(-94.5f,-23.13f,296f), new float3(-85.5f,-23.13f,296f), new float3(-85.5f,-23.13f,152f), new float3(-94.5f,-23.13f,152f));
-            Area("Hangaround Area", new float3(-136.5f,-23.13f,296f), new float3(-127.5f,-23.13f,296f), new float3(-127.5f,-23.13f,152f), new float3(-136.5f,-23.13f,152f));
-            Area("Walking Area", new float3(-10f,0.16f,304f), new float3(10f,0.16f,304f), new float3(10f,0.16f,181f), new float3(-10f,0.16f,181f));
-            Area("Grass Surface 01", new float3(-111f,0.42f,-58f), new float3(-93f,0.42f,-58f), new float3(-93f,0.42f,-74f), new float3(-111f,0.42f,-74f));
-            Area("Grass Surface 01", new float3(-137f,0.42f,-41f), new float3(-115f,0.42f,-41f), new float3(-115f,0.42f,-91f), new float3(-137f,0.42f,-91f));
-            Area("Pavement Surface 01", new float3(-115f,0.42f,-58f), new float3(-111f,0.42f,-58f), new float3(-111f,0.42f,-74f), new float3(-115f,0.42f,-74f));
-            Area("Pavement Surface 01", new float3(-115f,0.42f,-74f), new float3(-89f,0.42f,-74f), new float3(-89f,0.42f,-78f), new float3(-115f,0.42f,-78f));
-            Area("Pavement Surface 01", new float3(-104f,0.42f,-78f), new float3(-100f,0.42f,-78f), new float3(-100f,0.42f,-91f), new float3(-104f,0.42f,-91f));
-            Area("Grass Surface 01", new float3(-115f,0.42f,-78f), new float3(-104f,0.42f,-78f), new float3(-104f,0.42f,-91f), new float3(-115f,0.42f,-91f));
-            Area("Grass Surface 01", new float3(-115f,0.42f,-41f), new float3(-104f,0.42f,-41f), new float3(-104f,0.42f,-54f), new float3(-115f,0.42f,-54f));
-            Area("Grass Surface 01", new float3(-89f,0.42f,-41f), new float3(-67f,0.42f,-41f), new float3(-67f,0.42f,-91f), new float3(-89f,0.42f,-91f));
-            Area("Pavement Surface 01", new float3(-93f,0.42f,-58f), new float3(-89f,0.42f,-58f), new float3(-89f,0.42f,-74f), new float3(-93f,0.42f,-74f));
-            Area("Pavement Surface 01", new float3(-115f,0.42f,-54f), new float3(-89f,0.42f,-54f), new float3(-89f,0.42f,-58f), new float3(-115f,0.42f,-58f));
-            Area("Pavement Surface 01", new float3(-104f,0.42f,-41f), new float3(-100f,0.42f,-41f), new float3(-100f,0.42f,-54f), new float3(-104f,0.42f,-54f));
-            Area("Grass Surface 01", new float3(-100f,0.42f,-78f), new float3(-89f,0.42f,-78f), new float3(-89f,0.42f,-91f), new float3(-100f,0.42f,-91f));
-            Area("Grass Surface 01", new float3(-100f,0.42f,-41f), new float3(-89f,0.42f,-41f), new float3(-89f,0.42f,-54f), new float3(-100f,0.42f,-54f));
-            Area("Grass Surface 01", new float3(-111f,0.42f,-132f), new float3(-93f,0.42f,-132f), new float3(-93f,0.42f,-148f), new float3(-111f,0.42f,-148f));
-            Area("Grass Surface 01", new float3(-137f,0.42f,-115f), new float3(-115f,0.42f,-115f), new float3(-115f,0.42f,-165f), new float3(-137f,0.42f,-165f));
-            Area("Pavement Surface 01", new float3(-115f,0.42f,-132f), new float3(-111f,0.42f,-132f), new float3(-111f,0.42f,-148f), new float3(-115f,0.42f,-148f));
-            Area("Pavement Surface 01", new float3(-115f,0.42f,-148f), new float3(-89f,0.42f,-148f), new float3(-89f,0.42f,-152f), new float3(-115f,0.42f,-152f));
-            Area("Pavement Surface 01", new float3(-104f,0.42f,-152f), new float3(-100f,0.42f,-152f), new float3(-100f,0.42f,-165f), new float3(-104f,0.42f,-165f));
-            Area("Grass Surface 01", new float3(-115f,0.42f,-152f), new float3(-104f,0.42f,-152f), new float3(-104f,0.42f,-165f), new float3(-115f,0.42f,-165f));
-            Area("Grass Surface 01", new float3(-115f,0.42f,-115f), new float3(-104f,0.42f,-115f), new float3(-104f,0.42f,-128f), new float3(-115f,0.42f,-128f));
-            Area("Grass Surface 01", new float3(-89f,0.42f,-115f), new float3(-67f,0.42f,-115f), new float3(-67f,0.42f,-165f), new float3(-89f,0.42f,-165f));
-            Area("Pavement Surface 01", new float3(-93f,0.42f,-132f), new float3(-89f,0.42f,-132f), new float3(-89f,0.42f,-148f), new float3(-93f,0.42f,-148f));
-            Area("Pavement Surface 01", new float3(-115f,0.42f,-128f), new float3(-89f,0.42f,-128f), new float3(-89f,0.42f,-132f), new float3(-115f,0.42f,-132f));
-            Area("Pavement Surface 01", new float3(-104f,0.42f,-115f), new float3(-100f,0.42f,-115f), new float3(-100f,0.42f,-128f), new float3(-104f,0.42f,-128f));
-            Area("Grass Surface 01", new float3(-100f,0.42f,-152f), new float3(-89f,0.42f,-152f), new float3(-89f,0.42f,-165f), new float3(-100f,0.42f,-165f));
-            Area("Grass Surface 01", new float3(-100f,0.42f,-115f), new float3(-89f,0.42f,-115f), new float3(-89f,0.42f,-128f), new float3(-100f,0.42f,-128f));
-            Area("Grass Surface 01", new float3(93f,0.42f,-58f), new float3(111f,0.42f,-58f), new float3(111f,0.42f,-74f), new float3(93f,0.42f,-74f));
-            Area("Grass Surface 01", new float3(67f,0.42f,-41f), new float3(89f,0.42f,-41f), new float3(89f,0.42f,-91f), new float3(67f,0.42f,-91f));
-            Area("Pavement Surface 01", new float3(89f,0.42f,-58f), new float3(93f,0.42f,-58f), new float3(93f,0.42f,-74f), new float3(89f,0.42f,-74f));
-            Area("Pavement Surface 01", new float3(89f,0.42f,-74f), new float3(115f,0.42f,-74f), new float3(115f,0.42f,-78f), new float3(89f,0.42f,-78f));
-            Area("Pavement Surface 01", new float3(100f,0.42f,-78f), new float3(104f,0.42f,-78f), new float3(104f,0.42f,-91f), new float3(100f,0.42f,-91f));
-            Area("Grass Surface 01", new float3(89f,0.42f,-78f), new float3(100f,0.42f,-78f), new float3(100f,0.42f,-91f), new float3(89f,0.42f,-91f));
-            Area("Grass Surface 01", new float3(89f,0.42f,-41f), new float3(100f,0.42f,-41f), new float3(100f,0.42f,-54f), new float3(89f,0.42f,-54f));
-            Area("Grass Surface 01", new float3(115f,0.42f,-41f), new float3(137f,0.42f,-41f), new float3(137f,0.42f,-91f), new float3(115f,0.42f,-91f));
-            Area("Pavement Surface 01", new float3(111f,0.42f,-58f), new float3(115f,0.42f,-58f), new float3(115f,0.42f,-74f), new float3(111f,0.42f,-74f));
-            Area("Pavement Surface 01", new float3(89f,0.42f,-54f), new float3(115f,0.42f,-54f), new float3(115f,0.42f,-58f), new float3(89f,0.42f,-58f));
-            Area("Pavement Surface 01", new float3(100f,0.42f,-41f), new float3(104f,0.42f,-41f), new float3(104f,0.42f,-54f), new float3(100f,0.42f,-54f));
-            Area("Grass Surface 01", new float3(104f,0.42f,-78f), new float3(115f,0.42f,-78f), new float3(115f,0.42f,-91f), new float3(104f,0.42f,-91f));
-            Area("Grass Surface 01", new float3(104f,0.42f,-41f), new float3(115f,0.42f,-41f), new float3(115f,0.42f,-54f), new float3(104f,0.42f,-54f));
-            Area("Grass Surface 01", new float3(93f,0.42f,-132f), new float3(111f,0.42f,-132f), new float3(111f,0.42f,-148f), new float3(93f,0.42f,-148f));
-            Area("Grass Surface 01", new float3(67f,0.42f,-115f), new float3(89f,0.42f,-115f), new float3(89f,0.42f,-165f), new float3(67f,0.42f,-165f));
-            Area("Pavement Surface 01", new float3(89f,0.42f,-132f), new float3(93f,0.42f,-132f), new float3(93f,0.42f,-148f), new float3(89f,0.42f,-148f));
-            Area("Pavement Surface 01", new float3(89f,0.42f,-148f), new float3(115f,0.42f,-148f), new float3(115f,0.42f,-152f), new float3(89f,0.42f,-152f));
-            Area("Pavement Surface 01", new float3(100f,0.42f,-152f), new float3(104f,0.42f,-152f), new float3(104f,0.42f,-165f), new float3(100f,0.42f,-165f));
-            Area("Grass Surface 01", new float3(89f,0.42f,-152f), new float3(100f,0.42f,-152f), new float3(100f,0.42f,-165f), new float3(89f,0.42f,-165f));
-            Area("Grass Surface 01", new float3(89f,0.42f,-115f), new float3(100f,0.42f,-115f), new float3(100f,0.42f,-128f), new float3(89f,0.42f,-128f));
-            Area("Grass Surface 01", new float3(115f,0.42f,-115f), new float3(137f,0.42f,-115f), new float3(137f,0.42f,-165f), new float3(115f,0.42f,-165f));
-            Area("Pavement Surface 01", new float3(111f,0.42f,-132f), new float3(115f,0.42f,-132f), new float3(115f,0.42f,-148f), new float3(111f,0.42f,-148f));
-            Area("Pavement Surface 01", new float3(89f,0.42f,-128f), new float3(115f,0.42f,-128f), new float3(115f,0.42f,-132f), new float3(89f,0.42f,-132f));
-            Area("Pavement Surface 01", new float3(100f,0.42f,-115f), new float3(104f,0.42f,-115f), new float3(104f,0.42f,-128f), new float3(100f,0.42f,-128f));
-            Area("Grass Surface 01", new float3(104f,0.42f,-152f), new float3(115f,0.42f,-152f), new float3(115f,0.42f,-165f), new float3(104f,0.42f,-165f));
-            Area("Grass Surface 01", new float3(104f,0.42f,-115f), new float3(115f,0.42f,-115f), new float3(115f,0.42f,-128f), new float3(104f,0.42f,-128f));
+            Area("Hangaround Area", new float3(-96f,12.87f,-197.5f), new float3(-96f,12.87f,-206.5f), new float3(96f,12.87f,-206.5f), new float3(96f,12.87f,-197.5f));
+            Area("Hangaround Area", new float3(-96f,12.87f,-223.5f), new float3(-96f,12.87f,-232.5f), new float3(96f,12.87f,-232.5f), new float3(96f,12.87f,-223.5f));
+            Area("Hangaround Area", new float3(-96f,12.87f,-249.5f), new float3(-96f,12.87f,-258.5f), new float3(96f,12.87f,-258.5f), new float3(96f,12.87f,-249.5f));
+            Area("Hangaround Area", new float3(-96f,12.87f,-275.5f), new float3(-96f,12.87f,-284.5f), new float3(96f,12.87f,-284.5f), new float3(96f,12.87f,-275.5f));
+            Area("Hangaround Area", new float3(-56f,0.33f,66.5f), new float3(-56f,0.33f,57.5f), new float3(56f,0.33f,57.5f), new float3(56f,0.33f,66.5f));
+            Area("Hangaround Area", new float3(-156f,-11.13f,198.5f), new float3(-156f,-11.13f,189.5f), new float3(-28f,-11.13f,189.5f), new float3(-28f,-11.13f,198.5f));
+            Area("Hangaround Area", new float3(-156f,-11.13f,262.5f), new float3(-156f,-11.13f,253.5f), new float3(-28f,-11.13f,253.5f), new float3(-28f,-11.13f,262.5f));
+            Area("Hangaround Area", new float3(-94.5f,-23.13f,296f), new float3(-94.5f,-23.13f,152f), new float3(-85.5f,-23.13f,152f), new float3(-85.5f,-23.13f,296f));
+            Area("Hangaround Area", new float3(-136.5f,-23.13f,296f), new float3(-136.5f,-23.13f,152f), new float3(-127.5f,-23.13f,152f), new float3(-127.5f,-23.13f,296f));
+            Area("Walking Area", new float3(-10f,0.16f,304f), new float3(-10f,0.16f,181f), new float3(10f,0.16f,181f), new float3(10f,0.16f,304f));
+            Area("Grass Surface 01", new float3(-111f,0.42f,-58f), new float3(-111f,0.42f,-74f), new float3(-93f,0.42f,-74f), new float3(-93f,0.42f,-58f));
+            Area("Grass Surface 01", new float3(-137f,0.42f,-41f), new float3(-137f,0.42f,-91f), new float3(-115f,0.42f,-91f), new float3(-115f,0.42f,-41f));
+            Area("Pavement Surface 01", new float3(-115f,0.42f,-58f), new float3(-115f,0.42f,-74f), new float3(-111f,0.42f,-74f), new float3(-111f,0.42f,-58f));
+            Area("Pavement Surface 01", new float3(-115f,0.42f,-74f), new float3(-115f,0.42f,-78f), new float3(-89f,0.42f,-78f), new float3(-89f,0.42f,-74f));
+            Area("Pavement Surface 01", new float3(-104f,0.42f,-78f), new float3(-104f,0.42f,-91f), new float3(-100f,0.42f,-91f), new float3(-100f,0.42f,-78f));
+            Area("Grass Surface 01", new float3(-115f,0.42f,-78f), new float3(-115f,0.42f,-91f), new float3(-104f,0.42f,-91f), new float3(-104f,0.42f,-78f));
+            Area("Grass Surface 01", new float3(-115f,0.42f,-41f), new float3(-115f,0.42f,-54f), new float3(-104f,0.42f,-54f), new float3(-104f,0.42f,-41f));
+            Area("Grass Surface 01", new float3(-89f,0.42f,-41f), new float3(-89f,0.42f,-91f), new float3(-67f,0.42f,-91f), new float3(-67f,0.42f,-41f));
+            Area("Pavement Surface 01", new float3(-93f,0.42f,-58f), new float3(-93f,0.42f,-74f), new float3(-89f,0.42f,-74f), new float3(-89f,0.42f,-58f));
+            Area("Pavement Surface 01", new float3(-115f,0.42f,-54f), new float3(-115f,0.42f,-58f), new float3(-89f,0.42f,-58f), new float3(-89f,0.42f,-54f));
+            Area("Pavement Surface 01", new float3(-104f,0.42f,-41f), new float3(-104f,0.42f,-54f), new float3(-100f,0.42f,-54f), new float3(-100f,0.42f,-41f));
+            Area("Grass Surface 01", new float3(-100f,0.42f,-78f), new float3(-100f,0.42f,-91f), new float3(-89f,0.42f,-91f), new float3(-89f,0.42f,-78f));
+            Area("Grass Surface 01", new float3(-100f,0.42f,-41f), new float3(-100f,0.42f,-54f), new float3(-89f,0.42f,-54f), new float3(-89f,0.42f,-41f));
+            Area("Grass Surface 01", new float3(-111f,0.42f,-132f), new float3(-111f,0.42f,-148f), new float3(-93f,0.42f,-148f), new float3(-93f,0.42f,-132f));
+            Area("Grass Surface 01", new float3(-137f,0.42f,-115f), new float3(-137f,0.42f,-165f), new float3(-115f,0.42f,-165f), new float3(-115f,0.42f,-115f));
+            Area("Pavement Surface 01", new float3(-115f,0.42f,-132f), new float3(-115f,0.42f,-148f), new float3(-111f,0.42f,-148f), new float3(-111f,0.42f,-132f));
+            Area("Pavement Surface 01", new float3(-115f,0.42f,-148f), new float3(-115f,0.42f,-152f), new float3(-89f,0.42f,-152f), new float3(-89f,0.42f,-148f));
+            Area("Pavement Surface 01", new float3(-104f,0.42f,-152f), new float3(-104f,0.42f,-165f), new float3(-100f,0.42f,-165f), new float3(-100f,0.42f,-152f));
+            Area("Grass Surface 01", new float3(-115f,0.42f,-152f), new float3(-115f,0.42f,-165f), new float3(-104f,0.42f,-165f), new float3(-104f,0.42f,-152f));
+            Area("Grass Surface 01", new float3(-115f,0.42f,-115f), new float3(-115f,0.42f,-128f), new float3(-104f,0.42f,-128f), new float3(-104f,0.42f,-115f));
+            Area("Grass Surface 01", new float3(-89f,0.42f,-115f), new float3(-89f,0.42f,-165f), new float3(-67f,0.42f,-165f), new float3(-67f,0.42f,-115f));
+            Area("Pavement Surface 01", new float3(-93f,0.42f,-132f), new float3(-93f,0.42f,-148f), new float3(-89f,0.42f,-148f), new float3(-89f,0.42f,-132f));
+            Area("Pavement Surface 01", new float3(-115f,0.42f,-128f), new float3(-115f,0.42f,-132f), new float3(-89f,0.42f,-132f), new float3(-89f,0.42f,-128f));
+            Area("Pavement Surface 01", new float3(-104f,0.42f,-115f), new float3(-104f,0.42f,-128f), new float3(-100f,0.42f,-128f), new float3(-100f,0.42f,-115f));
+            Area("Grass Surface 01", new float3(-100f,0.42f,-152f), new float3(-100f,0.42f,-165f), new float3(-89f,0.42f,-165f), new float3(-89f,0.42f,-152f));
+            Area("Grass Surface 01", new float3(-100f,0.42f,-115f), new float3(-100f,0.42f,-128f), new float3(-89f,0.42f,-128f), new float3(-89f,0.42f,-115f));
+            Area("Grass Surface 01", new float3(93f,0.42f,-58f), new float3(93f,0.42f,-74f), new float3(111f,0.42f,-74f), new float3(111f,0.42f,-58f));
+            Area("Grass Surface 01", new float3(67f,0.42f,-41f), new float3(67f,0.42f,-91f), new float3(89f,0.42f,-91f), new float3(89f,0.42f,-41f));
+            Area("Pavement Surface 01", new float3(89f,0.42f,-58f), new float3(89f,0.42f,-74f), new float3(93f,0.42f,-74f), new float3(93f,0.42f,-58f));
+            Area("Pavement Surface 01", new float3(89f,0.42f,-74f), new float3(89f,0.42f,-78f), new float3(115f,0.42f,-78f), new float3(115f,0.42f,-74f));
+            Area("Pavement Surface 01", new float3(100f,0.42f,-78f), new float3(100f,0.42f,-91f), new float3(104f,0.42f,-91f), new float3(104f,0.42f,-78f));
+            Area("Grass Surface 01", new float3(89f,0.42f,-78f), new float3(89f,0.42f,-91f), new float3(100f,0.42f,-91f), new float3(100f,0.42f,-78f));
+            Area("Grass Surface 01", new float3(89f,0.42f,-41f), new float3(89f,0.42f,-54f), new float3(100f,0.42f,-54f), new float3(100f,0.42f,-41f));
+            Area("Grass Surface 01", new float3(115f,0.42f,-41f), new float3(115f,0.42f,-91f), new float3(137f,0.42f,-91f), new float3(137f,0.42f,-41f));
+            Area("Pavement Surface 01", new float3(111f,0.42f,-58f), new float3(111f,0.42f,-74f), new float3(115f,0.42f,-74f), new float3(115f,0.42f,-58f));
+            Area("Pavement Surface 01", new float3(89f,0.42f,-54f), new float3(89f,0.42f,-58f), new float3(115f,0.42f,-58f), new float3(115f,0.42f,-54f));
+            Area("Pavement Surface 01", new float3(100f,0.42f,-41f), new float3(100f,0.42f,-54f), new float3(104f,0.42f,-54f), new float3(104f,0.42f,-41f));
+            Area("Grass Surface 01", new float3(104f,0.42f,-78f), new float3(104f,0.42f,-91f), new float3(115f,0.42f,-91f), new float3(115f,0.42f,-78f));
+            Area("Grass Surface 01", new float3(104f,0.42f,-41f), new float3(104f,0.42f,-54f), new float3(115f,0.42f,-54f), new float3(115f,0.42f,-41f));
+            Area("Grass Surface 01", new float3(93f,0.42f,-132f), new float3(93f,0.42f,-148f), new float3(111f,0.42f,-148f), new float3(111f,0.42f,-132f));
+            Area("Grass Surface 01", new float3(67f,0.42f,-115f), new float3(67f,0.42f,-165f), new float3(89f,0.42f,-165f), new float3(89f,0.42f,-115f));
+            Area("Pavement Surface 01", new float3(89f,0.42f,-132f), new float3(89f,0.42f,-148f), new float3(93f,0.42f,-148f), new float3(93f,0.42f,-132f));
+            Area("Pavement Surface 01", new float3(89f,0.42f,-148f), new float3(89f,0.42f,-152f), new float3(115f,0.42f,-152f), new float3(115f,0.42f,-148f));
+            Area("Pavement Surface 01", new float3(100f,0.42f,-152f), new float3(100f,0.42f,-165f), new float3(104f,0.42f,-165f), new float3(104f,0.42f,-152f));
+            Area("Grass Surface 01", new float3(89f,0.42f,-152f), new float3(89f,0.42f,-165f), new float3(100f,0.42f,-165f), new float3(100f,0.42f,-152f));
+            Area("Grass Surface 01", new float3(89f,0.42f,-115f), new float3(89f,0.42f,-128f), new float3(100f,0.42f,-128f), new float3(100f,0.42f,-115f));
+            Area("Grass Surface 01", new float3(115f,0.42f,-115f), new float3(115f,0.42f,-165f), new float3(137f,0.42f,-165f), new float3(137f,0.42f,-115f));
+            Area("Pavement Surface 01", new float3(111f,0.42f,-132f), new float3(111f,0.42f,-148f), new float3(115f,0.42f,-148f), new float3(115f,0.42f,-132f));
+            Area("Pavement Surface 01", new float3(89f,0.42f,-128f), new float3(89f,0.42f,-132f), new float3(115f,0.42f,-132f), new float3(115f,0.42f,-128f));
+            Area("Pavement Surface 01", new float3(100f,0.42f,-115f), new float3(100f,0.42f,-128f), new float3(104f,0.42f,-128f), new float3(104f,0.42f,-115f));
+            Area("Grass Surface 01", new float3(104f,0.42f,-152f), new float3(104f,0.42f,-165f), new float3(115f,0.42f,-165f), new float3(115f,0.42f,-152f));
+            Area("Grass Surface 01", new float3(104f,0.42f,-115f), new float3(104f,0.42f,-128f), new float3(115f,0.42f,-128f), new float3(115f,0.42f,-115f));
         }
     }
 }

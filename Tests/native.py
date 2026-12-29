@@ -83,8 +83,7 @@ stops=[pos(o['m_Position']) for o in s['SubObjects'] if name(o['m_Object']).star
 assert len(stops)==18
 assert len(s['SubAreas'])==62
 for area in s['SubAreas'][:9]:
- a,_,b,_,close=[pos(q) for q in area['m_NodePositions']['$rcontent']]
- assert close==a
+ a,_,b,_=[pos(q) for q in area['m_NodePositions']['$rcontent']]
  def inside(q,tol):return a[0]<=q[0]<=b[0] and b[2]<=q[2]<=a[2] and abs(a[1]-q[1])<=tol
  assert any(inside(points[i],.02) for i in seen)
  assert sum(inside(q,1.1) for q in stops)==2

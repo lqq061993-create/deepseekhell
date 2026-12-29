@@ -132,17 +132,23 @@ def check():
     src=(ROOT/"source/Mod.cs").read_text(encoding="utf8")
     for token in ['pavilion.LotW = 8','bay.LotW = 50','bay.LotD = 76','bay.Lanes = BayPaths.Links.Length / 2','GameMode.Editor','AssetDatabase.user','p.asset.Save(force:true)','registry.TryGetEntity','attraction.m_Attractiveness=75','service.m_Upkeep=40000','price.m_ConstructionCost=800000']:
         require(token in src,token)
-    entries=re.findall(r'new float3\(([-.\d]+)f,([-.\d]+)f,([-.\d]+)f\)',src)
-    points=[tuple(map(float,v)) for v in entries]
-    require(len(points)==5 and points[0]==(0,0,32) and points[2][2]==9.2,"entry/door")
-    edges=[tuple(map(int,e)) for e in re.findall(r'Line\((\d+),(\d+),',src)]
-    require(edges==[(0,1),(1,2),(1,3),(1,4)],"disconnected route")
+    source=(ROOT/'source/StationData.cs').read_text(encoding='utf8').split('PavilionPaths()')[1].split('};')[0]
+    points={}
+    edges=[]
+    for line in source.splitlines():
+        if 'Line(' not in line:continue
+        a,b=map(int,re.search(r'Line\((\d+),(\d+),',line).groups())
+        edges.append((a,b))
+        for k,p in zip((a,b),re.findall(r'new float3\(([-.\d]+)f,([-.\d]+)f,([-.\d]+)f\)',line)):
+            pt=tuple(map(float,p))
+            require(points.setdefault(k,pt)==pt,'park joint')
+    require(len(edges)==18 and points[0]==(0,0,32) and points[2][2]==9.2,'entry/door')
     for a,b in edges:
         for i in range(101):
             x,_,z=[(p*(100-i)+q*i)/100 for p,q in zip(points[a],points[b])]
-            require(abs(x)<=32 and 0<=z<=32,"route outside lot")
-            require(abs(x)<=3.2 or z<14.45,"pool envelope crossed")
-    print("4 front paths connect to the lot edge without crossing pool envelopes (plan only)")
+            require(abs(x)<=32 and -32<=z<=32,"route outside lot")
+            require(abs(x)<=3.2 or abs(x)>=26 or z<14.45,"pool envelope crossed")
+    print("18 park paths connect to the lot edge without crossing pool envelopes (plan only)")
     rows=(ROOT/"payload.sha256").read_text().splitlines()
     require(len(rows)==42,"wrong payload count")
     for row in rows:
