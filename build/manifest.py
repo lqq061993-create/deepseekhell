@@ -5,13 +5,16 @@ def digest(f):return hashlib.sha256(f.read_bytes()).hexdigest()
 for name in ['BlueWhalePavilionPark','WhaleBayCity']:
  shutil.copyfile(root/'Menu'/(name+'_Icon.png'),root/'Native'/name/(name+'_Icon_020.png'))
 m=root/'Installer/native.json'
+# Only the shipped v0.5.0 manifest can supply previous050. Rebuilding a
+# development binary must not authorize its hashes as an upgrade source.
+from_050=digest(m)=='1151d6dde94214052ca143bc8f743a7db8d4a082777a87ba1999f304f0b0c8b5'
 files=json.loads(m.read_text(encoding='utf8'))
 for f in files:
  if f['path'].startswith('ImportedData/'):
   new_h=digest(root/'Native'/f['path'][13:])
   old_h=f.get('after','')
-  if old_h and old_h!=new_h and 'previous040' not in f:
-   f['previous040']=old_h
+  if from_050 and old_h and old_h!=new_h:
+   f['previous050']=old_h
   f['after']=new_h
 m.write_text(json.dumps(files,indent=2)+'\n',encoding='utf8',newline='\n')
 p=m.with_name('Native.ps1')

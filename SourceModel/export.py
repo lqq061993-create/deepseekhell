@@ -167,5 +167,16 @@ import re
 data=blend.read_bytes()
 def relative(m):
  return b'//'.ljust(len(m.group(0)),b'\0')
+# Packed image records retain their original absolute filenames even after
+# image.filepath is relative. Preserve offsets and the original image names.
+for image in bpy.data.images:
+ if not image.packed_file or not image.filepath.startswith('//../'):continue
+ original=os.fsencode(ROOT/image.filepath[5:])
+ relative_path=image.filepath.encode('utf8')
+ if len(relative_path)<=len(original):
+  data=data.replace(original+b'\0',relative_path.ljust(len(original),b'\0')+b'\0')
 data=re.sub(rb'(?<=\x00)[A-Za-z]:[\\/]Users[\\/][^\x00\r\n]{1,768}(?=\x00)',relative,data)
+home=os.fsencode(Path.home())
+if len(home)>2:
+ data=data.replace(b'\0'+home+b'\0',b'\0//'.ljust(len(home)+2,b'\0'))
 blend.write_bytes(data)

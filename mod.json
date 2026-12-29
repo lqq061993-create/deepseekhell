@@ -2,7 +2,7 @@
   "id": "DFY_BlueWhale",
   "displayName": "大肥鱼建筑",
   "author": "lqq061993-create",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "蓝鲸幻想馆与新春宫城车站。玩家请用原生资产安装包，本 DLL 仅供开发者导入模型。",
   "isCodeMod": true,
   "dependencies": []

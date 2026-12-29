@@ -7,6 +7,7 @@ bpy.ops.wm.open_mainfile(filepath=str(ROOT/'Model/WhaleBayCity.blend'),load_ui=F
 s=bpy.context.scene
 s.render.engine='CYCLES'
 s.render.use_stamp_filename=False
+s.render.use_persistent_data=True
 s.cycles.samples=4 if os.environ.get('PREVIEW_ONLY') else 6
 s.cycles.max_bounces=4
 s.cycles.transparent_max_bounces=16
@@ -36,6 +37,7 @@ bs.inputs['Base Color'].default_value=(.48,.63,.76,1);bs.inputs['Roughness'].def
 pl.data.materials.append(mat)
 s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGBA'
 def photo(name,pos,target,scale,wh=(1920,1440),layers='above'):
+ if os.environ.get('VIEWS') and name not in os.environ['VIEWS'].split(','):return
  s.render.resolution_x,s.render.resolution_y=wh
  s.render.resolution_percentage=100 if layers=='icon' else int(os.environ.get('SIZE',100))
  for ob in s.objects:
@@ -51,6 +53,9 @@ def photo(name,pos,target,scale,wh=(1920,1440),layers='above'):
  s.render.filepath=str(ROOT/('Menu' if layers=='icon' else 'Docs')/(name+'.png'))
  bpy.ops.render.render(write_still=True)
 
+photo('ClockCloseUp',(0,-215,92),(0,-119,92),56,(1200,1000))
+photo('MascotHandsSide',(44,-207,30),(0,-150,18),33,(1240,860))
+photo('MetroTower',(132,-304,49),(111,-226,16.5),49,(1200,1200))
 photo('GrandStation',(565,-410,530),(0,4,38),865,(1760,1320))
 photo('StationFront',(109,-800,329),(0,-105,54),530,(1560,1024))
 photo('MascotFu',(0,-230,36),(0,-148,26),72,(1200,900))
@@ -59,7 +64,7 @@ photo('MetroGates',(164,-318,175),(111,-226,2),165,(1350,1220))
 photo('Platform',(135,115,82),(28,236,16),220,(1440,920))
 photo('RearStair',(14,116,48),(0,6,33),141,(1440,960),'cutaway')
 
-if os.environ.get('PREVIEW_ONLY'):sys.exit(0)
+if os.environ.get('PREVIEW_ONLY') or os.environ.get('VIEWS'):sys.exit(0)
 pl.hide_render=True
 s.render.film_transparent=True
 def menu(name,loc,target,scale):

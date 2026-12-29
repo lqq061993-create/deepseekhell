@@ -1,6 +1,6 @@
 {
   "WhaleBayCity_LOD2": {
-    "triangles": 50059,
+    "triangles": 51283,
     "bounds_m": [
       400.0,
       608.0,
@@ -8,7 +8,7 @@
     ]
   },
   "WhaleBayCity_LOD1": {
-    "triangles": 287672,
+    "triangles": 292460,
     "bounds_m": [
       400.0,
       608.0,
@@ -16,7 +16,7 @@
     ]
   },
   "WhaleBayCity": {
-    "triangles": 792536,
+    "triangles": 786012,
     "bounds_m": [
       400.0,
       608.0,
@@ -24,13 +24,13 @@
     ]
   },
   "assembly": {
-    "01 • Mascot": 30708,
+    "01 • Mascot": 31140,
     "00 • Concourse ground": 680,
     "02 • Halo and reflecting pool": 3044,
     "09 • Avenue signs": 140,
     "03 • West parking": 18770,
     "04 • West bus terminal": 18566,
-    "05 • Metro entries": 30116,
+    "05 • Metro entries": 42984,
     "Crystal • Glass sheets": 2544,
     "B1 • Metro lifts upper": 632,
     "B2 • Metro lifts lower": 632,
@@ -46,7 +46,8 @@
     "14 • Imperial rear palace compound": 54172,
     "15 • Western pagoda compound": 33070,
     "16 • Eastern pavilion compound": 50840,
-    "20 • Clock portal": 3058,
+    "20 • Clock portal": 3034,
+    "20 • Clock masonry": 24,
     "19 • Grounded palace podiums and cloud-ear colonnade": 30484,
     "17 • Jade vault ribs": 20476,
     "18 • Rail canopy ribs": 13204,
@@ -61,7 +62,7 @@
     "22 • Vermilion garden cloisters": 46620,
     "23 • Garden promenades": 4,
     "30 • Palace garden staircase": 13660,
-    "31 • Carved stone and iron boundary": 49704,
+    "31 • Carved stone and iron boundary": 29880,
     "32 • Stone flower baskets": 3648,
     "28 • Symmetric wing cloisters and pavilions": 33582,
     "25 • Crystal bridge frames": 22160,
