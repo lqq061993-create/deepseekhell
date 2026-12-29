@@ -97,11 +97,10 @@ namespace Dafeiyu.Pavilion
             details.Add(StopObject(BuiltIn<ObjectPrefab>(name), position, yaw));
         }
 
-        private void Track(string name, float3 a, float3 b)
+        private void Track(string name, float3 a, float3 b, int i, int j)
         {
-            int i = networks.Count * 2;
             networks.Add(new ObjectSubNetInfo {
-                m_NetPrefab = BuiltIn<NetPrefab>(name), m_NodeIndex = new int2(i,i+1),
+                m_NetPrefab = BuiltIn<NetPrefab>(name), m_NodeIndex = new int2(i,j),
                 m_BezierCurve = StationStraight(a,b), m_ParentMesh = new int2(0,0)
             });
         }
@@ -155,7 +154,7 @@ namespace Dafeiyu.Pavilion
             networks.Clear();
             areas.Clear();
             TrackLayout();
-            int first = 2 * networks.Count;
+            int first = TrackNodes;
             var path = BuiltIn<NetPrefab>("Invisible Pedestrian Path");
             for (int k=0; k<BayPaths.Links.Length; k+=2)
             {

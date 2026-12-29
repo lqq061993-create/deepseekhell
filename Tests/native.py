@@ -56,27 +56,26 @@ for target in [s,p]:
  assert all(props[item] for item in ['DeckChair01','Kiosk01','Parasol01','TableCommercial01'])
  assert not any('Tree' in k or 'Bush' in k for k in props)
  print('props',props)
+from tracks import check
+check()
 nets=s['SubNets']
+firstWalk=next(i for i,n in enumerate(nets) if name(n['m_NetPrefab'])=='Invisible Pedestrian Path')
 edges=defaultdict(set);points={}
 for i,n in enumerate(nets):
  a,b=map(lambda k:pos(n['m_BezierCurve'][k]),'ad')
  u,v=(n['m_NodeIndex'][k] for k in 'xy')
  assert a!=b
  for k,t in [(u,a),(v,b)]:assert points.setdefault(k,t)==t
- if i<18:
-  assert abs(a[0])==abs(b[0])==200 or abs(a[2])==abs(b[2])==304
-  if i<8:assert a[2]<-180 and a[1]==12 and name(n['m_NetPrefab'])=='Twoway Train Track'
-  elif i<10:assert a[2]>0 and a[1]==.18 and name(n['m_NetPrefab'])=='Oneway Tram Track'
-  else:assert a[1]<0 and name(n['m_NetPrefab'])=='Twoway Subway Track'
- else:
+ if i>=firstWalk:
   assert name(n['m_NetPrefab'])=='Invisible Pedestrian Path'
   assert v not in edges[u]
   assert math.dist(a[::2],b[::2])>=2*abs(a[1]-b[1])
   edges[u].add(v);edges[v].add(u)
 assert sorted(points)==list(range(len(points)))
-assert points[36]==(0,0,304)
-assert nets[8]['m_BezierCurve']['a']['x']==-nets[9]['m_BezierCurve']['a']['x']
-todo=[36];seen=set()
+entrance=nets[firstWalk]['m_NodeIndex']['x']
+assert points[entrance]==(0,0,304)
+assert min(edges)==entrance
+todo=[entrance];seen=set()
 while todo:
  k=todo.pop();seen.add(k);todo.extend(edges[k]-seen)
 assert seen==set(edges) and len(seen)==146

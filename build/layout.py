@@ -76,7 +76,7 @@ def rectangle(name,x0,x1,y,z0,z1):
  for p,(x,z) in zip(a['m_NodePositions']['$rcontent'],[(x0,z1),(x1,z1),(x1,z0),(x0,z0),(x0,z1)]):
   p.update(x=x,y=y,z=z)
  areas.append(a)
-tracks=[]
+tracks=[];trackNodes=0
 # mode, axis, island center, track elevation, platform elevation, start, end
 islands=[('rail','EW',-y,12,12.87,-96,96) for y in (202,228,254,280)]
 islands+=[('tram','EW',62,.18,.51,-56,56)]
@@ -95,19 +95,27 @@ for k,(mode,axis,center,h,deck,lo,hi) in enumerate(islands):
   mid=(lo+hi)/2
   tracks.append((str(k+1)+('a' if side<0 else 'b'),mode,axis,*a,*b,*coord(lateral,lo,h),*coord(lateral,hi,h),*coord(lateral,mid,h),hi-lo))
   name,stop={'rail':('Twoway Train Track','Integrated Passenger Train Stop'),'metro':('Twoway Subway Track','Integrated Subway Stop - Middle'),'tram':('Oneway Tram Track','Integrated Tram Stop')}[mode]
-  line(name,a,b,len(nets)*2,len(nets)*2+1)
+  # Keep through tracks continuous and avoid putting a joint under a stop.
+  cuts={'rail':[-96,96],'tram':[-64,64],'metro':[-150,0,144] if ns else [-168,-16,96]}[mode]
+  if a>b:cuts.reverse()
+  run=[a,*[coord(lateral,c,h) for c in cuts],b]
+  for start,finish in zip(run,run[1:]):
+   line(name,start,finish,trackNodes,trackNodes+1)
+   trackNodes+=1
+  trackNodes+=1
   t=lateral+side*(2.5 if mode=='rail' else 1.5)
   yaw=(90 if side<0 else -90) if ns else (0 if side<0 else 180)
   obj(stop,coord(t,mid,h+(1 if mode=='metro' else -.2)),yaw)
   obj('Pedestrian Spawn Location',coord(center-side*2.9,mid+side*1.8,deck),yaw)
 table('tracks','ID,mode,axis,x0,y0,z0,x1,y1,z1,stopStartX,stopStartY,stopStartZ,stopEndX,stopEndY,stopEndZ,stopX,stopY,stopZ,length_m',tracks)
+trackEdges=len(nets)
 nodes={};links=[];access=set()
 def chain(kind,*points):
  for point in points:
   nodes.setdefault(point,len(nodes))
  for a,b in zip(points,points[1:]):
   assert math.hypot(a[0]-b[0],a[2]-b[2])>=1.99*abs(a[1]-b[1]) and a!=b
-  line('Invisible Pedestrian Path',a,b,36+nodes[a],36+nodes[b])
+  line('Invisible Pedestrian Path',a,b,trackNodes+nodes[a],trackNodes+nodes[b])
   links.append((nodes[a],nodes[b],kind))
 def ground(x,z):return (x,.18,z)
 chain('walk',(0,0,304),ground(0,260),ground(0,180))
@@ -212,7 +220,8 @@ def placement(o):
  return f'Place("{lookup[o["m_Object"]]}", {vector(o["m_Position"])}, {yaw}f)'
 method('PavilionDetails',map(placement,pObjs))
 method('StationDetails',map(placement,objs))
-method('TrackLayout',[f'Track("{lookup[n["m_NetPrefab"]]}", {vector(n["m_BezierCurve"]["a"])}, {vector(n["m_BezierCurve"]["d"])})' for n in nets[:len(tracks)]])
+cs.extend([f'        private const int TrackEdges = {trackEdges};',f'        private const int TrackNodes = {trackNodes};'])
+method('TrackLayout',[f'Track("{lookup[n["m_NetPrefab"]]}", {vector(n["m_BezierCurve"]["a"])}, {vector(n["m_BezierCurve"]["d"])}, {n["m_NodeIndex"]["x"]}, {n["m_NodeIndex"]["y"]})' for n in nets[:trackEdges]])
 method('PlatformLayout',[f'Area("{lookup[a["m_AreaPrefab"]]}", '+', '.join(map(vector,a['m_NodePositions']['$rcontent'][:4]))+')' for a in areas])
 cs.extend(['    }','}'])
 (root/'source/StationData.cs').write_text('\n'.join(cs)+'\n',encoding='utf8',newline='\n')

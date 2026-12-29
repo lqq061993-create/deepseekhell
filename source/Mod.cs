@@ -236,7 +236,7 @@ namespace Dafeiyu.Pavilion
                     else
                     {
                         var sn = Part<ObjectSubNets>(p); var so = Part<ObjectSubObjects>(p); var sa = Part<ObjectSubAreas>(p);
-                        kept = kept && sn != null && sn.m_SubNets != null && sn.m_SubNets.Length == 18+t.Lanes
+                        kept = kept && sn != null && sn.m_SubNets != null && sn.m_SubNets.Length == TrackEdges+t.Lanes
                             && so != null && so.m_SubObjects != null && so.m_SubObjects.Length > 0
                             && sa != null && sa.m_SubAreas != null && sa.m_SubAreas.Length > 0;
                     }
@@ -626,7 +626,7 @@ namespace Dafeiyu.Pavilion
             else
             {
                 var sn=Part<ObjectSubNets>(p); var so=Part<ObjectSubObjects>(p); var sa=Part<ObjectSubAreas>(p);
-                ok = ok && sn!=null && sn.m_SubNets!=null && sn.m_SubNets.Length==18+current.Lanes
+                ok = ok && sn!=null && sn.m_SubNets!=null && sn.m_SubNets.Length==TrackEdges+current.Lanes
                     && so!=null && so.m_SubObjects!=null && so.m_SubObjects.Length>0
                     && sa!=null && sa.m_SubAreas!=null && sa.m_SubAreas.Length>0;
             }
