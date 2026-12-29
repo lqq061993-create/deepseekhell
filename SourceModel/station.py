@@ -318,8 +318,94 @@ def carpark():
    festival_post(x,-14,7.5,True)
    festive_logo(x,-14.9,6.35,6.5,2.6,'festival')
 
+def metro_tower(x,y):
+ """Three octagonal galleries. Heights are absolute, before the plaza shift."""
+ from architecture import oct_frustum,oct_ring,cloud_column,lantern,rod
+ cone(x,y,.13,16,16,.16,'marble',[32,16,12][lod])
+ oct_frustum(x,y,.29,15.6,15.3,.57,'cut')
+ oct_frustum(x,y,.86,13.7,13.4,.54,'marble')
+ for side in (-1,1):
+  for j in range(6):
+   d=side*(15.95-.58*j)
+   h=.22*(j+1)
+   box(x+d,y,.10,.62,6,h,'ivory',False)
+   box(x,y+d,.10,6,.62,h,'ivory',False)
+
+ def roof(eave,r,top,neck,curl):
+  # Concave tiles wrap the next storey's supporting drum. Close the underside
+  # all the way to the column ring, including the eight raised corners.
+  U,V=[(6,4),(4,3),(2,2)][lod]
+  for i in range(8):
+   a=pi/8+i*pi/4;b=a+pi/4
+   def point(t,q,dz=0):
+    R=r+(neck-r)*q
+    z=eave+(top-eave)*(.3*q+.7*q*q)+curl*abs(2*t-1)**3*(1-q)**2
+    return (x+R*((1-t)*cos(a)+t*cos(b)),y+R*((1-t)*sin(a)+t*sin(b)),z+dz)
+   for j in range(U):
+    t=j/U;u=(j+1)/U
+    for k in range(V):
+     q=k/V;p=(k+1)/V
+     quad(point(t,q),point(u,q),point(u,p),point(t,p),'tiles' if near else 'clay')
+    quad(point(t,0,-.52),point(u,0,-.52),point(u,0),point(t,0),'goldtip')
+    def soffit(t):
+     px,py,_=point(t,0)
+     return (x+(px-x)*.62,y+(py-y)*.62,eave-1)
+    quad(point(u,0,-.52),point(t,0,-.52),soffit(t),soffit(u),'wine')
+   if not far:
+    ridge=[point(0,q/V,.08) for q in range(V+1)]
+    tip=point(0,0,.08)
+    ridge.insert(0,(tip[0]+.58*cos(a),tip[1]+.58*sin(a),tip[2]+.72))
+    rod(ridge,.16,'goldtip',5,axis=(0,0,1))
+  oct_frustum(x,y,top-.3,neck+.22,neck,.32,'gold')
+
+ # Floor, column radius, column thickness, eave height/radius, next floor, roof neck.
+ levels=[(1.4,11.4,.62,8.6,14.2,12.2,8.3),
+         (12.2,8.8,.50,18.2,11.4,21.6,5.8),
+         (21.6,6.2,.42,26.4,8.8,29.8,2.9)]
+ for level,(floor,r,width,eave,outer,top,neck) in enumerate(levels):
+  if level:
+   oct_frustum(x,y,floor-.68,r+.65,r+1.5,.52,'cut')
+   oct_frustum(x,y,floor-.16,r+1.5,r+1.5,.16,'ivory')
+   if not far:
+    rail=oct_ring(x,y,floor,r+1.15)
+    for a,b in zip(rail,rail[1:]+rail[:1]):
+     for h,mat in [(.22,'marble'),(1.05,'gold')]:
+      beam((a[0],a[1],floor+h),(b[0],b[1],floor+h),.23,.19,mat)
+     for k in range(3 if near else 1):
+      box(a[0]+(b[0]-a[0])*k/3,a[1]+(b[1]-a[1])*k/3,floor,.23,.23,1.22,'ivory',False)
+  h=eave-floor-1.2
+  inner=r-1.65
+  oct_frustum(x,y,floor,inner,inner,h,'teal' if level==2 else 'rosewood')
+  oct_frustum(x,y,eave-1.2,r+.78,r+1,.56,'lacquer')
+  oct_frustum(x,y,eave-.64,r+1,r+1.2,.24,'gold')
+  for i,(u,v,_) in enumerate(oct_ring(x,y,floor,r)):
+   cloud_column(u,v,floor,h,width,'teal' if level==2 else 'lacquer',level<2,'X',False)
+   angle=i*pi/4
+   # The sign normal points out of the flat octagon side.
+   offset=inner*cos(pi/8)+.025
+   sign(x+offset*sin(angle),y-offset*cos(angle),floor+h/2,inner*.67,h*.82,'screen',angle)
+   if level<2 and not far:
+    a=pi/8+angle
+    lantern(x+(outer-.45)*cos(a),y+(outer-.45)*sin(a),eave-.48,.94)
+  roof(eave,outer,top,neck,[1.26,1.14,.96][level])
+ # The nameboard is attached to the south pair of columns.
+ front=y-11.4*cos(pi/8)
+ festive_logo(x,front-.64,6.08,10.5,2.08,'sub')
+ if not far:
+  for side in (-1,1):festive_logo(x+side*4.36,front-.64,3.55,1.25,1.25,'fu')
+ # Four illuminated atlas signs and a stepped gilt finial.
+ box(x,y,29.76,4.38,4.38,3.64,'rosewood')
+ for j in range(4):
+  a=j*pi/2
+  sign(x+2.22*sin(a),y-2.22*cos(a),31.58,3.54,3.54,'metro',a)
+ box(x,y,33.4,4.72,4.72,.26,'goldtip')
+ for z,r,R,h,mat in [(33.66,2.32,1.04,.75,'teal'),(34.41,.86,1.06,.55,'gold'),
+                     (34.96,1.06,.53,.62,'goldtip'),(35.58,.51,.13,1.22,'gold')]:
+  cone(x,y,z,r,R,h,mat,8)
+
+
 def metro():
- from architecture import linked_roof,pagoda_storey,lantern,timber_column,cloud,cloud_column
+ from architecture import linked_roof,lantern,timber_column,cloud,cloud_column
  group('05 • Metro entries')
  x=111;y=-82
  plan(x,y,.131,94,136,'stone')
@@ -337,20 +423,7 @@ def metro():
      box(x+sg*21+dx,j,.15,10,9,.45,'marble',False);plan(x+sg*21+dx,j,.61,9.5,8.5,'grass')
    for j in [-128,-102,-82,-62,-40,-23]:
     festival_post(x+sg*40,j,6.6)
- # Central octagonal metro landmark lantern pavilion.
- n=[32,16,12][lod]
- cone(x,y,.16,16,16,.51,'marble',n)
- cone(x,y,.67,13.4,13.4,.42,'cut',n)
- pagoda_storey(x,y,1.09,12.5,6.25,4.35,2.2)
- box(x,y,11.81,6.7,4.7,.48,'marble')
- box(x,y,12.29,7.1,1.1,6.7,'rosewood')
- for sg in [-1,1]:sign(x,y+sg*.57,15.6,6.65,6.4,'metro',pi if sg>0 else 0)
- festive_logo(x,y-13.12,4.85,11.2,2.56,'sub')
- if not far:
-  for j in range(8):
-   a=j*tau/8
-   lantern(x+14.2*cos(a),y+14.2*sin(a),5.6,1.12)
-  for sg in [-1,1]:festive_logo(x+sg*7.6,y-12.8,3.1,1.35,1.35,'fu')
+ metro_tower(x,y)
 
  # Four completely distinct standalone metro buildings, EACH with a real open portal doorway and visible sunken stairwell.
  for i,(u,v) in enumerate([(90,-114),(132,-114),(90,-50),(132,-50)]):
@@ -1012,14 +1085,16 @@ def precinct():
     if near:
      # Faceted carved centre and a gold pin.
      block(c,side*.545,1.83,.32,.19,.34,'gold')
-     # Recessed stepped scrolls flank the carved centre.
+     # Bronze inlay sits on the stone face. The old 65 mm boxes had
+     # hidden backs and a duplicate vertical stroke inside each scroll.
      for k in [-1,1]:
       x=c+k*span*.143
-      block(x,side*.336,2.55,.052*span,.065,.08,'bronze')
-      block(x+k*.023*span,side*.336,2.05,.08,.065,.51,'bronze')
-      block(x+k*.013*span,side*.336,2.05,.024*span,.065,.08,'bronze')
-      block(x,side*.336,1.42,.052*span,.065,.08,'bronze')
-      block(x+k*.023*span,side*.336,1.5,.08,.065,.28,'bronze')
+      def inlay(a,z,w,h):
+       q=[pt(a+dx,side*.336,z+dz) for dx,dz in [(-w/2,0),(w/2,0),(w/2,h),(-w/2,h)]]
+       face(q if side<0 else q[::-1],'bronze')
+      for z,h in [(2.55,.50),(1.42,.28)]:
+       inlay(x,z,.052*span,.08)
+       inlay(x+k*.023*span,z-h if z>2 else z+.08,.08,h)
     for t in np.linspace(.205*span,.5*span-.95,7 if near else 4):
      a=c+side*t
      q=[pt(a+dx,0,z) for dx,z in [(-.062,.94),(.062,.94),(.062,3.09),(-.062,3.09)]]

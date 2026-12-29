@@ -44,3 +44,26 @@ def check_clock(parts, level):
             p, normal, _, _ = dial.ray_cast((r*sin(a), -126, z+r*cos(a)), (0, 1, 0))
             assert p and -120.9 < p.y < front and normal.y < -.9, (level, 'dial/mark', i, r, p, normal)
     assert z - .95*13.4 > max(v[2] for v in clock.v if v[1] < -120.95), 'clock overlaps plaque'
+
+
+def check_tower(parts, level):
+    v = np.asarray(parts['05 • Metro entries'].v)
+    d = np.hypot(v[:, 0]-111, v[:, 1]+226)
+    height = v[d < 18, 2].max()
+    assert 36.7 <= height <= 36.9, (level, 'metro finial height', height)
+    for radius, z in ((14.2, 8.6), (11.4, 18.2), (8.8, 26.4)):
+        eaves = v[(abs(d-radius) < .05) & (abs(v[:, 2]-z) < 2.1)]
+        assert len(np.unique(eaves[:, :2].round(2), axis=0)) >= 8, (level, 'missing eaves', radius)
+    # Check the actual emissive atlas faces and their winding, not the sign box.
+    metro = parts['05 • Metro entries']
+    uv = np.asarray(metro.uv).reshape(-1, 3, 2)
+    first = np.isclose(uv[:, 0], S.ATLAS['metro'][:2]).all(axis=1)
+    verts = v[np.asarray(metro.f)[first]]
+    signs = verts[verts[:, :, 2].min(axis=1) > 29.6]
+    assert len(signs) == 8, (level, 'expected four metro signs')
+    normals = np.cross(signs[:, 1]-signs[:, 0], signs[:, 2]-signs[:, 0])
+    offsets = signs.mean(axis=1) - (111, -226, 31.58)
+    assert ((normals*offsets).sum(axis=1) > 0).all(), (level, 'inward metro sign')
+    for axis in (0, 1):
+        for side in (-1, 1):
+            assert (normals[:, axis]*side > 1).sum() == 2, (level, 'missing metro sign', axis, side)
