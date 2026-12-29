@@ -1,6 +1,6 @@
 # AI 审查与工程索引指南（AI Review & Architecture Guide）
 
-> 本文档专为 **AI 代码/模型审查器** 与人类开发者设计，提供仓库结构索引、坐标系映射、v0.5.0 变更清单、复现与验证命令，以及待实施的 [v0.6.0 详细方案](Docs/v0.6.0-Plan.md)。
+> 当前版本为 v0.6.0。优先查阅 [本次修复和验收记录](Docs/Verification.md) 和 [设计与最终坐标差异](Docs/v0.6.0-Plan.md)。下文第 3 节保留旧版基线数据。
 
 ---
 
@@ -12,13 +12,13 @@
 | [SourceModel/architecture.py](SourceModel/architecture.py) | 建筑构件库：`cloud_column`（圆柱浮雕云耳柱）、`roof`、`pagoda_storey`、`imperial_clock`、`palace` | 柱式几何、LOD 细分、时钟尺寸、三角面预算 |
 | [SourceModel/station.py](SourceModel/station.py) | `WhaleBayCity` 主建筑全量程序化建模（32+ 分组） | 水平错开 L2/L3 轨廊、L1/L2 道路、四座地铁开口建筑、落地基座、正门牌坊、吉祥物福字 |
 | [SourceModel/export.py](SourceModel/export.py) | Blender 4.3 导出 FBX（三套 LOD）、GLB、`.blend` 与原生几何中间数据 | 坐标系转换、LOD 导出、UV/法线/切线校验 |
-| [SourceModel/render.py](SourceModel/render.py) | 7 视角 Cycles 预览渲染脚本 | `StationFront`、`GrandStation`、`MascotFu`、`MainPaifang`、`MetroGates`、`Platform`、`RearStair` |
+| [SourceModel/render.py](SourceModel/render.py) | 10 视角 Cycles 预览渲染脚本 | `StationFront`、`GrandStation`、`ClockCloseUp`、`MascotHandsSide`、`MetroTower`、`MascotFu`、`MainPaifang`、`MetroGates`、`Platform`、`RearStair` |
 | [build/layout.py](build/layout.py) | 生成 `WhaleBayCity` 与 `BlueWhalePavilionPark` 原生 Prefab、`Network/*.csv`、`source/StationData.cs` | 轨道/道路节点拓扑、人行坡度 `<= 25%`、`Pedestrian Access Location` 落区、左右差异化原版造景 |
 | [build/gardens.py](build/gardens.py) | 四座月庭（银杏/玉兰/红梅/石松）原版 0-DLC 植物与小品配置 | 严格仅引用 `Network/vanilla.json` 已验 0-DLC 预制件 |
 | [Network/vanilla.json](Network/vanilla.json) | 全部原版资产 GUID 白名单（67 项均已实测 0 DLC 锁） | 严禁新增未验证 `ContentPrerequisite` 的 GUID |
-| [Installer/Native.ps1](Installer/Native.ps1) & [build/manifest.py](build/manifest.py) | 原生资产安全安装/回退与 SHA256 清单生成 | 版本白名单（支持 `previous040` 无损升级）、`DFY-native-050` 备份 |
-| [Tests/](Tests/) | 12 项全自动离线测试脚本 | `preflight`、`clearance`、`geometry_audit`、`native`、`tracks`、`frontage`、`screens`、`gardens`、`ponds`、`content`、`InstallerSafety.ps1` |
-| [Docs/v0.6.0-Plan.md](Docs/v0.6.0-Plan.md) | **下一版（v0.6.0）三大问题详细整改方案（仅方案，未修改代码）** | 手持福字、大理石钟半截遮挡、地铁主建筑改三层塔楼 |
+| [Installer/Native.ps1](Installer/Native.ps1) & [build/manifest.py](build/manifest.py) | 原生资产安全安装/回退与 SHA256 清单生成 | 版本白名单（支持 `previous050` 无损升级）、`DFY-native-060` 备份 |
+| [Tests/](Tests/) | 离线测试与游戏资源检查 | `preflight`、`clearance`、`geometry_audit`、`native`、`tracks`、`frontage`、`screens`、`gardens`、`ponds`、`content`、`InstallerSafety.ps1` |
+| [Docs/v0.6.0-Plan.md](Docs/v0.6.0-Plan.md) | v0.6.0 调整记录与原始设计 | 手持福字、大理石钟半截遮挡、地铁主建筑改三层塔楼 |
 
 ### 可跳过的大型生成产物（无需逐字节阅读）
 - `Art/`：导出的二进制 FBX 与 PNG 贴图（由 `SourceModel/export.py` 生成，由 `Tests/preflight.py` 校验）
@@ -50,7 +50,7 @@
 
 ---
 
-## 3. 当前版本（v0.5.0）已交付内容与实测指标
+## 3. 历史基线 v0.5.0（数据来自原提交）
 
 ### 已完成架构升级
 1. **双建筑人行寻路全修复**：全部 26 + 1 处 `Pedestrian Access Location` 100% 位于 `Walking Area` / `Hangaround Area` 内；临街入口与前端步行区采用 `m_ParentMesh = -1` 贴地挂载；车站 282 节点 / 316 条人行边全线满足 `slope <= 25%`。
@@ -79,21 +79,20 @@
 
 ---
 
-## 4. 已知待修项（v0.6.0 规划）
+## 4. v0.6.0 代码审查重点
 
-实机与渲染复核新发现 3 项待改内容，**本提交暂未改代码，已形成精确到行号与毫米坐标的整改方案**，详见 [Docs/v0.6.0-Plan.md](Docs/v0.6.0-Plan.md)：
-1. **大飞鱼手部未真正手持「福」字**（当前「福」字牌位于胸腹前，左右两只粉色小手空垂在身体两侧）。
-2. **大理石大钟模型只显示上半圆**（已定位根因：`station.py:1039-1040` 锚固石块前表面 `Y = -120.50` 突出至钟面 `Y = -120.08` 之前 `0.42 m`，吞没下半钟面，且招牌顶与钟底重叠 `1.52 m`）。
-3. **地铁中心主建筑升级为三层传统塔楼**（现为单层八角灯笼亭，需在 `(111, -226)` 升级为总高 ~35–38 m 的三层重檐八角宝塔，并控制 LOD0 面数仍在 `800,000` 预算内）。
-
----
+- `SourceModel/station.py` 的 `girl()` 以手套表面为准，握把和中央横杆采用不同深度。塔楼由 `metro_tower()` 生成。围墙铜嵌饰使用朝外单面片。
+- `SourceModel/architecture.py` 的 `imperial_clock()` 直接在 XZ 平面画刻度与指针。检查 `20 • Clock portal` 和 `20 • Clock masonry` 两个分组。
+- `Tests/landmarks.py` 检查三档手掌接触、钟面射线、飞檐和标识。另用 `Tests/reimport.py` 读回真实交付文件。
+- 对照 `Installer/native.json` 与 v0.5.0，六个更新的文件均保留 `previous050`。本版使用单独的恢复记录。
 
 ## 5. 一键复现与验收命令
 
 ```powershell
 # 1. 导出 FBX / GLB / .blend 并编码 CS2 原生几何
-$env:NATIVE_TMP = "$PWD\tmp_native"
-blender -b --factory-startup -P SourceModel\export.py
+$env:NATIVE_TMP = (New-Item -ItemType Directory -Force dist/streams).FullName
+npm install --no-save --ignore-scripts meshoptimizer@1.3.0
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P SourceModel\export.py
 python build\geometry.py $env:NATIVE_TMP
 node build\geometry.mjs $env:NATIVE_TMP   # 需要 meshoptimizer
 
@@ -105,17 +104,22 @@ python build\manifest.py
 # 3. 运行离线全量验收
 python Tests\preflight.py
 python Tests\clearance.py
-blender -b --factory-startup -P Tests\geometry_audit.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P Tests\geometry_audit.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P Tests\reimport.py
 python Tests\native.py
 python Tests\tracks.py
 python Tests\frontage.py
 python Tests\screens.py
 python Tests\gardens.py
 python Tests\ponds.py
+node Tests\station_walk_check.cjs
+node Tests\station_road_check.cjs
+node build\versions.cjs
+pwsh -NoProfile -File Tests\InstallerSafety.ps1
+# 下面一项另需 UnityPy 和本机 CS2 游戏资源
 python Tests\content.py "<CS2_DIR>\Cities2_Data\resources.assets"
-powershell -NoProfile -ExecutionPolicy Bypass -File Tests\InstallerSafety.ps1
 
-# 4. 渲染 7 张预览图
+# 4. 渲染 10 张预览图
 $env:PREVIEW_ONLY = '1'; $env:SIZE = '65'
-blender -b --factory-startup -P SourceModel\render.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P SourceModel\render.py
 ```
