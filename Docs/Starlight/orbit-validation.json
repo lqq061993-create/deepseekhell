@@ -1,0 +1,22 @@
+{
+  "Chibi": {
+    "frames": 72,
+    "yaw_step_deg": 5,
+    "minimum_margin_pixels": [
+      146,
+      48,
+      146,
+      48
+    ]
+  },
+  "Muse": {
+    "frames": 72,
+    "yaw_step_deg": 5,
+    "minimum_margin_pixels": [
+      149,
+      48,
+      148,
+      48
+    ]
+  }
+}
