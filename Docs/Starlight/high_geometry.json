@@ -1,0 +1,86 @@
+{
+  "StarlightChibi": {
+    "triangles": 1151888,
+    "parts": {
+      "01 Face • visage": 83544,
+      "02 Hair • crown": 87840,
+      "03 Hair • parted fringe": 129584,
+      "04 Ears • velvet": 11124,
+      "05 Hair • twin knots": 89008,
+      "06 Star • temple": 2840,
+      "07 Hair • mantle": 141512,
+      "08 Hair • back curls": 81264,
+      "09 Body • collar": 17268,
+      "10 Skirt • fluted petticoat": 17040,
+      "11 Skirt • embroidered overskirt": 180152,
+      "12 Belt • chain & stars": 24620,
+      "13 Train • comet ribbons": 36128,
+      "14 Bow • obi": 10836,
+      "15 Arms • pleats": 22032,
+      "16 Sleeves • starfall": 46848,
+      "17 Hands • gesture": 25640,
+      "18 Legs • pose": 31770,
+      "19 Boots • ruched silk": 47788,
+      "20 Shoes • platforms": 30356,
+      "21 Tail • plume": 34694
+    },
+    "bounds_m": [
+      18.55946,
+      13.51907,
+      32.0
+    ],
+    "min_m": [
+      -9.281,
+      -5.3974,
+      0.0
+    ],
+    "max_m": [
+      9.27846,
+      8.12167,
+      32.0
+    ],
+    "master": "Model/StarlightChibi_High.blend"
+  },
+  "StarlightMuse": {
+    "triangles": 1150426,
+    "parts": {
+      "01 Face • visage": 83544,
+      "02 Hair • crown": 87840,
+      "03 Hair • parted fringe": 129584,
+      "04 Ears • velvet": 11124,
+      "05 Hair • twin knots": 89008,
+      "06 Star • temple": 2840,
+      "07 Hair • mantle": 141512,
+      "08 Hair • back curls": 81264,
+      "09 Body • collar": 17268,
+      "10 Skirt • fluted petticoat": 17040,
+      "11 Skirt • embroidered overskirt": 180152,
+      "12 Belt • chain & stars": 24620,
+      "13 Train • comet ribbons": 36128,
+      "14 Bow • obi": 10836,
+      "15 Arms • pleats": 22032,
+      "16 Sleeves • starfall": 47832,
+      "17 Hands • gesture": 23194,
+      "18 Legs • pose": 31770,
+      "19 Boots • ruched silk": 47788,
+      "20 Shoes • platforms": 30356,
+      "21 Tail • plume": 34694
+    },
+    "bounds_m": [
+      16.57819,
+      13.01562,
+      32.0
+    ],
+    "min_m": [
+      -7.6202,
+      -4.75267,
+      0.0
+    ],
+    "max_m": [
+      8.95799,
+      8.26295,
+      32.0
+    ],
+    "master": "Model/StarlightMuse_High.blend"
+  }
+}

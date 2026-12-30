@@ -46,6 +46,10 @@ def grp(name):
     global p
     p=parts[name]
 def count(near,mid,far):return (near,mid,far)[L]
+# High master is analytically sampled at a denser resolution. The three LODs
+# evaluate the same sculpt profiles rather than subdividing a prior export.
+H=1.0
+def detail(n):return max(n,round(n*H))
 def grid(rr,mat,closed=False,cap=True,smooth=True,custom=None,capmat=None):
     # Each ring follows increasing u. The top and bottom use their own radial chart.
     m=len(rr);n=len(rr[0])
@@ -73,7 +77,7 @@ def grid(rr,mat,closed=False,cap=True,smooth=True,custom=None,capmat=None):
                 p.tri((center,ids[j][a],ids[j][b]),(uv(color,.5,.5),cc(a),cc(b)),False)
 def lathe(rows,mat,n=None,fn=None,smooth=True,cap=True,capmat=None):
     # rows: height, half width, depth radius, optional X and Y offsets.
-    n=n or count(24,14,8)
+    n=detail(n or count(24,14,8))
     rings=[]
     for j,row in enumerate(rows):
         z,rx,ry,x,y=(list(row)+[0,0])[:5]
@@ -86,14 +90,14 @@ def lathe(rows,mat,n=None,fn=None,smooth=True,cap=True,capmat=None):
         rings.append(ring)
     grid(rings,mat,smooth=smooth,cap=cap,capmat=capmat)
 def ell(center,radii,mat,n=None,m=None,orient=None):
-    n=n or count(16,10,6);m=m or count(9,6,4)
+    n=n or count(16,10,6);m=detail(m or count(9,6,4))
     r=V(radii);c=V(center)
     def fn(j,a,v):return c+(orient@v if orient else v)
     lathe([(r.z*cos(t),r.x*sin(t),r.y*sin(t)) for t in (pi*(i+.5)/m for i in range(m))],mat,n,fn)
 def sweep(pts,mat,n=None,steps=None,loop=False,fan=0,ref=None,facets=False):
     # Parallel-transported tapered sections. The first radius lies across the silhouette.
-    n=n or count(12,8,5)
-    steps=steps or count(3,2,1)
+    n=detail(n or count(12,8,5))
+    steps=detail(steps or count(3,2,1))
     rows=spline([list(row)+([row[3]] if len(row)==4 else []) for row in pts],steps,loop)
     centers=[V(v[:3]) for v in rows]
     rings=[]
@@ -109,7 +113,18 @@ def sweep(pts,mat,n=None,steps=None,loop=False,fan=0,ref=None,facets=False):
             U,W=cos(theta)*u+sin(theta)*w,-sin(theta)*u+cos(theta)*w
         else:U,W=u,w
         r,s=(max(.16,t) for t in rows[j][3:5])
-        rings.append([c+U*(r*sin(a))+W*(s*cos(a)) for a in [TAU*(i/n-.5) for i in range(n)]])
+        # Subtle sculpted longitudinal ridges on the strand cross-section.
+        # Same continuous shape at every level; smaller scales at the tips.
+        hair=isinstance(mat,str) and mat.startswith('h')
+        ring=[]
+        for i in range(n):
+            a=TAU*(i/n-.5)
+            weave=1
+            if hair:
+                amp=.022 if H>1 or L==0 else .012 if L==1 else 0
+                weave+=amp*(cos(5*a+.22*sin(j/max(1,len(rows)-1)*pi))+.32*cos(10*a))
+            ring.append(c+U*(r*weave*sin(a))+W*(s*weave*cos(a)))
+        rings.append(ring)
     grid(rings,mat,closed=loop,smooth=not facets)
 def line(pts,width,mat=4,n=None,steps=None,loop=False,ref=None):
     sweep([(*v,width) for v in pts],mat,n or count(6,4,3),steps or count(2,1,1),loop,ref=ref)
@@ -170,9 +185,9 @@ def bow(pos,size,normal=-Y,tail=1.3,spin=0):
     gem((0,-5.2,0),4,6)
     R=axis(U,-N,W)@rot('Y',spin)
     p.transform(lambda a:c+R@(a*size),start)
-def make(is_chibi,lod):
-    global Q,L,parts
-    L=lod;Q=is_chibi;parts=defaultdict(Part)
+def make(is_chibi,lod,high=False):
+    global Q,L,parts,H
+    L=lod;Q=is_chibi;H=3.7 if high else 1.0;parts=defaultdict(Part)
     head()
     longhair()
     torso()
@@ -190,32 +205,59 @@ def make(is_chibi,lod):
 
 def head():
     grp('01 Face • visage')
-    n=count(64,40,20)
-    profile=[(245,46,42,1),(218,89,82,1),(176,113,108,0),(144,120,116,0),(110,119,120,0),(90,116,119,-1),(72,113,117,-3),(55,108,113,-6),(43,101,108,-8),(29,91,101,-10),(16,72,88,-16),(7,50,67,-29),(2,26,40,-43),(.08,8,14,-61)]
-    rows=spline(profile,count(3,2,1))
+    n=4*round(detail(count(64,40,20))/4)
+    # A more rounded chibi cheek and a separately sculpted, more tapered Muse
+    # jaw. Both keep the same crown and ear attachment landmarks.
+    profile=[(245,46,42,1),(218,89,82,1),(176,113,108,0),(144,120,116,0),
+             (110,119,120,0),(90,116,119,-1),(72,113,117,-3),
+             (55,108,113,-6),(43,101,108,-8),(29,91,101,-10),
+             (16,72,88,-16),(7,50,67,-29),(2,26,40,-43),(.08,8,14,-61)]
+    if Q:
+        profile=[(z,rx*(1+.036*exp(-((z-48)/33)**2)),ry,y) for z,rx,ry,y in profile]
+    else:
+        profile=[(z,rx*(1-.096*exp(-((z-37)/38)**2)),ry,y+2*exp(-((z-27)/24)**2)) for z,rx,ry,y in profile]
+    rows=spline(profile,detail(count(3,2,1)))
     rr=[]
+    eye_z=75 if Q else 81
+    eye_scale=1.0 if Q else .86
     for z,rx,ry,y in rows:
         ring=[]
         for i in range(n):
             a=TAU*(i/n-.5);x=rx*sin(a)
             h=y-ry*cos(a)
             if cos(a)>0:
-                # Project nose, keep the eye area flatter than a sphere.
-                h-= (8 if Q else 12)*exp(-((x/10)**2+((z-53)/9)**2))
-                h-=4*exp(-((x/17)**2+((z-40)/14)**2))
-                h-=8*exp(-(((abs(x)-56)/35)**2+((z-73)/43)**2))
+                # A gentle nose bridge and tiny tip, recessed socket surrounded
+                # by a softly raised upper/lower eyelid, and a slight lip/chin.
+                u=(abs(x)-49)/31;v=(z-eye_z)/(24*eye_scale)
+                socket=exp(-((u/1.13)**2+(v/.98)**2)*1.8)
+                eye_surface=exp(-((u/.82)**2+(v/.63)**2)*1.8)
+                arc=sqrt(max(0,1-u*u))
+                envelope=exp(-((u/.94)**6))
+                upper=exp(-((v-.79*arc)/.14)**2)*envelope
+                lower=exp(-((v+.62*arc)/.17)**2)*envelope
+                h+=2.3*socket-2.7*eye_surface-1.4*upper-.65*lower
+                h-=(5.2 if Q else 7.0)*exp(-((x/9.3)**2+((z-53)/9.2)**2))
+                h-=1.6*exp(-((x/6.2)**2+((z-65)/22)**2))
+                h-=1.4*exp(-((x/14)**2+((z-32)/7)**2))
+                h+=.9*exp(-((x/17)**2+((z-37)/3.7)**2))
+                h-=(7.2 if Q else 5.0)*exp(-(((abs(x)-58)/35)**2+((z-53)/30)**2))
             ring.append(V((x,h,z)))
         rr.append(ring)
     def facial_uv(j,i,color):
         if color=='face':
             x,y,z=rr[j][i%n];return uv(color,x,z)
-        return uv(color,i/n,j/len(rr))
+        # Sample the unpainted outer margins of the same skin atlas (rather
+        # than a separate flat swatch) so the cheek/temple seam has matching
+        # complexion at the same height.
+        z=rr[j][i%n].z
+        u=(-126+14*i/(n/4)) if i<=n//4 else (112+14*(i-3*n/4)/(n/4))
+        return uv('face',u,z)
     grid(rr,lambda j,i:'face' if n//4<=i<n*3//4 else 10,custom=facial_uv,capmat=10)
     for d in (-1,1):
         ell((d*111,-3,67),(17,12,28),10)
         if L<2:ell((d*117,-11,66),(9,6,18),11)
     grp('02 Hair • crown')
-    m=count(19,11,7);n=count(48,28,16);rr=[]
+    m=detail(count(19,11,7));n=detail(count(48,28,16));rr=[]
     for j in range(m):
         r=[]
         for i in range(n):
@@ -233,15 +275,15 @@ def head():
     for d in (-1,1):
         def mirror(arr):return [(d*x,y,z,a,b) for x,y,z,a,b in arr]
         lock(mirror([(1,-27,274,5,4),(41,-66,260,26,12),(88,-81,221,37,17),(113,-82,155,32,21),(123,-70,95,22,18),(107,-78,57,12,10),(94,-82,46,.3,.3)]),'h0',.15*d)
-        lock(mirror([(16,-58,262,4,3),(59,-97,226,23,11),(85,-110,174,24,14),(91,-110,119,17,13),(89,-112,86,13,9),(76,-115,59,8,6),(61,-114,50,.35,.3)]),'h0',-.2*d)
+        lock(mirror([(16,-58,262,4,3),(59,-97,226,23,11),(85,-110,174,24,14),(95,-94,119,16,10),(96,-88,86,10,7),(83,-90,59,7,5),(68,-97,50,.35,.3)]),'h0',-.2*d)
         lock(mirror([(83,-64,217,7,5),(116,-50,159,22,20),(122,-43,97,19,17),(104,-46,48,16,15),(84,-53,14,14,13),(74,-62,-21,8,7),(81,-73,-40,4,4),(93,-75,-43,.35,.35)]),'h0',.45*d)
         if L<2:
-            lock(mirror([(84,-83,206,3,3),(108,-107,161,7,4),(107,-101,87,5,4),(94,-101,48,2.5,2),(76,-101,35,.3,.3)]),'h0')
+            lock(mirror([(84,-83,206,3,3),(108,-103,161,7,4),(113,-75,87,5,4),(99,-77,48,2.5,2),(76,-93,35,.3,.3)]),'h0')
             lock(mirror([(51,13,266,5,5),(107,-21,224,25,14),(137,-18,157,18,12),(146,-7,89,9,7),(156,0,75,.4,.4)]),'h2')
     lock([(-8,-48,269,5,3),(-41,-94,240,23,13),(-61,-121,188,27,14),(-74,-121,136,18,12),(-73,-124,111,10,8),(-85,-113,87,.45,.4)],'h0',-.15)
     lock([(5,-43,273,5,4),(33,-93,242,21,13),(48,-124,194,22,11),(51,-132,147,16,11),(62,-129,119,10,8),(77,-119,104,.45,.4)],'h0',.1)
-    lock([(-10,-65,263,5,4),(-29,-108,223,21,15),(-33,-137,180,21,15),(-31,-145,134,15,10),(-20,-144,104,7,5),(-10,-140,92,.35,.3)],'h0')
-    lock([(4,-64,264,5,4),(11,-106,227,25,15),(8,-141,175,31,15),(4,-151,135,24,13),(9,-148,104,15,9),(22,-144,84,.45,.3)],'h0',-.18)
+    lock([(-10,-65,263,5,4),(-29,-108,223,21,15),(-33,-137,180,21,15),(-31,-144,134,14,9),(-20,-142,111,6,4),(-10,-138,99,.35,.3)],'h0')
+    lock([(4,-64,264,5,4),(11,-106,227,25,15),(8,-141,175,31,15),(4,-151,135,22,11),(9,-147,112,12,7),(22,-142,91,.45,.3)],'h0',-.18)
     if L<2:
         lock([(-8,-95,244,.5,.5),(9,-144,190,6,5),(14,-160,143,6,4),(31,-150,111,3,2),(43,-146,108,.25,.24)],'h0')
         lock([(-15,-98,242,.6,.5),(-25,-150,177,7,4),(-22,-156,139,5,3),(-8,-152,113,4,4),(1,-146,94,.25,.3)],'h0')
@@ -397,7 +439,7 @@ def skirt():
     H=118 if Q else 136
     def at(t,r,h,fold=0):
         return anchor+V(((r+fold)*sin(t),-(r*.76+fold)*cos(t),h))
-    N=count(96,56,24)
+    N=detail(count(96,56,24))
     for layer in range(2 if L<2 else 1):
         rr=[]
         for j,(r,k,f) in enumerate([(51,.00,.5),(70,-.36,2),(91,-.72,3),(103,-.85,5),(109,-.95,8),(114,-1,10)]):
@@ -413,9 +455,10 @@ def skirt():
     # Asymmetric cutaway and a pair of raised metal hems.
     seam=[(-1.08,.30),(.98,2.34),(2.34,pi+.84),(pi+.84,TAU-1.08)]
     for num,(left,right) in enumerate(seam):
-        n=count(21,12,7);rr=[]
-        for j in range(count(9,6,4)):
-            k=j/(count(9,6,4)-1)
+        n=detail(count(21,12,7));rr=[]
+        K=detail(count(9,6,4))
+        for j in range(K):
+            k=j/(K-1)
             row=[]
             for i in range(n+1):
                 s=i/n
@@ -483,7 +526,7 @@ def skirt():
 def sleeve(start,end,profile,col,ruffle=0,hem=0,descend=0):
     s=V(start);e=V(end)
     U,W,D=frame(e-s)
-    n=count(48 if ruffle else 32,24 if ruffle else 16,10)
+    n=detail(count(48 if ruffle else 32,24 if ruffle else 16,10))
     rr=[]
     for t,r,f in profile:
         ring=[]

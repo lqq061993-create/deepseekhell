@@ -1,30 +1,37 @@
 {
   "date": "2026-12-30",
-  "scope": "两套独立静态角色模型，未接入原生建筑、安装器或游戏。",
-  "evidence_level": "offline",
-  "environment": "Linux, Blender 4.3.2, Python 3.12, Node 24",
+  "baseline_commit": "a564694f2112aedb3828728723ffbed27af0b11a",
+  "scope": "星芒 Q 版与常规版面部、高模及游戏 LOD；不改变现有建筑/安装器",
+  "evidence_level": "independently_verified_offline",
+  "environment": "Linux, Blender 4.3.2, Python 3, Node 24",
+  "high_master_geometry": "Docs/Starlight/high_geometry.json",
   "model_data": "Docs/Starlight/geometry.json",
   "asset_hashes": "Docs/Starlight/SHA256SUMS",
-  "height_m": 32,
   "triangles": {
     "StarlightChibi": [
+      1151888,
       97404,
       35326,
       9454
     ],
     "StarlightMuse": [
+      1150426,
       97342,
       35376,
       9428
     ]
   },
   "verified": [
-    "Tests/starlight.py · 六个 FBX、三十张 PNG、两枚图标及文件结构。",
-    "Tests/starlight_reimport.py · 两份分件工程、两份 GLB、六个 FBX，含贴图比对、尺寸、法线、切线和常规版裙内上腿遮挡抽查。"
+    "Tests/starlight.py：六份 FBX 几何与 UV、三十张 PNG、两枚图标和文件结构",
+    "Tests/starlight_reimport.py：两份近景分件工程、两份 GLB、六份 FBX 重导，贴图比对、尺寸、法线、切线与裙内上腿遮挡抽查",
+    "Tests/starlight_high.py：两份高模重开，21 部件、三角面、退化面、UV、地面原点、尺度和内嵌贴图一致",
+    "分片恢复测试：两个完整文件与母模 cmp 字节一致",
+    "实际 Blender 渲染：两款高模正侧面、两款全身及六档 LOD 对比"
   ],
   "pending": [
-    "实际游戏编辑器导入及保存重载",
-    "游戏内近远景切换、夜景和性能",
-    "后续建筑配置及模拟功能"
+    "原画主观相似度审核",
+    "实际游戏编辑器导入和重载",
+    "游戏内材质、LOD 切换和性能",
+    "后续建筑功能及碰撞设置"
   ]
 }

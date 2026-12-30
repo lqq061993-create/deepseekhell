@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "models": {
+    "StarlightChibi_High.blend": {
+      "size": 29594459,
+      "sha256": "3d4427943f970e5fc3fa34c82fe20fba838862776701eea7552b3253f59dedf5",
+      "parts": [
+        {
+          "file": "StarlightChibi_High.blend.part000",
+          "size": 3145728,
+          "sha256": "7bd64f4c3fa608fa7b96cfddb644aa0bd996421cfb0bd9ad09da1d9d5c409453"
+        },
+        {
+          "file": "StarlightChibi_High.blend.part001",
+          "size": 3145728,
+          "sha256": "d694f5c4139775d819d1db2d6b358f6e990ca5af8856a462a6c301611029bdbb"
+        },
+        {
+          "file": "StarlightChibi_High.blend.part002",
+          "size": 3145728,
+          "sha256": "34cabba56843246364285b9c254b29f3a0fd8a66593b6ebbc7945fa3ccdc87bf"
+        },
+        {
+          "file": "StarlightChibi_High.blend.part003",
+          "size": 3145728,
+          "sha256": "8ac77309c91555171ff773fcc5c8e2f569110b8b10ed3aa24cd3f13bbf9e9609"
+        },
+        {
+          "file": "StarlightChibi_High.blend.part004",
+          "size": 3145728,
+          "sha256": "a226d62a1c4286e58fd3e2690600c38f09293842f549f135f6bd12a0ba159ddc"
+        },
+        {
+          "file": "StarlightChibi_High.blend.part005",
+          "size": 3145728,
+          "sha256": "bc95716beee394fd7c89d7096e3e60b98c6bdf4d9ff645e1e26e7b23c7df794b"
+        },
+        {
+          "file": "StarlightChibi_High.blend.part006",
+          "size": 3145728,
+          "sha256": "187ad45869c72c6840d8574edd2d5aeea1cbe944e19c71a31d68b432c74a3658"
+        },
+        {
+          "file": "StarlightChibi_High.blend.part007",
+          "size": 3145728,
+          "sha256": "58d8fd1036ca76b46418ac85bd34c00ca16d95fa4a1db3720666433d107929ae"
+        },
+        {
+          "file": "StarlightChibi_High.blend.part008",
+          "size": 3145728,
+          "sha256": "31f57d97abd8f630673f522429870d7d346dd0c61b463d755bf06a02e6dc9f2f"
+        },
+        {
+          "file": "StarlightChibi_High.blend.part009",
+          "size": 1282907,
+          "sha256": "084f88230fb5565908c0e1fcada111de104f7aec2a9bfe47a0c6ad04e114a38a"
+        }
+      ]
+    },
+    "StarlightMuse_High.blend": {
+      "size": 29600837,
+      "sha256": "f05b509744de66d328de1759640850843720e6c5d4ed883e5a829ebbe9bbe2ec",
+      "parts": [
+        {
+          "file": "StarlightMuse_High.blend.part000",
+          "size": 3145728,
+          "sha256": "10f427923e3cfe2da0153b94571996e4e5095506ab5301b5fac187c04ab79b19"
+        },
+        {
+          "file": "StarlightMuse_High.blend.part001",
+          "size": 3145728,
+          "sha256": "ec21a0bdf9d51128cb99176e2d5e6eb6f76ce31141ded87f1103a0b0f8a763aa"
+        },
+        {
+          "file": "StarlightMuse_High.blend.part002",
+          "size": 3145728,
+          "sha256": "ee53344ce3052ca8fbcc101fd067913f64ac975524b862437baa3ba0460c5f8c"
+        },
+        {
+          "file": "StarlightMuse_High.blend.part003",
+          "size": 3145728,
+          "sha256": "41801ca03759bf7a9c167945176b0d4d5e882f727905faba10acc4ff0928d029"
+        },
+        {
+          "file": "StarlightMuse_High.blend.part004",
+          "size": 3145728,
+          "sha256": "f5c67122c601e8202cab7a5268d7a330307aa875bf7d881ab4655ba6fa7c2e99"
+        },
+        {
+          "file": "StarlightMuse_High.blend.part005",
+          "size": 3145728,
+          "sha256": "8d488817b518860357b4393c020be97f49524f87e0f24f385c6a28710c9cfa58"
+        },
+        {
+          "file": "StarlightMuse_High.blend.part006",
+          "size": 3145728,
+          "sha256": "778870a92f5d359d1bde86512dd18b1298c49b3c8e541ae15caa9d9e37659f03"
+        },
+        {
+          "file": "StarlightMuse_High.blend.part007",
+          "size": 3145728,
+          "sha256": "1b812cde38560831b9160d46bd53bad28f7e65a201ca2fe623273e6aa1d90a43"
+        },
+        {
+          "file": "StarlightMuse_High.blend.part008",
+          "size": 3145728,
+          "sha256": "30652c99ab2e2bbf85aa8d354a845491867ccf9d161582a6e5dda162db354509"
+        },
+        {
+          "file": "StarlightMuse_High.blend.part009",
+          "size": 1289285,
+          "sha256": "1e752e87ada96d818a1abdd7e88ac7d0878ece125efa0a654f6c61e4fa0e3efd"
+        }
+      ]
+    }
+  }
+}
