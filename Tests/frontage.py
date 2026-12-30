@@ -21,10 +21,11 @@ def check_front(name):
  assert len([p for p in pos if p[2]==front])==2 and all(p[1]==0 for p in pos)
  assert min(x for x,y,z in pos)<0<max(x for x,y,z in pos)
  assert min(z for x,y,z in pos)<=front-8
- lanes=rows('Lanes' if front==32 else 'Nets')
+ lanes=rows('Lanes' if front in (32,40) else 'Nets')
  ends=[l['m_ParentMesh'][ax] for l in lanes for k,ax in [('a','x'),('d','y')] if point(l['m_BezierCurve'][k])==(0,0,front)]
  assert ends==[-1],ends
 class Entrance(unittest.TestCase):
  def test_pavilion(self):check_front('BlueWhalePavilionPark')
  def test_station(self):check_front('WhaleBayCity')
+ def test_dragon(self):check_front('DroolingDragonStatue')
 if __name__=='__main__':unittest.main()

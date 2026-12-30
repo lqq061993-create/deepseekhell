@@ -22,7 +22,7 @@ pos=48+n*36
 assert unpack_from('<I',db,pos)[0]==n and pos+4+12*n==len(db)
 guids={db[52+36*i:84+36*i].decode():pos+4+12*i for i in range(n)}
 used=set()
-for folder in ('WhaleBayCity','BlueWhalePavilionPark'):
+for folder in ('WhaleBayCity','BlueWhalePavilionPark','DroolingDragonStatue'):
  for f in (native/folder).glob('*.Prefab'):
   used.update(re.findall('UnityGUID:([0-9a-f]{32})',f.read_text()))
 assert used

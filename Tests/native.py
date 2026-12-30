@@ -5,27 +5,31 @@ import re,json,csv,math,hashlib,sys,struct
 root=Path(__file__).resolve().parents[1]
 native=Path(sys.argv[1]) if len(sys.argv)>1 else root/'Native'
 ids={v:k for k,v in json.loads((root/'Network/vanilla.json').read_text()).items()}
-cids={f.read_text().strip():f for f in native.rglob('*.cid') if 'Whale' in f.name}
-assert len(cids)==82 and len([p for p in native.rglob("*.cid") if "Whale" in p.name])==82
+cids={f.read_text().strip():f for f in native.rglob('*.cid') if ('Whale' in f.name or 'DroolingDragonStatue' in f.name)}
+assert len(cids)==144 and len([p for p in native.rglob("*.cid") if ("Whale" in p.name or "DroolingDragonStatue" in p.name)])==144
 for cid,path in cids.items():assert path.with_suffix('').is_file()
-for f in native.rglob('*Whale*.Prefab'):
+for f in native.rglob('*.Prefab'):
+ if not ('Whale' in f.name or 'DroolingDragonStatue' in f.name): continue
  for ref in re.findall(r'(?:CID:|assetdb://global/)([a-f0-9]{32})',f.read_text()):
   assert ref in cids,(ref,f)
-for f in native.glob('*Whale*.Surface'):
+for f in native.glob('*.Surface'):
+ if not ('Whale' in f.name or 'DroolingDragonStatue' in f.name): continue
  data=f.read_bytes()
  for attr in ['BaseColor','ControlMask','Emissive','MaskMap','Normal']:
   stem=f.name.rsplit('_',1)[0]+'_'+attr+'_'
   cid=next(k for k,v in cids.items() if v.name.startswith(stem))
   assert bytes.fromhex(cid)[::-1] in data or bytes.fromhex(''.join(cid[i:i+2][::-1] for i in range(0,32,2))) in data,(attr,f)
-for f in native.glob('*Whale*.Geometry'):
+for f in native.glob('*.Geometry'):
+ if not ('Whale' in f.name or 'DroolingDragonStatue' in f.name): continue
  b=f.read_bytes()
  assert struct.unpack_from('<HII',b)==(1,1,3)
  count,idx=struct.unpack_from('<2I',b,86)
  assert len(b)==138+sum(struct.unpack_from('<15I',b,22))
- mesh=next((native/('WhaleBayCity' if f.name.startswith('WhaleBayCity') else 'BlueWhalePavilionPark')).glob(f.name.rsplit('_',1)[0]+' Mesh_*.Prefab'))
+ sub_folder=next(cand for cand in ('WhaleBayCityHD','WhaleBayCity','DroolingDragonStatueHD','DroolingDragonStatue','BlueWhalePavilionParkHD','BlueWhalePavilionPark') if f.name.startswith(cand))
+ mesh=next((native/sub_folder).glob(f.name.rsplit('_',1)[0]+' Mesh_*.Prefab'))
  for key,val in [('Index',idx),('Vertex',count)]:
   assert int(re.search('"m_'+key+'Count": (\\d+)',mesh.read_text())[1])==val
-print('All 82 asset IDs and geometry/texture references checked')
+print('All 144 asset IDs (6 buildings) and geometry/texture references checked')
 def pos(p):return (p['x'],p['y'],p['z'])
 def name(ref):return ids[ref.split(':')[1]]
 def components(n,size):
@@ -50,15 +54,18 @@ def components(n,size):
  assert (j['m_LotWidth'],j['m_LotDepth'],j['m_AccessType'])==(*size,0)
  return {c['name'][6:]:c['m_'+c['name'][6:]]['$rcontent'] for c in j['components']['$rcontent'] if c['name'].startswith('ObjectSub')}
 
-s=components('WhaleBayCity',(50,76));p=components('BlueWhalePavilionPark',(8,8))
-assert all(name(l['m_LanePrefab'])=='Invisible Pedestrian Lane 2' for l in p['SubLanes'])
-for target in [s,p]:
+s=components('WhaleBayCity',(50,76));s_hd=components('WhaleBayCityHD',(50,76))
+p=components('BlueWhalePavilionPark',(8,8));p_hd=components('BlueWhalePavilionParkHD',(8,8))
+dr=components('DroolingDragonStatue',(10,10));dr_hd=components('DroolingDragonStatueHD',(10,10))
+for x in (p,p_hd,dr,dr_hd):
+ assert all(name(l['m_LanePrefab'])=='Invisible Pedestrian Lane 2' for l in x['SubLanes'])
+for target in [s,s_hd,p,p_hd,dr,dr_hd]:
  props=Counter(name(o['m_Object']) for o in target['SubObjects'])
  assert all(props[item] for item in ['DeckChair01','Kiosk01','Parasol01','TableCommercial01'])
  print('props',len(target['SubObjects']),'unique',len(props))
 
-# Verify left vs right native prop differentiation on both buildings
-for label,target in [('WhaleBayCity',s),('BlueWhalePavilionPark',p)]:
+# Verify left vs right native prop differentiation on all six buildings
+for label,target in [('WhaleBayCity',s),('WhaleBayCityHD',s_hd),('BlueWhalePavilionPark',p),('BlueWhalePavilionParkHD',p_hd),('DroolingDragonStatue',dr),('DroolingDragonStatueHD',dr_hd)]:
  left=Counter(name(o['m_Object']) for o in target['SubObjects'] if o['m_Position']['x']<-1 and not name(o['m_Object']).startswith(('Pedestrian','Integrated')))
  right=Counter(name(o['m_Object']) for o in target['SubObjects'] if o['m_Position']['x']>1 and not name(o['m_Object']).startswith(('Pedestrian','Integrated')))
  assert left and right and left!=right,(label,'left/right must differ')
@@ -79,8 +86,8 @@ def check_access_areas(label,target):
   hit=any(x0-0.05<=x<=x1+0.05 and z0-0.05<=z<=z1+0.05 and abs(y-ay)<=0.5 for _,x0,x1,ay,z0,z1 in nav_areas)
   assert hit,(label,'orphan Pedestrian Access Location outside Walking/Hangaround Area',(x,y,z))
  print(f'{label}: all {len(acc)} Pedestrian Access Locations strictly inside Walking/Hangaround Areas')
-check_access_areas('WhaleBayCity',s)
-check_access_areas('BlueWhalePavilionPark',p)
+for lbl,tgt in [('WhaleBayCity',s),('WhaleBayCityHD',s_hd),('BlueWhalePavilionPark',p),('BlueWhalePavilionParkHD',p_hd),('DroolingDragonStatue',dr),('DroolingDragonStatueHD',dr_hd)]:
+ check_access_areas(lbl,tgt)
 
 from tracks import check
 check(native)

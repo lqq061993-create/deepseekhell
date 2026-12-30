@@ -122,6 +122,12 @@ namespace Dafeiyu.Pavilion
             catalog = All().ToArray();
             details.Clear();
             if(station) StationDetails();
+            else if (current != null && current.IsDragon) {
+                DragonDetails();
+                areas.Clear();
+                DragonFront();
+                p.AddOrGetComponent<ObjectSubAreas>().m_SubAreas = areas.ToArray();
+            }
             else {
                 PavilionDetails();
                 areas.Clear();

@@ -5,8 +5,12 @@ from array import array
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = [
-    ("BlueWhalePavilionPark", (60000, 18000, 500), ((-3200, 3200), (0, 4000), (-3200, 3200))),
-    ("WhaleBayCity", (800000, 300000, 65000), ((-20000, 20000), (0, 15446), (-30400, 30400))),
+    ("BlueWhalePavilionPark",   (40000,  12000,  500),  ((-3200, 3200), (0, 4000), (-3200, 3200)), True),
+    ("BlueWhalePavilionParkHD", (60000,  18000,  500),  ((-3200, 3200), (0, 4000), (-3200, 3200)), False),
+    ("WhaleBayCity",            (480000, 75000,  25000),((-20000, 20000), (0, 15446), (-30400, 30400)), True),
+    ("WhaleBayCityHD",          (1250000, 480000, 75000),((-20000, 20000), (0, 15446), (-30400, 30400)), False),
+    ("DroolingDragonStatue",    (65000,  18000,  3000), ((-4000, 4000), (0, 4600), (-4000, 4000)), True),
+    ("DroolingDragonStatueHD",  (155000, 40000,  5500), ((-4000, 4000), (0, 4600), (-4000, 4000)), False),
 ]
 
 def require(condition, message):
@@ -90,7 +94,7 @@ def mesh(name,suffix,budget,bounds):
     require(len(indices)==len(faces) and all(math.isfinite(x) and 0<=x<=1 for x in points),"bad UV")
     require(min(indices)>=0 and max(indices)<len(points)//2, "UV bounds")
     require(all(math.isfinite(x) for x in vertices), "nonfinite vertex")
-    if name == "WhaleBayCity":
+    if name in ("WhaleBayCity", "WhaleBayCityHD"):
         height = 15445.98 if suffix == "_LOD2" else 15445.99
         bounds = (bounds[0], (0, height), bounds[2])
     for axis, (low, high) in enumerate(bounds):
@@ -119,18 +123,20 @@ def png(path,side):
     require(offset==len(blob) and blob[-8:-4]==b"IEND","truncated PNG")
 
 def check():
-    for name, budgets, bounds in ASSETS:
+    for name, budgets, bounds, has_tex in ASSETS:
         art = ROOT / "Art" / name
-        require(len(list(art.iterdir()))==18, "Unexpected files in art directory "+name)
+        expected_files = 18 if has_tex else 3
+        require(len(list(art.iterdir()))==expected_files, f"Unexpected files in art directory {name} ({len(list(art.iterdir()))} vs {expected_files})")
         near=mesh(name,"",budgets[0],bounds); mid=mesh(name,"_LOD1",budgets[1],bounds); far=mesh(name,"_LOD2",budgets[2],bounds)
         require(near>mid>far,"LOD order "+name)
-        for suffix in ["BaseColor","ControlMask","MaskMap","Emissive","Normal"]:
-            for lod,size in [("",2048),("_LOD1",512),("_LOD2",512)]:
-                png(art/(name+lod+"_"+suffix+".png"),size)
+        if has_tex:
+            for suffix in ["BaseColor","ControlMask","MaskMap","Emissive","Normal"]:
+                for lod,size in [("",2048),("_LOD1",512),("_LOD2",512)]:
+                    png(art/(name+lod+"_"+suffix+".png"),size)
         png(ROOT/"Menu"/(name+"_Icon.png"),512)
-    print("30 textures + 2 x icon 512 RGBA OK")
+    print("45 shared textures + 6 x icon 512 RGBA + 18 FBXs OK")
     src=(ROOT/"source/Mod.cs").read_text(encoding="utf8")
-    for token in ['pavilion.LotW = 8','bay.LotW = 50','bay.LotD = 76','bay.Lanes = BayPaths.Links.Length / 2','GameMode.Editor','AssetDatabase.user','p.asset.Save(force:true)','registry.TryGetEntity','attraction.m_Attractiveness=75','service.m_Upkeep=40000','price.m_ConstructionCost=800000']:
+    for token in ['pavilion.LotW = 8','bay.LotW = 50','bay.LotD = 76','dragon.LotW = 10','dragon.LotD = 10','bay.Lanes = BayPaths.Links.Length / 2','GameMode.Editor','AssetDatabase.user','p.asset.Save(force:true)','registry.TryGetEntity','attraction.m_Attractiveness=75','attraction.m_Attractiveness=120','service.m_Upkeep=40000','price.m_ConstructionCost=800000','price.m_ConstructionCost=1200000']:
         require(token in src,token)
     source=(ROOT/'source/StationData.cs').read_text(encoding='utf8').split('PavilionPaths()')[1].split('};')[0]
     points={}
@@ -150,7 +156,7 @@ def check():
             require(abs(x)<=3.2 or abs(x)>=26 or z<14.45,"pool envelope crossed")
     print("18 park paths connect to the lot edge without crossing pool envelopes (plan only)")
     rows=(ROOT/"payload.sha256").read_text().splitlines()
-    require(len(rows)==42,"wrong payload count")
+    require(len(rows)==74,"wrong payload count")
     for row in rows:
         sha, sub=row.split("  ")
         require(hashlib.sha256((ROOT/sub).read_bytes()).hexdigest()==sha, "hash mismatch "+sub)

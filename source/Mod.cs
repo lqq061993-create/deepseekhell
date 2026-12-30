@@ -20,8 +20,8 @@ using Unity.Mathematics;
 
 [assembly: AssemblyTitle("DFY_BlueWhale")]
 [assembly: AssemblyDescription("Blue Whale Station and Pavilion local editor asset generator")]
-[assembly: AssemblyVersion("0.6.0.0")]
-[assembly: AssemblyFileVersion("0.6.0.0")]
+[assembly: AssemblyVersion("0.9.1.0")]
+[assembly: AssemblyFileVersion("0.9.1.0")]
 namespace Dafeiyu.Pavilion
 {
     internal static class Mod
@@ -48,6 +48,7 @@ namespace Dafeiyu.Pavilion
         internal const string Id = "DFY_BlueWhale";
         internal const string PavilionId = "BlueWhalePavilionPark";
         internal const string BayId = "WhaleBayCity";
+        internal const string DragonId = "DroolingDragonStatue";
         internal static readonly string Root = Path.Combine(UnityEngine.Application.persistentDataPath, "ModsData", "DFY.PavilionSetup");
         internal static string In(string name) { return Path.Combine(Root, name); }
         internal static bool Pending
@@ -76,6 +77,7 @@ namespace Dafeiyu.Pavilion
             internal int LotW, LotD;
             internal int Lanes;
             internal bool IsPavilion;
+            internal bool IsDragon;
             internal string[] TemplateNames;
             internal string[] Locales;
             internal string[] Titles;
@@ -132,7 +134,21 @@ namespace Dafeiyu.Pavilion
                 "穿过钟楼下的站厅和银杏花园，可沿空中连廊前往后方铁路站台。前部一层设有轨电车，地下设两层地铁。",
                 "穿過鐘樓下的站廳和銀杏花園，可沿空中連廊前往後方鐵路月台。前部一樓設有軌電車，地下設兩層地鐵。",
                 "Glass walkways span the gardens between the palace and the railway platforms. Trams stop at street level, with two metro levels below." };
-            return new Target[] { pavilion, bay };
+            var dragon = new Target();
+            dragon.Id = Paths.DragonId;
+            dragon.IconFile = Paths.DragonId + "_Icon.png";
+            dragon.LotW = 10;
+            dragon.LotD = 10;
+            dragon.Lanes = DragonCount;
+            dragon.IsPavilion = true;
+            dragon.IsDragon = true;
+            dragon.Locales = new string[] { "zh-HANS", "zh-HANT", "en-US" };
+            dragon.Titles = new string[] { "口水龙雕像", "口水龍雕像", "Drooling Dragon Statue" };
+            dragon.Descs = new string[] {
+                "高达 46 米的圣诞口水龙巨型手办雕像矗立在 10×10 冬日红金雪地广场中央。呆萌死鱼眼与晶莹口水成为城市最吸睛的节庆地标，大幅提升周边吸引力、休闲度与游客到访量。每座城市限建一座。",
+                "高達 46 公尺的聖誕口水龍巨型公仔雕像矗立於 10×10 冬日紅金雪地廣場中央。呆萌死魚眼與晶瑩口水成為城市最吸睛的節慶地標，大幅提升周邊吸引力、休閒度與遊客造訪量。每座城市限建一座。",
+                "A towering 46 m Christmas chibi dragon figurine statue standing in a 10x10 red-and-gold winter plaza. Its deadpan eyes and sparkling drool draw tourists citywide and boost leisure and attractiveness. One per city." };
+            return new Target[] { pavilion, bay, dragon };
         }
 
         protected override void OnUpdate()
@@ -230,8 +246,9 @@ namespace Dafeiyu.Pavilion
                     if (t.IsPavilion)
                     {
                         var lanes = Part<ObjectSubLanes>(p);
+                        int expectedAttr = t.IsDragon ? 120 : 75;
                         kept = kept && lanes != null && lanes.m_SubLanes != null && lanes.m_SubLanes.Length == t.Lanes
-                            && Part<UniqueObject>(p) != null && Part<Attraction>(p) != null && Part<Attraction>(p).m_Attractiveness == 75;
+                            && Part<UniqueObject>(p) != null && Part<Attraction>(p) != null && Part<Attraction>(p).m_Attractiveness == expectedAttr;
                     }
                     else
                     {
@@ -499,7 +516,7 @@ namespace Dafeiyu.Pavilion
             var paths = target.AddOrGetComponent<ObjectSubLanes>();
             if (current.IsPavilion)
             {
-                paths.m_SubLanes = PavilionPaths();
+                paths.m_SubLanes = current.IsDragon ? DragonPaths() : PavilionPaths();
                 return;
             }
             int count = BayPaths.Links.Length / 2;
@@ -537,7 +554,7 @@ namespace Dafeiyu.Pavilion
             var ui = Part<UIObject>(p);
             if (ui == null || ui.m_Group == null)
                 throw new InvalidOperationException(Mod.Text("游戏未复制必要的建筑组件。", "The game did not copy the required building components."));
-            ui.m_IsDebugObject=false;ui.m_Priority=245;
+            ui.m_IsDebugObject=false;ui.m_Priority=current.IsDragon ? 246 : 245;
             if (current.IsPavilion)
             {
                 var price = Part<PlaceableObject>(p);
@@ -547,18 +564,33 @@ namespace Dafeiyu.Pavilion
                 var rest = Part<LeisureProvider>(p);
                 if (price == null || park == null || service == null || attraction == null || rest == null)
                     throw new InvalidOperationException(Mod.Text("游戏未复制必要的旅游地标组件。", "The game did not copy the required tourism landmark components."));
-                price.m_ConstructionCost=800000;price.m_XPReward=1000;
-                service.m_Upkeep=40000;park.m_MaintenancePool=3000;
-                park.m_AllowHomeless=false;
-                attraction.m_Attractiveness=75;
-                rest.m_Efficiency=30;
+                if (current.IsDragon)
+                {
+                    price.m_ConstructionCost=1200000;price.m_XPReward=1500;
+                    service.m_Upkeep=55000;park.m_MaintenancePool=4500;
+                    park.m_AllowHomeless=false;
+                    attraction.m_Attractiveness=120;
+                    rest.m_Efficiency=45;
+                }
+                else
+                {
+                    price.m_ConstructionCost=800000;price.m_XPReward=1000;
+                    service.m_Upkeep=40000;park.m_MaintenancePool=3000;
+                    park.m_AllowHomeless=false;
+                    attraction.m_Attractiveness=75;
+                    rest.m_Efficiency=30;
+                }
                 // Some game revisions list leisure types differently. Retain the original type if missing.
                 var leisureType=rest.GetType().GetField("m_LeisureType");
                 if (leisureType != null && leisureType.FieldType.IsEnum && Enum.IsDefined(leisureType.FieldType,"CityIndoors"))
                     leisureType.SetValue(rest,Enum.Parse(leisureType.FieldType,"CityIndoors"));
                 p.AddOrGetComponent<UniqueObject>();
                 var coverage=Part<ServiceCoverage>(p);
-                if(coverage!=null){coverage.m_Range=5000;coverage.m_Capacity=5000;coverage.m_Magnitude=16;}
+                if(coverage!=null)
+                {
+                    if (current.IsDragon) { coverage.m_Range=6500;coverage.m_Capacity=8000;coverage.m_Magnitude=22; }
+                    else { coverage.m_Range=5000;coverage.m_Capacity=5000;coverage.m_Magnitude=16; }
+                }
             }
             PathsToDoor(p);
             AttachProps(p,false);
@@ -611,8 +643,9 @@ namespace Dafeiyu.Pavilion
             if (current.IsPavilion)
             {
                 var lanes=Part<ObjectSubLanes>(p);
+                int expectedAttr = current.IsDragon ? 120 : 75;
                 ok = ok && lanes!=null && lanes.m_SubLanes!=null && lanes.m_SubLanes.Length==current.Lanes
-                    && Part<Attraction>(p)!=null && Part<Attraction>(p).m_Attractiveness==75 && Part<UniqueObject>(p)!=null;
+                    && Part<Attraction>(p)!=null && Part<Attraction>(p).m_Attractiveness==expectedAttr && Part<UniqueObject>(p)!=null;
             }
             else
             {

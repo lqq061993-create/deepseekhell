@@ -22,7 +22,7 @@ if ($LASTEXITCODE -ne 0) { throw "Version consistency check failed" }
 
 $out = Join-Path $root "dist\DFY_BlueWhale"
 $stage = Join-Path $root "dist\DFY.PavilionSetup"
-New-Item -ItemType Directory -Force -Path $out, (Join-Path $root "build\obj"), (Join-Path $stage "Art\BlueWhalePavilionPark"), (Join-Path $stage "Art\WhaleBayCity") | Out-Null
+New-Item -ItemType Directory -Force -Path $out, (Join-Path $root "build\obj"), (Join-Path $stage "Art\BlueWhalePavilionPark"), (Join-Path $stage "Art\WhaleBayCity"), (Join-Path $stage "Art\DroolingDragonStatue") | Out-Null
 $rsp = Join-Path $root "build\obj\DFY_BlueWhale.rsp"
 
 $lines = @(
@@ -38,9 +38,10 @@ dotnet exec $csc.FullName "@$rsp"
 if ($LASTEXITCODE -ne 0) { throw "Compilation failed with exit code $LASTEXITCODE" }
 
 Copy-Item (Join-Path $root "mod.json"), (Join-Path $root "DFY_BlueWhale.mjs"), (Join-Path $root "payload.sha256") $out -Force
-Copy-Item (Get-ChildItem (Join-Path $root "Art\BlueWhalePavilionPark") -Filter *) (Join-Path $stage "Art\BlueWhalePavilionPark") -Force
-Copy-Item (Get-ChildItem (Join-Path $root "Art\WhaleBayCity") -Filter *) (Join-Path $stage "Art\WhaleBayCity") -Force
-Copy-Item (Join-Path $root "Menu\BlueWhalePavilionPark_Icon.png"), (Join-Path $root "Menu\WhaleBayCity_Icon.png") $stage -Force
+Copy-Item (Join-Path $root "Art\BlueWhalePavilionPark\*") (Join-Path $stage "Art\BlueWhalePavilionPark") -Force
+Copy-Item (Join-Path $root "Art\WhaleBayCity\*") (Join-Path $stage "Art\WhaleBayCity") -Force
+Copy-Item (Join-Path $root "Art\DroolingDragonStatue\*") (Join-Path $stage "Art\DroolingDragonStatue") -Force
+Copy-Item (Join-Path $root "Menu\BlueWhalePavilionPark_Icon.png"), (Join-Path $root "Menu\WhaleBayCity_Icon.png"), (Join-Path $root "Menu\DroolingDragonStatue_Icon.png") $stage -Force
 node (Join-Path $root "build\package.cjs") $root $out
 if ($LASTEXITCODE -ne 0) { throw "Staging package failed" }
 
