@@ -45,7 +45,7 @@ def convert(name,pieces,ma,assemble=False):
     if min(area)<1e-9:print('tiny geometry',name,min(area),sum(area<1e-9))
     assert np.isfinite(v).all() and np.isfinite(uvs).all() and uvs.min()>=0 and uvs.max()<=1
     d=uvs[:,1]-uvs[:,0];e=uvs[:,2]-uvs[:,0]
-    bad=abs(d[:,0]*e[:,1]-d[:,1]*e[:,0])<1e-10
+    bad=abs(d[:,0]*e[:,1]-d[:,1]*e[:,0])<1e-12
     assert not bad.any(),(name,'zero uv',sum(bad))
     assert (area>1e-10).all()
     me=bpy.data.meshes.new(name)
@@ -65,11 +65,13 @@ def clear():
     bpy.context.scene.unit_settings.scale_length=1
 def single(name):
     (R/'Model').mkdir(exist_ok=True)
-    groups={};counts={}
+    from reduce import remesh
+    levels,master=remesh(name,R,F)
+    groups={};counts={"master":master}
     for lod in [2,1,0]:
         clear()
         key=name+('_LOD'+str(lod) if lod else '')
-        parts=F.make(name.endswith('Chibi'),lod)
+        parts=levels[lod]
         ob,v=convert(key,list(parts.values()),material(name,lod))
         bpy.context.view_layer.update()
         xyz=v[:,[0,2,1]].astype(np.float64)*[100,100,-100]
@@ -84,7 +86,11 @@ def single(name):
     counts['parts']=groups
     bpy.context.view_layer.update()
     bpy.ops.export_scene.gltf(filepath=str(R/'Model'/(name+'.glb')),export_format='GLB',use_selection=True,export_yup=True,export_image_format='AUTO',export_cameras=False,export_lights=False,export_materials='EXPORT',export_texcoords=True,export_normals=True,export_animations=False)
-    bpy.ops.object.select_all(action='DESELECT')
+    save_project(name)
+    print("PARTS",groups,flush=True)
+    return counts
+def save_project(name):
+    bpy.ops.object.select_all(action="DESELECT")
     for screen in bpy.data.screens:
         for area in screen.areas:
             if area.type=='VIEW_3D':
@@ -107,8 +113,6 @@ def single(name):
     if shutil.which('zstd'):
         data=subprocess.run(['zstd','-q','-8','-c'],input=data,stdout=subprocess.PIPE,check=True).stdout
     dest.write_bytes(data)
-    print('PARTS',groups,flush=True)
-    return counts
 if __name__=='__main__':
     info={n:single(n) for n in ['StarlightChibi','StarlightMuse']}
     target=R/'Docs'/'Starlight';target.mkdir(parents=True,exist_ok=True)

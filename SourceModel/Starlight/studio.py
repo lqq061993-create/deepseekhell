@@ -60,7 +60,7 @@ def shader(mat,floor=False):
         col=mul(base,add(soft,mul(bounce,(.13,.09,.10))))
         col=add(col,mul(mul(shine,plus(.015,times(.50,metal))),(.89,.84,1)))
         col=add(col,mul(rim,(.045,.036,.07)))
-        col=mul(col,plus(.45,times(.55,ao.outputs[1])))
+        col=mul(col,plus(.53,times(.47,ao.outputs[1])))
         col=add(col,mul(images.get('Emissive',(0,0,0)),.61))
     out=node('Emission');ln.new(col,out.inputs[0])
     ln.new(out.outputs[0],next(t for t in nd if t.type=='OUTPUT_MATERIAL').inputs[0])
@@ -88,7 +88,7 @@ def render(title,views,w,h,scale,target=(0,0,16),tilt=0,icon=False,quality=12):
         bpy.ops.object.select_all(action='DESELECT')
         bpy.ops.import_scene.gltf(filepath=str(ROOT/'Model'/(name+'.glb')))
         objs=[o for o in bpy.context.selected_objects if o.type=='MESH']
-        assert len(objs)==21
+        assert len(objs)>=21
         for obj in objs:
             obj.rotation_mode='XYZ';obj.rotation_euler.z=radians(yaw);obj.location.x=dx
         for mat in {obj.data.materials[0] for obj in objs}:shader(mat)

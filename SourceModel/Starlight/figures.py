@@ -34,7 +34,7 @@ def frame(d):
     return u,d.cross(u).normalized(),d
 class Part:
     def __init__(self):
-        self.v=[];self.f=[];self.uv=[];self.smooth=[]
+        self.v=[];self.f=[];self.uv=[];self.smooth=[];self.charts=[]
     def tri(self,idx,tex,s=True):
         self.f.append(idx);self.uv.append(tex);self.smooth.append(s)
     def new(self,items):
@@ -49,6 +49,7 @@ def count(near,mid,far):return (near,mid,far)[L]
 def grid(rr,mat,closed=False,cap=True,smooth=True,custom=None,capmat=None):
     # Each ring follows increasing u. The top and bottom use their own radial chart.
     m=len(rr);n=len(rr[0])
+    p.charts.append((len(p.v),m,n,bool(closed),bool(cap and not closed),str(mat) if not callable(mat) else "mixed"))
     ids=[p.new(row) for row in rr]
     for j in range(m if closed else m-1):
         k=(j+1)%m
@@ -71,6 +72,16 @@ def grid(rr,mat,closed=False,cap=True,smooth=True,custom=None,capmat=None):
                 a,b=(i,(i+1)%n) if not j else ((i+1)%n,i)
                 def cc(i):return uv(color,.5+.4*sin(TAU*i/n),.5+.4*cos(TAU*i/n))
                 p.tri((center,ids[j][a],ids[j][b]),(uv(color,.5,.5),cc(a),cc(b)),False)
+def loft(rows,around,along):
+    """Tensor Catmull-Rom loft of garment patterns; periodic only across the seam."""
+    def expand(a,num,wrap):
+        if num==1:return a
+        n=len(a);x=np.arange((n-1+int(wrap))*num)/num
+        i=x.astype(int);t=(x-i)[:,None,None]
+        A,B,C,D=[a.take(i+k,axis=0,mode='wrap' if wrap else 'clip') for k in [-1,0,1,2]]
+        b=B+.5*t*((C-A)+t*(2*A-5*B+4*C-D+t*(3*B-A-3*C+D)))
+        return b if wrap else np.concatenate([b,a[-1:]])
+    return expand(expand(np.asarray(rows).transpose(1,0,2),around,True).transpose(1,0,2),along,False)
 def lathe(rows,mat,n=None,fn=None,smooth=True,cap=True,capmat=None):
     # rows: height, half width, depth radius, optional X and Y offsets.
     n=n or count(24,14,8)
@@ -84,6 +95,8 @@ def lathe(rows,mat,n=None,fn=None,smooth=True,cap=True,capmat=None):
             if fn:v=fn(j,a,v)
             ring.append(v)
         rings.append(ring)
+    if H:
+        rings=loft(rings,3,3 if len(rings)>2 else 1)
     grid(rings,mat,smooth=smooth,cap=cap,capmat=capmat)
 def ell(center,radii,mat,n=None,m=None,orient=None):
     n=n or count(16,10,6);m=m or count(9,6,4)
@@ -94,6 +107,10 @@ def sweep(pts,mat,n=None,steps=None,loop=False,fan=0,ref=None,facets=False):
     # Parallel-transported tapered sections. The first radius lies across the silhouette.
     n=n or count(12,8,5)
     steps=steps or count(3,2,1)
+    strand=mat in ('h0','h1','h2','h3')
+    if H and not facets:
+        n*=3 if n>=8 else 2
+        steps*=3 if n>=24 else 2
     rows=spline([list(row)+([row[3]] if len(row)==4 else []) for row in pts],steps,loop)
     centers=[V(v[:3]) for v in rows]
     rings=[]
@@ -109,8 +126,21 @@ def sweep(pts,mat,n=None,steps=None,loop=False,fan=0,ref=None,facets=False):
             U,W=cos(theta)*u+sin(theta)*w,-sin(theta)*u+cos(theta)*w
         else:U,W=u,w
         r,s=(max(.16,t) for t in rows[j][3:5])
-        rings.append([c+U*(r*sin(a))+W*(s*cos(a)) for a in [TAU*(i/n-.5) for i in range(n)]])
-    grid(rings,mat,closed=loop,smooth=not facets)
+        def section(a):
+            x=sin(a);y=cos(a)
+            if H and strand:
+                # Comb broad curved flutes and smaller secondary grooves around each lock.
+                t=j/(len(rows)-1)
+                th=a+.074*sin(8*t+.6)+.021*sin(15*t)
+                f=1+sin(pi*t)**.65*(.023*cos(6*th)+.013*sin(11*th)-.009*cos(14*th))
+                x*=f;y*=f
+            if H and mat=='snow':
+                y*=1+.018*cos(6*a+4*j/len(rows))
+            return c+U*(r*x)+W*(s*y)
+        rings.append([section(TAU*(i/n-.5)) for i in range(n)])
+    crown=mat=='h0' and p is parts.get('02 Hair • crown') and len(pts)==8
+    lift=(lambda j,i,c:uv(c,i/n,.07+.55*j/(len(rings)-1))) if crown else None
+    grid(rings,mat,closed=loop,smooth=not facets,custom=lift)
 def line(pts,width,mat=4,n=None,steps=None,loop=False,ref=None):
     sweep([(*v,width) for v in pts],mat,n or count(6,4,3),steps or count(2,1,1),loop,ref=ref)
 def band(points,width,mat,ref=None,n=None):
@@ -124,6 +154,7 @@ def band(points,width,mat,ref=None,n=None):
         if U.length<.1:U=frame(d)[0]
         W=d.cross(U)
         rr.append([c+width*(sin(j*TAU/n)*U+cos(j*TAU/n)*W) for j in range(n)])
+    if H:rr=loft(rr,2,1)
     grid(rr,mat,closed=True)
 def gem(center,w,h,normal=-Y,angle=0,kind=0):
     # Four-point brooch in an eight-facet, raised gold claw setting.
@@ -137,7 +168,7 @@ def gem(center,w,h,normal=-Y,angle=0,kind=0):
         return p.new([c+U*(a*w*scale)+W*(b*h*scale)+N*(depth*w) for a,b in outline])
     def face(a,b,d,col):
         p.tri((a,b,d),(uv(col,.12,.1),uv(col,.88,.2),uv(col,.48,.88)),False)
-    front=p.new([c+N*(.44*w)])[0];back=p.new([c-N*(.17*w)])[0]
+    front=p.new([c+N*((.31 if w>30 else .44)*w)])[0];back=p.new([c-N*((.09 if w>30 else .17)*w)])[0]
     sets=[(16,17,19,18,22,16,23,21),(5,4,6,4,5,6,4,5),(21,30,27,17,12,9,8,21)]
     if L==2 or w<3:
         b=ring(1,0)
@@ -170,8 +201,9 @@ def bow(pos,size,normal=-Y,tail=1.3,spin=0):
     gem((0,-5.2,0),4,6)
     R=axis(U,-N,W)@rot('Y',spin)
     p.transform(lambda a:c+R@(a*size),start)
-def make(is_chibi,lod):
-    global Q,L,parts
+def make(is_chibi,lod,high=False):
+    global Q,L,parts,H
+    H=high
     L=lod;Q=is_chibi;parts=defaultdict(Part)
     head()
     longhair()
@@ -180,6 +212,9 @@ def make(is_chibi,lod):
     arms()
     legs()
     tail()
+    if H:
+        import fine,sys
+        fine.embellish(sys.modules[__name__])
     allv=np.array([tuple(v) for g in parts.values() for v in g.v])
     low=allv[:,2].min()
     assert abs(low)<.01,low
@@ -189,39 +224,17 @@ def make(is_chibi,lod):
     return parts
 
 def head():
-    grp('01 Face • visage')
-    n=count(64,40,20)
-    profile=[(245,46,42,1),(218,89,82,1),(176,113,108,0),(144,120,116,0),(110,119,120,0),(90,116,119,-1),(72,113,117,-3),(55,108,113,-6),(43,101,108,-8),(29,91,101,-10),(16,72,88,-16),(7,50,67,-29),(2,26,40,-43),(.08,8,14,-61)]
-    rows=spline(profile,count(3,2,1))
-    rr=[]
-    for z,rx,ry,y in rows:
-        ring=[]
-        for i in range(n):
-            a=TAU*(i/n-.5);x=rx*sin(a)
-            h=y-ry*cos(a)
-            if cos(a)>0:
-                # Project nose, keep the eye area flatter than a sphere.
-                h-= (8 if Q else 12)*exp(-((x/10)**2+((z-53)/9)**2))
-                h-=4*exp(-((x/17)**2+((z-40)/14)**2))
-                h-=8*exp(-(((abs(x)-56)/35)**2+((z-73)/43)**2))
-            ring.append(V((x,h,z)))
-        rr.append(ring)
-    def facial_uv(j,i,color):
-        if color=='face':
-            x,y,z=rr[j][i%n];return uv(color,x,z)
-        return uv(color,i/n,j/len(rr))
-    grid(rr,lambda j,i:'face' if n//4<=i<n*3//4 else 10,custom=facial_uv,capmat=10)
-    for d in (-1,1):
-        ell((d*111,-3,67),(17,12,28),10)
-        if L<2:ell((d*117,-11,66),(9,6,18),11)
+    import sys,portrait
+    portrait.sculpt(sys.modules[__name__])
     grp('02 Hair • crown')
-    m=count(19,11,7);n=count(48,28,16);rr=[]
+    m=55 if H else count(19,11,7);n=144 if H else count(48,28,16);rr=[]
     for j in range(m):
         r=[]
         for i in range(n):
             a=(i/n-.5)*TAU
             phi=.05+j/(m-1)*(1.08+1.28*(1-cos(a))*.5+.47*sin(a)**2)
             ripple=1+.011*cos(12*a+phi*1.35)
+            ripple*=1-.26*max(0,1-((m-1-j)/(m-1))/.144)**2
             r.append(V((139*sin(phi)*sin(a)*ripple,7-139*sin(phi)*cos(a)*ripple,140+141*cos(phi))))
         rr.append(r)
     grid(rr,'h0',capmat=13,custom=lambda j,i,c:uv(c,i/n,.08+.43*j/(m-1)))
@@ -232,31 +245,38 @@ def head():
         sweep(pts,mat,count(14,9,6),count(4,2,1),fan=f,ref=ref)
     for d in (-1,1):
         def mirror(arr):return [(d*x,y,z,a,b) for x,y,z,a,b in arr]
-        lock(mirror([(1,-27,274,5,4),(41,-66,260,26,12),(88,-81,221,37,17),(113,-82,155,32,21),(123,-70,95,22,18),(107,-78,57,12,10),(94,-82,46,.3,.3)]),'h0',.15*d)
-        lock(mirror([(16,-58,262,4,3),(59,-97,226,23,11),(85,-110,174,24,14),(91,-110,119,17,13),(89,-112,86,13,9),(76,-115,59,8,6),(61,-114,50,.35,.3)]),'h0',-.2*d)
+        lock(mirror([(1,-27,274,5,4),(41,-66,260,26,12),(88,-81,221,37,17),(113,-82,155,32,21),(123,-70,95,22,18),(108,-75,54,15,13),(91,-78,33,11,7),(62,-76,27,.3,.3)]),'h0',.15*d)
+        lock(mirror([(16,-58,262,4,3),(59,-97,226,23,11),(91,-98,174,23,13),(107,-90,121,19,14),(105,-89,86,13,9),(93,-91,60,11,6),(80,-96,45,5,4),(64,-96,43,.35,.3)]),'h0',-.2*d)
         lock(mirror([(83,-64,217,7,5),(116,-50,159,22,20),(122,-43,97,19,17),(104,-46,48,16,15),(84,-53,14,14,13),(74,-62,-21,8,7),(81,-73,-40,4,4),(93,-75,-43,.35,.35)]),'h0',.45*d)
         if L<2:
-            lock(mirror([(84,-83,206,3,3),(108,-107,161,7,4),(107,-101,87,5,4),(94,-101,48,2.5,2),(76,-101,35,.3,.3)]),'h0')
+            lock(mirror([(94,37,184,9,8),(122,40,112,23,23),(119,43,62,27,27),(111,47,9,29,30),(91,44,-33,23,26),(80,41,-71,10,9),(72,46,-84,.3,.3)]),'h2',.34*d,Y)
+            lock(mirror([(84,-83,206,3,3),(115,-99,161,7,4),(117,-99,87,5,4),(105,-94,52,4,3),(92,-87,33,2,2),(68,-85,28,.3,.3)]),'h0')
             lock(mirror([(51,13,266,5,5),(107,-21,224,25,14),(137,-18,157,18,12),(146,-7,89,9,7),(156,0,75,.4,.4)]),'h2')
-    lock([(-8,-48,269,5,3),(-41,-94,240,23,13),(-61,-121,188,27,14),(-74,-121,136,18,12),(-73,-124,111,10,8),(-85,-113,87,.45,.4)],'h0',-.15)
-    lock([(5,-43,273,5,4),(33,-93,242,21,13),(48,-124,194,22,11),(51,-132,147,16,11),(62,-129,119,10,8),(77,-119,104,.45,.4)],'h0',.1)
-    lock([(-10,-65,263,5,4),(-29,-108,223,21,15),(-33,-137,180,21,15),(-31,-145,134,15,10),(-20,-144,104,7,5),(-10,-140,92,.35,.3)],'h0')
-    lock([(4,-64,264,5,4),(11,-106,227,25,15),(8,-141,175,31,15),(4,-151,135,24,13),(9,-148,104,15,9),(22,-144,84,.45,.3)],'h0',-.18)
+    lock([(-8,-48,269,5,3),(-41,-94,240,23,13),(-63,-117,188,24,14),(-77,-111,145,17,11),(-83,-106,121,9,8),(-87,-104,104,.45,.4)],'h0',-.15)
+    lock([(5,-43,273,5,4),(33,-93,242,21,13),(58,-122,194,21,11),(70,-124,149,17,10),(79,-121,127,10,7),(91,-113,111,.45,.4)],'h0',.1)
+    lock([(-10,-65,263,5,4),(-29,-108,223,21,15),(-32,-132,180,19,14),(-27,-137,134,14,10),(-18,-136,104,7,5),(-5,-128,84,.35,.3)],'h0')
+    lock([(4,-64,264,5,4),(11,-106,227,25,15),(6,-138,175,30,15),(6,-143,135,27,12),(8,-138,104,17,8),(21,-130,80,.45,.3)],'h0',-.18)
     if L<2:
-        lock([(-8,-95,244,.5,.5),(9,-144,190,6,5),(14,-160,143,6,4),(31,-150,111,3,2),(43,-146,108,.25,.24)],'h0')
-        lock([(-15,-98,242,.6,.5),(-25,-150,177,7,4),(-22,-156,139,5,3),(-8,-152,113,4,4),(1,-146,94,.25,.3)],'h0')
+        lock([(-8,-95,244,.5,.5),(0,-148,190,6,4),(5,-156,156,7,4),(17,-155,129,5,3),(34,-149,110,2.7,2),(48,-136,106,.25,.24)],'h0')
+        lock([(-15,-98,242,.6,.5),(-26,-146,177,5,4),(-22,-151,139,4.5,3),(-10,-148,104,4,3),(4,-137,82,.25,.3)],'h0')
+    if L<2:
+        lock([(-45,-110,225,2,1.1),(-61,-128,189,8,5),(-68,-134,156,6,4),(-70,-131,128,4,3),(-77,-122,101,.24,.24)],'h0')
+        lock([(42,-108,226,1.5,1.25),(60,-132,192,7,4),(67,-127,151,6,4),(75,-124,124,3,2),(89,-118,99,.2,.18)],'h0')
+    if not Q:
+        # Leave a little more room above the longer eyes. Lift only the centre fringe.
+        p.transform(lambda a:a+Z*(12*max(0,1-abs(a.x)/84)*max(0,min(1,(187-a.z)/66))))
     grp('02 Hair • crown')
     for d in (-1,1):
         # Radial parting covers the junction of the tilted cap and long locks.
         for ix in range(count(4,3,2)):
             h=ix/count(4,3,2)
-            a=d*(.16+1.35*h)
-            b=d*(.16+1.19*h)
+            a=d*(.157+1.35*h)
+            b=d*(.123+1.19*h)
             u=V((cos(a),-sin(a),0))
             rows=[]
-            for z,rad,w,depth in [(277,21,9,5),(259,78,25,9),(212,125,33,14),(151,150,35,13),(93,157,28,12),(40+14*ix,174,19,10),(5+14*ix,183,7,6),(-24+13*ix,178,.3,.3)]:
-                t=max(0,(232-z)/255);ang=a*(1-t)+b*t
-                rows.append((sin(ang)*rad,cos(ang)*rad+3,z-6*(1-t),w,depth))
+            for z,rad,w,depth in [(277,14,8,4),(260,67,25,9),(214,124,33,14),(151,152,38,17),(93,166-ix*2,34,16),(28+14*ix,184-ix*6,23,12),(-29+23*ix,192-ix*9,12,7),(-88+34*ix,189-ix*12,.3,.3)]:
+                t=max(0,(232-z)/255);ang=a*(1-t)+b*t+d*.068*sin(6*t+ix)*t
+                rows.append((sin(ang)*rad,cos(ang)*rad+3,z-2*(1-t),w,depth))
             sweep(rows,'h0',count(12,7,4),count(3,2,1),ref=u)
     grp('04 Ears • velvet')
     for d in (-1,1):
@@ -286,14 +306,29 @@ def head():
             sweep([(d*120,9,191,3),(d*154,2,220,5),(d*175,6,221,3.7),(d*189,12,202,3),(d*188,16,184,.4)],'h0',8,3)
             line([(d*111,-14,194),(d*134,-34,184),(d*153,-41,171),(d*171,-30,154),(d*182,-9,148)],1.2,4)
             gem((d*158,-43,167),4,6)
-        bow((d*153,-2,121),1.52,(d*.58,-.82,0),1.67,spin=-32*d)
+        bow((d*157,14,121),1.52,(d*.58,-.82,0),1.67,spin=-32*d)
     grp('06 Star • temple')
-    gem((109,-116,182),45,57,(.38,-.925,.04),angle=.13)
-    drop((96,-124,165),(85,-131,133),5,10)
-    drop((127,-119,169),(138,-114,144),5,9)
+    gem((110,-105,182),48,57,(.59,-.805,.04),angle=.13)
+    drop((96,-122,165),(85,-128,133),5,10)
+    drop((127,-103,169),(138,-98,144),5,9)
     if L!=2:
-        gem((79,-140,142),6,9,kind=1)
-        gem((129,-123,203),3,4,kind=1)
+        gem((86,-130,144),5,8,kind=1)
+        gem((129,-94,203),3,4,kind=1)
+    if H:
+        import fine
+        fine.hair(sys.modules[__name__])
+    def part_sides(a):
+        # Comb the near lock back behind the outer canthus, leaving a forward flick below it.
+        x,y,z=a
+        fall=min(1,max(0,(abs(x)-46)/27))
+        h=exp(-((z-(75 if Q else 83))/52)**2)
+        recede=.44*max(0,-y-7)*fall*h
+        fall2=max(0,min(1,(87-abs(x))/41))
+        recede+=fall2*min(1,max(0,(-y-94)/26))*15.2*exp(-((z-113)/63)**4)
+        tuck=1-.056*fall*exp(-((z-83)/50)**2)
+        return V((x*tuck,y+recede,z))
+    for key,g in parts.items():
+        if key[:2] in ('03','25'):g.transform(part_sides)
     R=rot('Z',-2 if Q else -10)@rot('Y',-1.7 if Q else -12)@rot('X',0 if Q else -2)
     offset=V((0,0,643)) if Q else V((9,-2,789))
     for g in parts.values():
@@ -394,7 +429,7 @@ def torso():
 def skirt():
     grp('10 Skirt • fluted petticoat')
     anchor=V((0,0,482)) if Q else V((-14,4,591))
-    H=118 if Q else 136
+    skirt_height=118 if Q else 136
     def at(t,r,h,fold=0):
         return anchor+V(((r+fold)*sin(t),-(r*.76+fold)*cos(t),h))
     N=count(96,56,24)
@@ -404,10 +439,10 @@ def skirt():
             row=[]
             for i in range(N):
                 t=(i/N-.5)*TAU;u=t-.063*layer
-                z=H*k+layer*13*abs(k)+5*sin(3*t+.7)-3*layer*cos(5*t)+abs(k)**3*3.2*cos((20 if L<2 else 9)*u)
+                z=skirt_height*k+layer*13*abs(k)+5*sin(3*t+.7)-3*layer*cos(5*t)+abs(k)**3*3.2*cos((20 if L<2 else 9)*u)
                 row.append(at(t,r+layer*1,z,f*(.40*sin(11*u)+.6*sin((20 if L<2 else 9)*u))))
             rr.append(row)
-        grid(rr,'snow',capmat=8)
+        grid(loft(rr,3,3) if H else rr,'snow',capmat=8)
         if L==0:band(rr[-1],1.64,7)
     grp('11 Skirt • embroidered overskirt')
     # Asymmetric cutaway and a pair of raised metal hems.
@@ -420,13 +455,13 @@ def skirt():
             for i in range(n+1):
                 s=i/n
                 t=left+(right-left)*s-.08*k+.05*sin(pi*k)
-                z=1-k*(H*(.69+.24*(1-abs(s*2-1)))+(4 if num==0 else 0))+4.5*sin(4*t+.7)
+                z=1-k*(skirt_height*(.69+.24*(1-abs(s*2-1)))+(4 if num==0 else 0))+4.5*sin(4*t+.7)
                 r=67+70*k-3*k*k+1.5*cos(12*t)
                 row.append(at(t,r,z,3.4*sin(8*t)))
             rr.append(row)
         # Return to the inner surface along the hidden seam.
         prof=[row+[v-2.2*V((v.x-anchor.x,v.y-anchor.y,0)).normalized() for v in reversed(row)] for row in rr]
-        grid(prof,'silk',capmat=1)
+        grid(loft(prof,3,3) if H else prof,'silk',capmat=1)
         if L<2:
             line(rr[-1],1.8,4,n=count(6,4,3),steps=1)
             for idx in [0,-1]:line([row[idx] for row in rr],1.25,4,steps=1)
@@ -439,7 +474,7 @@ def skirt():
     rr=[]
     for j,(r,z) in enumerate([(62,16),(71,5),(83,-17),(87,-23)]):
         rr.append([at(t,r,z+4*cos(6*t)-6*cos(t)) for t in [(i/count(48,28,14)-.5)*TAU for i in range(count(48,28,14))]])
-    grid(rr,25)
+    grid(loft(rr,3,3) if H else rr,25)
     if L<2:
         band(rr[0],1.46,4);band(rr[-1],1.5,4)
     gem(anchor+V((0,-70,-12)),16,21)
@@ -451,9 +486,10 @@ def skirt():
         for i in range(25):
             t=(i/24-.5)*1.78
             pts.append(at(t,115-24*(abs(t)/.89),-47+31*(t/.89)**2))
-        line(pts,1.68,4,steps=1)
+        if not H:line(pts,1.68,4,steps=1)
         if L==0:
-            for pt in pts[::2]:ell(pt,(2.7,2.3,2.6),4,8,5)
+            if not H:
+                for pt in pts[::2]:ell(pt,(2.7,2.3,2.6),4,8,5)
             for j in range(2):
                 coords=[anchor+V((x-3*j,y-2*j,z-6*j)) for x,y,z in [(-49,-43,-5),(-83,-54,-51),(-113,-52,-86),(-134,-39,-112)]]
                 line(coords,1.3,4)
@@ -507,9 +543,9 @@ def sleeve(start,end,profile,col,ruffle=0,hem=0,descend=0):
             middle=sum(row,V())/len(row)
             inner.append([v.lerp(middle,.08 if index!=-2 else .13) for v in row])
         last=len(rr)-1
-        grid(rr+inner,lambda j,i:col if j<=last else (8 if ruffle else 1),closed=True)
+        grid(loft(rr+inner,3,1) if H else rr+inner,lambda j,i:col if j<=last else (8 if ruffle else 1),closed=True)
     else:
-        grid(rr,col,capmat=8 if ruffle else 2)
+        grid(loft(rr,3,3) if H else rr,col,capmat=8 if ruffle else 2)
     if hem and L<2:
         band(rr[-1],1.85,7 if ruffle else 4,D)
         if not ruffle and L==0:
@@ -519,9 +555,9 @@ def hands(wrist,d,raised):
     grp('17 Hands • gesture')
     S=V(wrist)
     if raised:
-        P=V((-55,-78,777));T=V((-18,-53,798))
+        P=V((-55,-78,777));T=V((-16.95,-49.25,805.55))
         sweep([(*(S-V((2,0,4))),9.7,9.7),(*P,15,10),(-44,-72,782,10,8)],10,count(14,8,5),count(3,2,1))
-        sweep([(-50,-75,784,5.2),(-38,-67,789,4.3),(-28,-60,793,3.8),(*T,2.4)],10,count(10,7,4),count(3,2,1))
+        sweep([(-50,-75,784,5.2),(-37,-65,792,4.3),(-26,-56,798.5,3.8),(*T,2.4)],10,count(10,7,4),count(3,2,1))
         for i in range(3 if L<=1 else 1):
             sweep([(-51+i*4,-75,781-i*5,4.5),(-36+i*3,-81,778-i*4,4.5),(-39+i*4,-81,771-i*4,3.5),(-44+i*3,-78,770-i*4,2)],10,count(9,6,4),count(2,1,1))
         sweep([(-65,-74,769,6),(-58,-61,778,5),(-49,-60,778,3)],10,count(10,6,4),2)

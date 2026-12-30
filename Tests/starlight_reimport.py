@@ -27,7 +27,7 @@ def check_me(ob,n):
 def assembly(name):
     obs=[o for o in bpy.context.scene.objects if o.type=='MESH']
     groups=info[name]['parts']
-    assert len(obs)==len(groups)==21
+    assert len(obs)==len(groups)==24
     assert sum(groups.values())==info[name][name]['triangles']
     for o in obs:check_me(o,groups[o.name])
     check_bounds(obs,info[name][name])

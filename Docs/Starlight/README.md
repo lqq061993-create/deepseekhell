@@ -1,57 +1,68 @@
-# 星芒双像 · 猫耳角色模型
+# 星芒双像 · 百万面高模与三档游戏模型
 
-两张设定图分别对应一套三维静态造型。Q 版双手展开、双脚落地，常规版歪头抬手、单脚支撑。两套都保留紫金异瞳、双发髻、渐变长卷发、猫尾、四芒星发饰和分层宽袖。面部表情绘在曲面上，发束、指尖、衣褶、星饰、鞋底和尾巴有独立几何。
+每款高模有 **1,000,000 个三角面、27 个可编辑网格**。Q 版保留饱满的脸颊和短弧嘴，常规版下颌更尖，眼尾较长，抬手食指靠近脸颊。两套都调整了鼻梁、嘴角、眼窝深度和脸侧刘海。虹膜、腮红和高光画在图集上，眼睛表面、上眼睑、睫毛和嘴线另有几何。高模还保留细发、耳内绒毛、盘发绕线和腰间链环。
 
-![在 Blender 中重新导入两份 GLB 后，同尺度渲染的角色正面](Starlight.jpg)
+![初版正面与本版高模的正面、斜侧面和侧面](Starlight-Faces.jpg)
 
-| 造型 | 近景外包尺寸，宽 × 深 × 高 | 源模型 | 三维预览 | 编辑器导入目录 |
-| --- | --- | --- | --- | --- |
-| Q 版 | 18.55 × 13.52 × 32.00 米 | [Blender](../../Model/StarlightChibi.blend) | [GLB](../../Model/StarlightChibi.glb) · [三视图](StarlightChibi.jpg) | [StarlightChibi](../../Art/StarlightChibi/) |
-| 常规版 | 16.55 × 13.01 × 32.00 米 | [Blender](../../Model/StarlightMuse.blend) | [GLB](../../Model/StarlightMuse.glb) · [三视图](StarlightMuse.jpg) | [StarlightMuse](../../Art/StarlightMuse/) |
+[两款高模的转面预览](Starlight-Portraits.mp4) · [Q 版面部大图](StarlightChibi-Portrait.jpg) · [常规版面部大图](StarlightMuse-Portrait.jpg)
 
-本轮只交付角色模型。沿用蓝鲸幻想馆角色的 32 米高度做建筑尺度占位，含头顶翘发。正式建筑确定后可以整体等比缩放。原点位于脚下地面，常规版以支撑脚附近为基准，留意身后长发和尾部的突出范围。两座原有建筑、资产 ID、道路、安装包和存档都保持原状。
+第一列用最初的角色工程 `a564694` 重渲染，后三列用本版高模。特写调平了头部，方便对照五官。全身图保留原始站姿和头部角度。预览使用 Blender 棚拍光照，尚未在游戏中实测。
 
-## 怎样使用
+## 选文件
 
-- 继续修改造型时，打开对应的 `.blend`。每款分成 21 个命名组，便于分别调整发束、袖口、裙摆、鞋和尾巴。已打包贴图，无绑定和动作。批量改动可从 [figures.py](../../SourceModel/Starlight/figures.py) 重建。
-- 预览时，用支持 glTF 2.0 的软件打开 `.glb`。颜色、金属度和粗糙度、切线法线及自发光均已内嵌。可查看 [面部特写](Details.jpg)。宣传图采用正交相机与棚拍光照，游戏中的材质亮度、夜景和抗锯齿仍需实测。
-- 制作摆件时，将游戏编辑器 **Asset Importer** 的 **Project Root** 指向 `Art`，在 **Assets Folder** 中选一个角色子目录，先以 **Static Object** 试导。保留目录内三份 FBX 和十五张 PNG 的原名及相对位置。逐一检查模型朝向、落地、轮廓、夜间星饰和远近切换，保存并重载验证。两款分别导入。
-- 这些文件尚未生成游戏内预制件。原项目的安装器不会安装这两个模型。本次未配置建筑用地、入口、碰撞或模拟功能，也没有发布到 Paradox Mods。
+| 用途 | Q 版 | 常规版 |
+| --- | --- | --- |
+| 继续精修 | `Model/StarlightChibi_Master.blend` | `Model/StarlightMuse_Master.blend` |
+| 近景分件 | [Blender](../../Model/StarlightChibi.blend) · [GLB](../../Model/StarlightChibi.glb) | [Blender](../../Model/StarlightMuse.blend) · [GLB](../../Model/StarlightMuse.glb) |
+| 编辑器试导 | [StarlightChibi](../../Art/StarlightChibi/) | [StarlightMuse](../../Art/StarlightMuse/) |
+| 全身三视图 | [双脚落地](StarlightChibi.jpg) | [歪头抬手](StarlightMuse.jpg) |
 
-## 三档几何和贴图
+**完整下载包**内有两份已合并的高模，解压后直接打开 `Model` 中以 `_Master.blend` 结尾的文件。每份工程内嵌四张贴图。选中 01 可修脸型，22 可调整眼睛曲面，23 可调整眼睑、眉和睫毛，24 可调整嘴线。近景工程保留 24 个分件。模型为静态造型，未绑定骨骼和表情控制器。
 
-| 三角面数 | 近景 | 中景 · LOD1 | 远景 · LOD2 |
-| --- | ---: | ---: | ---: |
-| StarlightChibi | 97,404 | 35,326 | 9,454 |
-| StarlightMuse | 97,342 | 35,376 | 9,428 |
-| 每张贴图 | 2048 × 2048 | 512 × 512 | 512 × 512 |
+**从 GitHub 下载**时，高模按 [编号分卷](../../Model/StarlightMasters/) 存储。完整下载此分支后，从项目根目录运行 `python Model/StarlightMasters/restore.py`。需 Python 3.9 以上，无第三方依赖。脚本先核对两份工程的 SHA-256，再写入 `Model`，遇到内容不同的同名文件会停止。分卷只用于存储，导入编辑器时只选下方的 Art 子目录。
 
-![六份 FBX 重导后同尺度比较。上排 Q 版，下排常规版，每排从左至右为近、中、远景。](LOD.jpg)
+![近景 GLB 重导后的全身对照](Starlight.jpg)
 
-每份 FBX 只有一个网格、一个材质和一套 UV，以二进制 7.4 存储。Blender 使用米制、Z 向上、正面朝 −Y，FBX 顶点使用厘米、Y 向上、正面朝 +Z。所有细节层级以鞋底落地。远景减少发束和褶皱、简化手指与小配件，贴近镜头应使用近景版。近景适合单体地标展示，尚未验证大量实例性能。
+## 面数和距离层级
 
-贴图使用 8 位 RGBA PNG。BaseColor 为不透明的 sRGB 颜色，Normal 为 OpenGL 切线空间法线。MaskMap 依次存放金属度、涂层、预留黑色、光滑度。ControlMask 全黑，保留原配色。Emissive 集中在星饰、镭射面料和眼部高光。脸部按曲面投影，发束和重复配件共用图集区域。修改共同区域时会同时影响多处相同材质。
+| 造型 | 高模 | 近景 | 中景 LOD1 | 远景 LOD2 |
+| --- | ---: | ---: | ---: | ---: |
+| StarlightChibi | 1,000,000 | 116,960 | 39,490 | 9,462 |
+| StarlightMuse | 1,000,000 | 116,754 | 39,540 | 9,436 |
 
-## 离线复核
+高模先保存到磁盘，再由 [减面脚本](../../SourceModel/Starlight/reduce.py) 读回。脸部和具有相同结构的部件沿原曲面采样，简化后无法逐一对应的发束、袖口和小件投影到同名高模表面。距离或变形超出阈值的点保留设计位置，避免细小部件贴到相邻曲面上。鞋底和最高点固定在相同高度。每档的采样数、保留点数、高模校验值和各组面数见 [geometry.json](geometry.json)。
 
-在项目根目录运行以下命令。两个测试都不会启动游戏。预检复用现有工程的 FBX 解析和 PNG 校验函数，重导测试核对两个源文件、两个 GLB、六个 FBX 的尺寸、贴图、法线、切线、分组及三角面。另对常规版裙内上腿顶点向前后投射射线，检查本次修复的穿出问题。该抽查不能排除所有视角的局部穿插。模型分件相互嵌合，未做适用于 3D 打印的封闭实体合并。
+近景保留嘴线和独立睫毛，中景减少细发、手指细分和饰件，远景将五官细节主要交给脸部贴图。远景贴近观察时可见轮廓棱角和饰品省略。贴图分辨率为近景 2048 × 2048、中远景 512 × 512。FBX 每档均为单网格、单材质、一套 UV。BaseColor 保存原配色，Normal 是切线法线，MaskMap 保存金属度、涂层、预留黑通道和光滑度，ControlMask 为黑色，Emissive 用于眼部与星饰等局部亮色。
+
+![六份 FBX 重导，按近、中、远从左至右排列](LOD.jpg)
+
+## 导入《都市：天际线 II》
+
+1. 解压后将编辑器 Asset Importer 的 Project Root 指向 `Art`。在 Assets Folder 中选一个角色子目录，以 Static Object 试导。另一个角色单独试导。
+2. 保留每个角色文件夹内三份 FBX 和十五张 PNG 的文件名。Blender 使用米制、Z 向上、正面朝 −Y。FBX 为二进制 7.4，厘米制、Y 向上、正面朝 +Z。暂用项目现有的 32 米高度，含头顶翘发。近景外包尺寸按宽、深、高分别约为 18.54 × 13.16 × 32 米和 16.56 × 13.01 × 32 米。
+3. 实机检查朝向、双脚或支撑脚落地、刘海与睫毛遮挡、各档轮廓切换和夜间亮度，保存后重载。具体建筑确定后再调整比例、占地、入口和碰撞。
+
+目前只制作角色。未改动原有两座建筑、资产 ID、安装器或存档。未生成游戏预制件，未配置建筑模拟功能，未发布到 Paradox Mods。发束、衣片和金属件按分件造型嵌合，局部仍可能穿插。
+
+## 离线验证与重建
+
+先准备完整高模，再在项目根目录运行。验证工具复用项目原有的 `Tests/preflight.py`。测试检查高模完整性、三角面、贴图、UV、法线、切线、落地和高度，并抽查常规版手指与脸颊距离、近景裙摆对大腿的遮挡。
 
 ```sh
 python3 Tests/starlight.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P Tests/starlight_master.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P Tests/starlight_reimport.py
 ```
 
-[各部分面数与边界](geometry.json) · [文件校验清单](SHA256SUMS) · [官方编辑器导入说明](https://www.paradoxinteractive.com/zh-CN/games/cities-skylines-ii/news/adding-custom-assets) · [通道参考](https://cslmodding.info/cs2/textures/)
-
-## 从参数重新生成
-
-使用 Blender 4.3.2。重新画图集还需 Node.js 24、Inkscape 和 ImageMagick 的 `convert` 命令。若能找到 `zstd`，构建脚本会压缩 Blender 工程。使用工作副本运行，以下命令会覆盖这两款角色的同名产物。在 Blender 里手动改过的工程请另外保留。
+下列重建命令会覆盖同名生成物。先备份手改工程，再在独立工作副本中运行。使用 Blender 4.3.2、Node.js 24、Inkscape、ImageMagick 和可选的 zstd。新增或删除控制曲线时需重新分配高模面数，并保持几何采样布局与原拓扑一致。高模改点后可单独运行 build.py 重新采样，手工改拓扑则需同步修改生成脚本。重新导出后要更新分卷和校验清单。
 
 ```sh
 node SourceModel/Starlight/atlas.cjs
+blender -b --factory-startup --python-exit-code 1 -P SourceModel/Starlight/master.py
 blender -b --factory-startup --python-exit-code 1 -P SourceModel/Starlight/build.py
+blender -b --factory-startup --python-exit-code 1 -P SourceModel/Starlight/heads.py
 blender -b --factory-startup --python-exit-code 1 -P SourceModel/Starlight/studio.py
 blender -b --factory-startup --python-exit-code 1 -P SourceModel/Starlight/lod.py
 ```
 
-以上命令只重建模型和预览。重新导出后会产生新的二进制文件，请重新运行离线复核，再更新角色专用的 SHA-256 清单。
+[离线记录](../QA/Starlight.json) · [校验清单](SHA256SUMS) · [编辑器参考](https://www.paradoxinteractive.com/zh-CN/games/cities-skylines-ii/news/adding-custom-assets)
