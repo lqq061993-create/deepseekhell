@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-30",
+  "scope": "两套独立静态角色模型，未接入原生建筑、安装器或游戏。",
+  "evidence_level": "offline",
+  "environment": "Linux, Blender 4.3.2, Python 3.12, Node 24",
+  "model_data": "Docs/Starlight/geometry.json",
+  "asset_hashes": "Docs/Starlight/SHA256SUMS",
+  "height_m": 32,
+  "triangles": {
+    "StarlightChibi": [
+      97404,
+      35326,
+      9454
+    ],
+    "StarlightMuse": [
+      97342,
+      35376,
+      9428
+    ]
+  },
+  "verified": [
+    "Tests/starlight.py · 六个 FBX、三十张 PNG、两枚图标及文件结构。",
+    "Tests/starlight_reimport.py · 两份分件工程、两份 GLB、六个 FBX，含贴图比对、尺寸、法线、切线和常规版裙内上腿遮挡抽查。"
+  ],
+  "pending": [
+    "实际游戏编辑器导入及保存重载",
+    "游戏内近远景切换、夜景和性能",
+    "后续建筑配置及模拟功能"
+  ]
+}

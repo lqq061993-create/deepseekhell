@@ -4,6 +4,8 @@
 
 [安装与回退](Docs/Ready-Package.txt) · [验证记录](Docs/Verification.md) · [源码导航](AI_REVIEW_GUIDE.md) · [调整方案与实测差异](Docs/v0.6.0-Plan.md)
 
+**独立角色模型**　[星芒双像 · Q 版与常规版的模型、三视图和导入说明](Docs/Starlight/)。角色尚未接入下方两座建筑或安装包。
+
 ![车站正面，Blender 渲染](Docs/StationFront.png)
 
 ## v0.6.0 模型修复
