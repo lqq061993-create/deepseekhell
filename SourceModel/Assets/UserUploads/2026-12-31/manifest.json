@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "name": "20261231131152_ce3bdd00.glb",
+      "bytes": 2317480,
+      "sha256": "461abeb64b515a69a393bb6ca1e83e6cd1fdd490895b155cc25144b4537e24aa",
+      "format": "GLB",
+      "storage": "original"
+    },
+    {
+      "name": "20261231132100_a7c4e443.fbx",
+      "bytes": 168999900,
+      "sha256": "9b7677f6e0233b60a06c9926b9e7430a9e5030450103240ce0bac862b2320910",
+      "format": "FBX",
+      "storage": "split_raw",
+      "parts": [
+        {
+          "name": "20261231132100_a7c4e443.fbx.part001",
+          "bytes": 89128960,
+          "sha256": "90e5f880e364fdb23178df34baa3a4e107f70a0ccf488717b170efbe21d74774"
+        },
+        {
+          "name": "20261231132100_a7c4e443.fbx.part002",
+          "bytes": 79870940,
+          "sha256": "2e0e42c1e04e3b343d175edea6ca87f19e3e934730f54b6a26269669f4fa44ab"
+        }
+      ]
+    }
+  ]
+}
