@@ -50,6 +50,13 @@
           "sha256": "836fcd8efe281b93865d0e5960fcc5d5edc4f127eac8e9fce89a1ddc2ee2f349"
         }
       ]
+    },
+    {
+      "name": "20261231133738_ce8b99e5.glb",
+      "bytes": 16215596,
+      "sha256": "150cd7f77314e6d8fe23ae15397cdd9a628843259628fdb7d5f94866e6db06b0",
+      "format": "GLB",
+      "storage": "original"
     }
   ]
 }
