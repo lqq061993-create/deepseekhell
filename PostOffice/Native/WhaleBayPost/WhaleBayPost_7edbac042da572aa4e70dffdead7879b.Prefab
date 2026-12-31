@@ -1,0 +1,1146 @@
+{
+    "$id": 0,
+    "$type": "0|Game.Prefabs.BuildingPrefab, Game",
+    "name": "WhaleBayPost",
+    "active": true,
+    "version": 1,
+    "m_prefabFormat": 0,
+    "components": {
+        "$id": 1,
+        "$type": "1|System.Collections.Generic.List`1[[Game.Prefabs.ComponentBase, Game]], mscorlib",
+        "$rlength": 11,
+        "$rcontent": [
+            {
+                "$id": 2,
+                "$type": "2|Game.Prefabs.ServiceConsumption, Game",
+                "name": "ServiceConsumption",
+                "active": true,
+                "m_Upkeep": 52000,
+                "m_ElectricityConsumption": 1250,
+                "m_WaterConsumption": 1800,
+                "m_GarbageAccumulation": 250,
+                "m_TelecomNeed": 0
+            },
+            {
+                "$id": 3,
+                "$type": "3|Game.Prefabs.ServiceObject, Game",
+                "name": "ServiceObject",
+                "active": true,
+                "m_Service": $fstrref:"UnityGUID:f1e68be9e9035b9408973131096ac7a8"
+            },
+            {
+                "$id": 4,
+                "$type": "4|Game.Prefabs.PlaceableObject, Game",
+                "name": "PlaceableObject",
+                "active": true,
+                "m_ConstructionCost": 620000,
+                "m_XPReward": 650
+            },
+            {
+                "$id": 5,
+                "$type": "5|Game.Prefabs.ServiceCoverage, Game",
+                "name": "ServiceCoverage",
+                "active": true,
+                "m_Range": 3200,
+                "m_Capacity": 30000,
+                "m_Magnitude": 2
+            },
+            {
+                "$id": 6,
+                "$type": "6|Game.Prefabs.CityServiceBuilding, Game",
+                "name": "CityServiceBuilding",
+                "active": true,
+                "m_Upkeeps": {
+                    "$id": 7,
+                    "$type": "7|Game.Prefabs.ServiceUpkeepItem[], Game",
+                    "$rlength": 0,
+                    "$rcontent": []
+                }
+            },
+            {
+                "$id": 8,
+                "$type": "8|Game.Prefabs.UIObject, Game",
+                "name": "UIObject",
+                "active": true,
+                "m_Group": $fstrref:"UnityGUID:27055373da14b604f989d5e5650bd74f",
+                "m_Priority": 115,
+                "m_Icon": "assetdb://global/10ca23a35aca1d474e29d0cfbbcc01ef",
+                "m_IsDebugObject": false
+            },
+            {
+                "$id": 9,
+                "$type": "9|Game.Prefabs.ObjectSubLanes, Game",
+                "name": "ObjectSubLanes",
+                "active": true,
+                "m_SubLanes": {
+                    "$id": 10,
+                    "$type": "10|Game.Prefabs.ObjectSubLaneInfo[], Game",
+                    "$rlength": 11,
+                    "$rcontent": [
+                        {
+                            "$id": 11,
+                            "$type": "11|Game.Prefabs.ObjectSubLaneInfo, Game",
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": "12|Colossal.Mathematics.Bezier4x3, Colossal.Mathematics",
+                                "a": {
+                                    "$type": "13|Unity.Mathematics.float3, Unity.Mathematics",
+                                    "x": -8.0,
+                                    "y": 0.0,
+                                    "z": 40.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": -8.0,
+                                    "y": 0.03833,
+                                    "z": 36.0
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": -8.0,
+                                    "y": 0.07667,
+                                    "z": 32.0
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": -8.0,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": "14|Unity.Mathematics.int2, Unity.Mathematics",
+                                "x": 0,
+                                "y": 1
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 12,
+                            "$type": 11,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": -8.0,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": -8.0,
+                                    "y": 0.12333,
+                                    "z": 26.33333
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": -8.0,
+                                    "y": 0.13167,
+                                    "z": 24.66667
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": -8.0,
+                                    "y": 0.14,
+                                    "z": 23.0
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 1,
+                                "y": 2
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 13,
+                            "$type": 11,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": -8.0,
+                                    "y": 0.14,
+                                    "z": 23.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": -8.0,
+                                    "y": 0.16,
+                                    "z": 22.16667
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": -8.0,
+                                    "y": 0.18,
+                                    "z": 21.33333
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": -8.0,
+                                    "y": 0.2,
+                                    "z": 20.5
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 2,
+                                "y": 3
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 14,
+                            "$type": 11,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": -8.0,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": -12.33333,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": -16.66667,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": -21.0,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 1,
+                                "y": 4
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 15,
+                            "$type": 11,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": -21.0,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": -21.0,
+                                    "y": 0.26533,
+                                    "z": 25.17333
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": -21.0,
+                                    "y": 0.41567,
+                                    "z": 22.34667
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": -21.0,
+                                    "y": 0.566,
+                                    "z": 19.52
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 4,
+                                "y": 5
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 16,
+                            "$type": 11,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": 8.0,
+                                    "y": 0.0,
+                                    "z": 40.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": 8.0,
+                                    "y": 0.03833,
+                                    "z": 36.0
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": 8.0,
+                                    "y": 0.07667,
+                                    "z": 32.0
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": 8.0,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 6,
+                                "y": 7
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 17,
+                            "$type": 11,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": 8.0,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": 8.0,
+                                    "y": 0.12333,
+                                    "z": 26.33333
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": 8.0,
+                                    "y": 0.13167,
+                                    "z": 24.66667
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": 8.0,
+                                    "y": 0.14,
+                                    "z": 23.0
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 7,
+                                "y": 8
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 18,
+                            "$type": 11,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": 8.0,
+                                    "y": 0.14,
+                                    "z": 23.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": 8.0,
+                                    "y": 0.16,
+                                    "z": 22.16667
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": 8.0,
+                                    "y": 0.18,
+                                    "z": 21.33333
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": 8.0,
+                                    "y": 0.2,
+                                    "z": 20.5
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 8,
+                                "y": 9
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 19,
+                            "$type": 11,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": 8.0,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": 12.33333,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": 16.66667,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": 21.0,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 7,
+                                "y": 10
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 20,
+                            "$type": 11,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": 21.0,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": 21.0,
+                                    "y": 0.26533,
+                                    "z": 25.17333
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": 21.0,
+                                    "y": 0.41567,
+                                    "z": 22.34667
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": 21.0,
+                                    "y": 0.566,
+                                    "z": 19.52
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 10,
+                                "y": 11
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            }
+                        },
+                        {
+                            "$id": 21,
+                            "$type": 11,
+                            "m_LanePrefab": $fstrref:"UnityGUID:4de9caa6b56ecda4fb7f1bc5e90bb96e",
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": -8.0,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": -2.66667,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": 2.66667,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": 8.0,
+                                    "y": 0.115,
+                                    "z": 28.0
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 1,
+                                "y": 7
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "$id": 22,
+                "$type": "15|Game.Prefabs.ObjectSubObjects, Game",
+                "name": "ObjectSubObjects",
+                "active": true,
+                "m_SubObjects": {
+                    "$id": 23,
+                    "$type": "16|Game.Prefabs.ObjectSubObjectInfo[], Game",
+                    "$rlength": 8,
+                    "$rcontent": [
+                        {
+                            "$id": 24,
+                            "$type": "17|Game.Prefabs.ObjectSubObjectInfo, Game",
+                            "m_Object": $fstrref:"UnityGUID:d69b0d6310cb4f5469934fd93238e54b",
+                            "m_Position": {
+                                "$type": 13,
+                                "x": -8,
+                                "y": 0,
+                                "z": 39.5
+                            },
+                            "m_Rotation": {
+                                "$type": "18|Unity.Mathematics.quaternion, Unity.Mathematics",
+                                "value": {
+                                    "$type": "19|Unity.Mathematics.float4, Unity.Mathematics",
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 0,
+                                    "w": 0
+                                }
+                            },
+                            "m_ParentMesh": -1,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 25,
+                            "$type": 17,
+                            "m_Object": $fstrref:"UnityGUID:c30226ded1fc8d64abee5d0bd2554bc4",
+                            "m_Position": {
+                                "$type": 13,
+                                "x": -8,
+                                "y": 0.2,
+                                "z": 20.5
+                            },
+                            "m_Rotation": {
+                                "$type": 18,
+                                "value": {
+                                    "$type": 19,
+                                    "x": 0,
+                                    "y": 0,
+                                    "z": 0,
+                                    "w": 1
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 26,
+                            "$type": 17,
+                            "m_Object": $fstrref:"UnityGUID:c30226ded1fc8d64abee5d0bd2554bc4",
+                            "m_Position": {
+                                "$type": 13,
+                                "x": -21,
+                                "y": 0.566,
+                                "z": 19.52
+                            },
+                            "m_Rotation": {
+                                "$type": 18,
+                                "value": {
+                                    "$type": 19,
+                                    "x": 0,
+                                    "y": 0,
+                                    "z": 0,
+                                    "w": 1
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 27,
+                            "$type": 17,
+                            "m_Object": $fstrref:"UnityGUID:d69b0d6310cb4f5469934fd93238e54b",
+                            "m_Position": {
+                                "$type": 13,
+                                "x": 8,
+                                "y": 0,
+                                "z": 39.5
+                            },
+                            "m_Rotation": {
+                                "$type": 18,
+                                "value": {
+                                    "$type": 19,
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 0,
+                                    "w": 0
+                                }
+                            },
+                            "m_ParentMesh": -1,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 28,
+                            "$type": 17,
+                            "m_Object": $fstrref:"UnityGUID:c30226ded1fc8d64abee5d0bd2554bc4",
+                            "m_Position": {
+                                "$type": 13,
+                                "x": 8,
+                                "y": 0.2,
+                                "z": 20.5
+                            },
+                            "m_Rotation": {
+                                "$type": 18,
+                                "value": {
+                                    "$type": 19,
+                                    "x": 0,
+                                    "y": 0,
+                                    "z": 0,
+                                    "w": 1
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 29,
+                            "$type": 17,
+                            "m_Object": $fstrref:"UnityGUID:c30226ded1fc8d64abee5d0bd2554bc4",
+                            "m_Position": {
+                                "$type": 13,
+                                "x": 21,
+                                "y": 0.566,
+                                "z": 19.52
+                            },
+                            "m_Rotation": {
+                                "$type": 18,
+                                "value": {
+                                    "$type": 19,
+                                    "x": 0,
+                                    "y": 0,
+                                    "z": 0,
+                                    "w": 1
+                                }
+                            },
+                            "m_ParentMesh": 0,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 30,
+                            "$type": 17,
+                            "m_Object": $fstrref:"UnityGUID:6a9b131729aa90b45882ee0416056815",
+                            "m_Position": {
+                                "$type": 13,
+                                "x": 15,
+                                "y": 0.05,
+                                "z": -33
+                            },
+                            "m_Rotation": {
+                                "$type": 18,
+                                "value": {
+                                    "$type": 19,
+                                    "x": 0,
+                                    "y": -0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": -1,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        },
+                        {
+                            "$id": 31,
+                            "$type": 17,
+                            "m_Object": $fstrref:"UnityGUID:6a9b131729aa90b45882ee0416056815",
+                            "m_Position": {
+                                "$type": 13,
+                                "x": -15,
+                                "y": 0.05,
+                                "z": -33
+                            },
+                            "m_Rotation": {
+                                "$type": 18,
+                                "value": {
+                                    "$type": 19,
+                                    "x": 0,
+                                    "y": -0.70710678,
+                                    "z": 0,
+                                    "w": 0.70710678
+                                }
+                            },
+                            "m_ParentMesh": -1,
+                            "m_GroupIndex": -1,
+                            "m_Probability": 100,
+                            "m_Age": 0,
+                            "m_PreserveAge": false,
+                            "m_ColorVariation": 0
+                        }
+                    ]
+                }
+            },
+            {
+                "$id": 32,
+                "$type": "20|Game.Prefabs.PostFacility, Game",
+                "name": "PostFacility",
+                "active": true,
+                "m_PostVanCapacity": 40,
+                "m_PostTruckCapacity": 0,
+                "m_MailStorageCapacity": 300000,
+                "m_MailBoxCapacity": 1500,
+                "m_SortingRate": 0
+            },
+            {
+                "$id": 33,
+                "$type": "21|Game.Prefabs.Workplace, Game",
+                "name": "Workplace",
+                "active": true,
+                "m_Workplaces": 80,
+                "m_Complexity": 1,
+                "m_EveningShiftProbability": 0.25,
+                "m_NightShiftProbability": 0.2
+            },
+            {
+                "$id": 34,
+                "$type": "22|Game.Prefabs.ObjectSubNets, Game",
+                "name": "ObjectSubNets",
+                "active": true,
+                "m_InvertWhen": 0,
+                "m_SubNets": {
+                    "$id": 35,
+                    "$type": "23|Game.Prefabs.ObjectSubNetInfo[], Game",
+                    "$rlength": 7,
+                    "$rcontent": [
+                        {
+                            "$id": 36,
+                            "$type": "24|Game.Prefabs.ObjectSubNetInfo, Game",
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": 43.4,
+                                    "y": 0.0,
+                                    "z": 40.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": 43.4,
+                                    "y": 0.01667,
+                                    "z": 18.33333
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": 43.4,
+                                    "y": 0.03333,
+                                    "z": -3.33333
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": 43.4,
+                                    "y": 0.05,
+                                    "z": -25.0
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 0,
+                                "y": 1
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            },
+                            "m_NetPrefab": $fstrref:"UnityGUID:81c9e0309f4803a4a954aff614f9e944",
+                            "m_Upgrades": null
+                        },
+                        {
+                            "$id": 37,
+                            "$type": 24,
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": 43.4,
+                                    "y": 0.05,
+                                    "z": -25
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": 43.4,
+                                    "y": 0.05,
+                                    "z": -29.4183
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": 39.8183,
+                                    "y": 0.05,
+                                    "z": -33
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": 35.4,
+                                    "y": 0.05,
+                                    "z": -33
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 1,
+                                "y": 2
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            },
+                            "m_NetPrefab": $fstrref:"UnityGUID:81c9e0309f4803a4a954aff614f9e944",
+                            "m_Upgrades": null
+                        },
+                        {
+                            "$id": 38,
+                            "$type": 24,
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": 35.4,
+                                    "y": 0.05,
+                                    "z": -33.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": 28.6,
+                                    "y": 0.05,
+                                    "z": -33.0
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": 21.8,
+                                    "y": 0.05,
+                                    "z": -33.0
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": 15.0,
+                                    "y": 0.05,
+                                    "z": -33.0
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 2,
+                                "y": 3
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            },
+                            "m_NetPrefab": $fstrref:"UnityGUID:81c9e0309f4803a4a954aff614f9e944",
+                            "m_Upgrades": null
+                        },
+                        {
+                            "$id": 39,
+                            "$type": 24,
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": 15.0,
+                                    "y": 0.05,
+                                    "z": -33.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": 5.0,
+                                    "y": 0.05,
+                                    "z": -33.0
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": -5.0,
+                                    "y": 0.05,
+                                    "z": -33.0
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": -15.0,
+                                    "y": 0.05,
+                                    "z": -33.0
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 3,
+                                "y": 4
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            },
+                            "m_NetPrefab": $fstrref:"UnityGUID:81c9e0309f4803a4a954aff614f9e944",
+                            "m_Upgrades": null
+                        },
+                        {
+                            "$id": 40,
+                            "$type": 24,
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": -15.0,
+                                    "y": 0.05,
+                                    "z": -33.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": -21.8,
+                                    "y": 0.05,
+                                    "z": -33.0
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": -28.6,
+                                    "y": 0.05,
+                                    "z": -33.0
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": -35.4,
+                                    "y": 0.05,
+                                    "z": -33.0
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 4,
+                                "y": 5
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            },
+                            "m_NetPrefab": $fstrref:"UnityGUID:81c9e0309f4803a4a954aff614f9e944",
+                            "m_Upgrades": null
+                        },
+                        {
+                            "$id": 41,
+                            "$type": 24,
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": -35.4,
+                                    "y": 0.05,
+                                    "z": -33
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": -39.8183,
+                                    "y": 0.05,
+                                    "z": -33
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": -43.4,
+                                    "y": 0.05,
+                                    "z": -29.4183
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": -43.4,
+                                    "y": 0.05,
+                                    "z": -25
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 5,
+                                "y": 6
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            },
+                            "m_NetPrefab": $fstrref:"UnityGUID:81c9e0309f4803a4a954aff614f9e944",
+                            "m_Upgrades": null
+                        },
+                        {
+                            "$id": 42,
+                            "$type": 24,
+                            "m_BezierCurve": {
+                                "$type": 12,
+                                "a": {
+                                    "$type": 13,
+                                    "x": -43.4,
+                                    "y": 0.05,
+                                    "z": -25.0
+                                },
+                                "b": {
+                                    "$type": 13,
+                                    "x": -43.4,
+                                    "y": 0.03333,
+                                    "z": -3.33333
+                                },
+                                "c": {
+                                    "$type": 13,
+                                    "x": -43.4,
+                                    "y": 0.01667,
+                                    "z": 18.33333
+                                },
+                                "d": {
+                                    "$type": 13,
+                                    "x": -43.4,
+                                    "y": 0.0,
+                                    "z": 40.0
+                                }
+                            },
+                            "m_NodeIndex": {
+                                "$type": 14,
+                                "x": 6,
+                                "y": 7
+                            },
+                            "m_ParentMesh": {
+                                "$type": 14,
+                                "x": -1,
+                                "y": -1
+                            },
+                            "m_NetPrefab": $fstrref:"UnityGUID:81c9e0309f4803a4a954aff614f9e944",
+                            "m_Upgrades": null
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "m_Meshes": {
+        "$id": 43,
+        "$type": "25|Game.Prefabs.ObjectMeshInfo[], Game",
+        "$rlength": 1,
+        "$rcontent": [
+            {
+                "$id": 44,
+                "$type": "26|Game.Prefabs.ObjectMeshInfo, Game",
+                "m_Mesh": $fstrref:"CID:a1a28b8bec0995fdc52b49aaed223f66",
+                "m_Position": {
+                    "$type": 13,
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "m_Rotation": {
+                    "$type": 18,
+                    "value": {
+                        "$type": 19,
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    }
+                },
+                "m_RequireState": 0,
+                "m_IsPlaceholder": false
+            }
+        ]
+    },
+    "m_Circular": false,
+    "m_AccessType": 7,
+    "m_LotWidth": 12,
+    "m_LotDepth": 10
+}

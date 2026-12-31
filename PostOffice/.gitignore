@@ -1,0 +1,4 @@
+!Native/**/*.cid
+!Native/*.cid
+__pycache__/
+.cache/

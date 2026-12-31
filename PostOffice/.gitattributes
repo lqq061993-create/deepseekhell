@@ -1,0 +1,6 @@
+Native/** -text whitespace=cr-at-eol
+*.cmd text eol=crlf
+*.ps1 text eol=lf
+*.json text eol=lf
+*.npz -text
+*.blend -text
