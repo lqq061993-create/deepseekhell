@@ -1,11 +1,7 @@
-PASS — isolated extracted Windows ZIP, Windows PowerShell 5.1:
-CheckOnly   34/34 payload files verified, 34 absent before install.
-Install     34 files added to a new fixture ImportedData.
-CheckOnly   34/34 payload verified, 0 absent.
-Status      34 installed hashes match.
-Install     Repeat is idempotent; no writes.
-Restore     Removed only the files added by this installer.
-CheckOnly   34 absent again.
-Unrelated fixture file SHA-256 preserved across the cycle.
-Unknown same-name fixture collision: install refused, bytes preserved.
-No actual user game profile was modified. No game process started.
+V2 exact ZIP — Windows PowerShell 5.1, isolated short-path profile.
+PASS V1 Check / Install / Status.
+PASS V2 refuses to overwrite existing different V1 files.
+PASS V1 Status unchanged / Restore.
+PASS V2 Check / Install / Status / repeat Install / Restore / Check.
+PASS original unrelated file retained with exact SHA-256 and no native files left.
+No actual game profile or save was modified. Game behavior remains untested.

@@ -94,10 +94,10 @@
             "z": 160.0
         }
     },
-    "m_SurfaceArea": 622139.0625,
-    "m_IndexCount": 1001505,
+    "m_SurfaceArea": 534462.0,
+    "m_IndexCount": 985317,
     "m_IndexCountLODOverride": 0,
-    "m_VertexCount": 905953,
+    "m_VertexCount": 894315,
     "m_MeshCount": 1,
     "m_IsImpostor": false,
     "m_ManualVTRequired": false

@@ -1,0 +1,5 @@
+﻿name,blender_x0,blender_x1,blender_y0,blender_y1,native_x0,native_x1,native_z0,native_z1,planned_cells
+East commercial large block,80,136,-136,-80,-136,-80,80,136,49
+Commercial north block,80,136,-64,-48,-136,-80,48,64,14
+Commercial entrance strip,48,64,-136,-80,-64,-48,80,136,14
+Commercial southeast edge,80,136,-160,-152,-136,-80,152,160,7

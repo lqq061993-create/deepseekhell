@@ -106,9 +106,9 @@ def locale(loc,lang,title,desc,code):
     for x in (lang,loc,title):put(b,x)
     b.extend(struct.pack('<I',2));put(b,'Assets.NAME['+NAME+']');put(b,code);put(b,'Assets.DESCRIPTION['+NAME+']');put(b,desc);b.extend(struct.pack('<I',0))
     k=NAME+'_'+loc+'.loc';write(SUB/(NAME+'_'+h(NAME+'.Prefab')+'_'+loc+'.loc'),bytes(b),cid(k))
-locale('zh-HANS','ChineseSimplified','汉语','占地40×40格，中世纪苍隼堡、星芒广场、双侧商业步行街、48车位停车庭院、喷泉和树阵。', '苍隼堡 · 星芒商业公园')
-locale('zh-HANT','ChineseTraditional','繁體中文','佔地40×40格，中世紀蒼隼堡、星芒廣場、商業步行街、48車位停車庭院。','蒼隼堡 · 星芒商業公園')
-locale('en-US','English','English','A 40x40 medieval castle park with Starlight Muse, market arcades, fountains, gardens and twin parking courts.','Cangsun Castle · Starlight Park')
+locale('zh-HANS','ChineseSimplified','汉语','占地40×40格，中世纪苍隼堡、31米星芒广场、西侧136车位停车庭院、东侧预留商业道路和用地、原生喷泉及园林。', '苍隼堡 · 星芒商业公园')
+locale('zh-HANT','ChineseTraditional','繁體中文','佔地40×40格，中世紀蒼隼堡、31米星芒廣場、西側136車位停車庭院、東側預留商業用地。','蒼隼堡 · 星芒商業公園')
+locale('en-US','English','English','A 40x40 medieval castle park with a 31 m Starlight Muse, west 136-bay parking court, vacant east commercial road blocks and native gardens.','Cangsun Castle · Starlight Park')
 # Odin type references are local to each input template. Expand them before combining to prevent type index collisions.
 def walk(x):
     yield x
@@ -128,14 +128,14 @@ station=parse(next(f for f in (TPL/'WhaleBayCity').glob('WhaleBayCity_*.Prefab')
 park.update(name=NAME,m_LotWidth=40,m_LotDepth=40,m_AccessType=0,m_Circular=False)
 park['m_Meshes']['$rcontent'][0]['m_Mesh']='CID:'+meshcids[NAME]
 c=components(park)
-c['ServiceConsumption'].update(m_Upkeep=32000,m_ElectricityConsumption=2200,m_WaterConsumption=1600,m_GarbageAccumulation=900,m_TelecomNeed=0)
-c['PlaceableObject'].update(m_ConstructionCost=1900000,m_XPReward=1800)
+c['ServiceConsumption'].update(m_Upkeep=36000,m_ElectricityConsumption=2200,m_WaterConsumption=1600,m_GarbageAccumulation=900,m_TelecomNeed=0)
+c['PlaceableObject'].update(m_ConstructionCost=2100000,m_XPReward=1800)
 c['ServiceCoverage'].update(m_Range=1800,m_Capacity=1800,m_Magnitude=17)
-c['Park'].update(m_MaintenancePool=2500,m_AllowHomeless=False)
-c['Attraction']['m_Attractiveness']=120
+c['Park'].update(m_MaintenancePool=3000,m_AllowHomeless=False)
+c['Attraction']['m_Attractiveness']=140
 c['LeisureProvider'].update(m_Efficiency=35,m_Resources=0,m_LeisureType=3)
 c['LeisureProfile'].update(m_LeisureTier=100,m_CustomLeisurePoints=30)
-c['VisitLocation']['m_Capacity']=300
+c['VisitLocation']['m_Capacity']=400
 c['UIObject'].update(m_Priority=247,m_Icon='assetdb://global/'+iconcid,m_IsDebugObject=False)
 guids=json.loads((ROOT/'Network'/'vanilla.json').read_text(encoding='utf8'))
 layout=json.loads((P/'Docs'/'layout.json').read_text(encoding='utf8'))
@@ -157,7 +157,18 @@ lcomp=c['ObjectSubLanes'];lproto=lcomp['m_SubLanes']['$rcontent'][0]
 lanes,lnodes=fresh_refs('ped',lproto,layout['pedestrian_edges'],'m_LanePrefab','Invisible Pedestrian Lane 2')
 lcomp['m_SubLanes']['$rcontent']=lanes
 ncomp=rec(components(station)['ObjectSubNets']);nproto=ncomp['m_SubNets']['$rcontent'][0]
-nets,nnodes=fresh_refs('road',nproto,layout['vehicle_edges'],'m_NetPrefab','Invisible Road Path - 1xOneway')
+# Both public small roads and invisible parking aisles share the same actual node IDs.
+nets=[];nnodes={};nseen=set();roadtype=[]
+for row in layout['vehicle_edges']:
+    a,b=point(*row['a']),point(*row['b'])
+    kind=row['kind'];assert kind in ('Small Road','Invisible Road Path - 1xOneway')
+    assert (a,b) not in nseen and (b,a) not in nseen and a!=b
+    assert math.dist(a,b)<=192
+    nseen.add((a,b));o=rec(nproto);o['m_NetPrefab']='UnityGUID:'+guids[kind]
+    o['m_NodeIndex'].update(x=nnodes.setdefault(a,len(nnodes)),y=nnodes.setdefault(b,len(nnodes)))
+    o['m_ParentMesh'].update(x=-1,y=-1)
+    for i,k in enumerate('abcd'):fill(o['m_BezierCurve'][k],tuple(round((u*(3-i)+v*i)/3,6) for u,v in zip(a,b)))
+    nets.append(o);roadtype.append(kind)
 ncomp['m_SubNets']['$rcontent']=nets;park['components']['$rcontent'].append(ncomp)
 # Native trees, base-game fountains, seating, parking bay decals and access markers.
 oc=c['ObjectSubObjects'];oproto=oc['m_SubObjects']['$rcontent'][0];objects=[]
@@ -178,13 +189,7 @@ def area(name,x0,x1,y0,y1):
     for k,(x,y) in enumerate([(x0,y0),(x1,y0),(x1,y1),(x0,y1)]):fill(o['m_NodePositions']['$rcontent'][k],point(x,y))
     o['m_ParentMeshes']['$pcontent']=[-1]*4
     areas.append(o)
-area('Walking Area',-8,8,-160,-108)
-# Hangaround plazas separated from statue and vehicular paths.
-for s in [-1,1]:
-    area('Hangaround Area',min(s*25,s*38),max(s*25,s*38),-79,-59)
-    area('Hangaround Area',min(s*69,s*83),max(s*69,s*83),-78,-35)
-    area('Walking Area',min(s*70,s*143),max(s*70,s*143),-94,-88)
-    area('Hangaround Area',min(s*93,s*128),max(s*93,s*128),52,64)
+for row in layout['native_areas']:area(row['name'],row['x0'],row['x1'],row['y0'],row['y1'])
 ac['m_SubAreas']['$rcontent']=areas
 # Odin serializer: all types normalized, IDs and array lengths rebuilt.
 types={};ids=0
@@ -216,11 +221,37 @@ while q:
     for n in g[q.pop()]-seen:seen.add(n);q.append(n)
 assert len(seen)==len(lnodes)
 counts=Counter(x['name'] for x in layout['native_objects'])
-assert counts['ParkingLotDecal02']==len(layout['parking_bays'])==48
+assert counts['ParkingLotDecal02']==len(layout['parking_bays'])==136
+assert layout['shops']==0
+# Verify public road connection to every parking lane and commercial road node.
+ng=defaultdict(set);direct=defaultdict(set)
+for e,k in zip(nets,roadtype):
+    a,b=(e['m_NodeIndex'][x] for x in 'xy')
+    ng[a].add(b);ng[b].add(a);direct[a].add(b)
+    if k=='Small Road':direct[b].add(a)
+entry=nnodes[point(40,-160)]
+def reachable(graph,start):
+    q=[start];s={start}
+    while q:
+        for n in graph[q.pop()]-s:s.add(n);q.append(n)
+    return s
+assert len(reachable(ng,entry))==len(nnodes)
+assert len(reachable(direct,entry))==len(nnodes)
+assert entry in reachable(direct,nnodes[point(-65,-40)])
+# Separate parking/park entities from commercial buildable land.
+for row in layout['native_objects']:
+    for z in layout['commercial_plots']:
+        assert not (z['x0']<=row['x']<=z['x1'] and z['y0']<=row['y']<=z['y1']),row
+for z in layout['commercial_plots']:
+    for a in layout['native_areas']:
+        assert not (z['x0']<a['x1'] and z['x1']>a['x0'] and z['y0']<a['y1'] and z['y1']>a['y0']), (z,a)
+cells=sum(((z['x1']-z['x0'])//8)*((z['y1']-z['y0'])//8) for z in layout['commercial_plots'])
+# Public Small Road is a native base game road prefab; actual zoning on a 40x40 lot remains a game test.
+assert cells==84,cells
 assert min(x['x'] for x in layout['native_objects'])>=-160 and max(x['x'] for x in layout['native_objects'])<=160
 assert min(x['y'] for x in layout['native_objects'])>=-160 and max(x['y'] for x in layout['native_objects'])<=160
 stats={k:{a:v for a,v in x.items() if a not in ('path',)} for k,x in geom.items()}
-validation=dict(status='offline_native_candidate',game_validation=False,lot=[40,40],size_m=[320,320],mesh=stats,pedestrian_nodes=len(lnodes),pedestrian_edges=len(lanes),reached=len(seen),vehicle_nodes=len(nnodes),vehicle_edges=len(nets),native_refs=dict(counts),native_objects=len(objects),native_areas=len(areas),parking_bays=48,shops=8,native_CIDs=len(cids))
+validation=dict(status='offline_native_candidate',game_validation=False,lot=[40,40],size_m=[320,320],mesh=stats,pedestrian_nodes=len(lnodes),pedestrian_edges=len(lanes),reached=len(seen),vehicle_nodes=len(nnodes),vehicle_edges=len(nets),public_road_edges=roadtype.count('Small Road'),parking_road_edges=roadtype.count('Invisible Road Path - 1xOneway'),road_reached=len(reachable(direct,entry)),planned_commercial_cells=cells,commercial_native_objects=0,statue_height_m=31,native_refs=dict(counts),native_objects=len(objects),native_areas=len(areas),parking_bays=136,shops=0,native_CIDs=len(cids))
 (P/'Docs'/'native_validation.json').write_text(json.dumps(validation,ensure_ascii=False,indent=2),encoding='utf8')
 manifest=[dict(path=f.relative_to(NATIVE).as_posix(),sha256=hashlib.sha256(f.read_bytes()).hexdigest(),bytes=f.stat().st_size) for f in sorted(NATIVE.rglob('*')) if f.is_file()]
 (P/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf8')

@@ -120,6 +120,9 @@ def combined(level):
     assert np.isfinite(v).all() and np.min(uv)>=0 and np.max(uv)<=1.00001
     # source modeled castle has below-ground footings, ground mesh is 320m and front boundary is -160.
     assert np.max(np.abs(v[:,:2]))<=160.01,(v.min(0),v.max(0))
+    # Commercial land must be completely empty of exported custom mesh, not just no shop building.
+    fp=v[f];lo2=fp[:,:,:2].min(1);hi2=fp[:,:,:2].max(1)
+    assert not np.any((hi2[:,0]>48.001)&(lo2[:,0]<159.999)&(hi2[:,1]>-159.999)&(lo2[:,1]<-48.001)), 'custom mesh occupies the planned commercial sector'
     # mesh constructed via numeric arrays, exactly one material.
     key=NAME+('_LOD'+str(level) if level else '')
     me=bpy.data.meshes.new(key)

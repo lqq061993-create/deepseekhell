@@ -5,7 +5,7 @@ $root=$PSScriptRoot
 $profile=[IO.Path]::GetFullPath($ProfileRoot)
 if(-not (Test-Path -LiteralPath $profile -PathType Container)){throw "游戏用户目录尚不存在：$profile"}
 $target=Join-Path $profile 'ImportedData'
-$state=Join-Path $profile 'ModBackups\DFY-CangsunCastlePark-100'
+$state=Join-Path $profile 'ModBackups\DFY-CangsunCastlePark-200'
 $journal=Join-Path $state 'installed.json'
 function Digest([string]$p) {
   if(Test-Path -LiteralPath $p -PathType Leaf){return (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}
@@ -55,7 +55,7 @@ if(Test-Path -LiteralPath $journal){throw '上次安装未回退，请先 Restor
 New-Item -ItemType Directory -Force -Path $state|Out-Null
 if((Get-Item -Force -LiteralPath $state).Attributes -band [IO.FileAttributes]::ReparsePoint){throw '回退目录为链接'}
 # The journal is written before any copy so failures can be restored.
-@{paths=@($missing);version='1.0-candidate'}|ConvertTo-Json -Depth 3|Set-Content -LiteralPath "$journal.tmp" -Encoding UTF8
+@{paths=@($missing);version='2.0-candidate'}|ConvertTo-Json -Depth 3|Set-Content -LiteralPath "$journal.tmp" -Encoding UTF8
 Move-Item -LiteralPath "$journal.tmp" -Destination $journal
 foreach($rel in $missing){
   AssertIdle

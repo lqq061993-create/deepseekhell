@@ -1,0 +1,28 @@
+﻿kind,blender_x0,blender_y0,blender_x1,blender_y1,native_x0,native_z0,native_x1,native_z1
+Small Road,-160,-40,-140,-40,160,40,140,40
+Small Road,-140,-40,-65,-40,140,40,65,40
+Small Road,-65,-40,0,-40,65,40,0,40
+Small Road,0,-40,40,-40,0,40,-40,40
+Small Road,40,-40,72,-40,-40,40,-72,40
+Small Road,72,-40,144,-40,-72,40,-144,40
+Small Road,144,-40,160,-40,-144,40,-160,40
+Small Road,40,-160,40,-144,-40,160,-40,144
+Small Road,40,-144,40,-72,-40,144,-40,72
+Small Road,40,-72,40,-40,-40,72,-40,40
+Small Road,40,-72,72,-72,-40,72,-72,72
+Small Road,72,-72,144,-72,-72,72,-144,72
+Small Road,40,-144,72,-144,-40,144,-72,144
+Small Road,72,-144,144,-144,-72,144,-144,144
+Small Road,72,-40,72,-72,-72,40,-72,72
+Small Road,72,-72,72,-144,-72,72,-72,144
+Small Road,144,-40,144,-72,-144,40,-144,72
+Small Road,144,-72,144,-144,-144,72,-144,144
+Invisible Road Path - 1xOneway,-140,-40,-140,-57,140,40,140,57
+Invisible Road Path - 1xOneway,-140,-57,-140,-139,140,57,140,139
+Invisible Road Path - 1xOneway,-140,-139,-115,-139,140,139,115,139
+Invisible Road Path - 1xOneway,-115,-139,-115,-57,115,139,115,57
+Invisible Road Path - 1xOneway,-115,-57,-90,-57,115,57,90,57
+Invisible Road Path - 1xOneway,-90,-57,-90,-139,90,57,90,139
+Invisible Road Path - 1xOneway,-90,-139,-65,-139,90,139,65,139
+Invisible Road Path - 1xOneway,-65,-139,-65,-57,65,139,65,57
+Invisible Road Path - 1xOneway,-65,-57,-65,-40,65,57,65,40

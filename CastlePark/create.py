@@ -32,7 +32,7 @@ bpy.context.view_layer.update()
 def collection(name):
     c=bpy.data.collections.new(name);sc.collection.children.link(c);return c
 land=collection('11 • 40×40 场地和护城河')
-shops=collection('12 • 中世纪商业步行街')
+shops=collection('12 • 商业区预留（不建实体）')
 parking=collection('13 • 森林停车庭院')
 plaza=collection('14 • 星芒广场 · 星芒常规版')
 ornament=collection('15 • 木石桥栏与园林')
@@ -92,161 +92,231 @@ def rect(n,x,y,dx,dy,m,c=land,z=.03):return box(n,x,y,z-.05,dx,dy,.10,m,c)
 def ring(n,x,y,r,w,z,m,c,nseg=64):
     v=[(x+rr*cos(2*pi*i/nseg),y+rr*sin(2*pi*i/nseg),z) for rr in (r-w/2,r+w/2) for i in range(nseg)]
     return mesh(n,v,[(i,i+nseg,(i+1)%nseg+nseg,(i+1)%nseg) for i in range(nseg)],m,c)
-# Entire footprint: no prop/mesh sticks out of 320 m.
-rect('320m × 320m grass lot',0,0,320,320,grass,z=.0)
-# Moat ring in four bands. Stone weathered banks and planted perimeter.
-for x in [-59,59]:
+# No lot-wide mesh: leave the east commercial area truly empty.
+# Only the north park, west parking and central plaza have custom ground mesh.
+rect('North park lawn only',0,65,320,190,grass,z=.0)
+rect('South civic lawn only',-5,-104,74,112,grass,z=.0)
+# Existing architectural moat, stone bridge and old castle structure retained.
+for x in (-59,59):
     rect('Long moat mirror-water',x,77,18,104,water,z=.075)
-    for q in [-9,9]:box('Moat limestone coping',x+q,77,.28,1.1,106,.5,stone2,land)
-for y in [24,130]:
+    for q in (-9,9):box('Moat limestone coping',x+q,77,.28,1.1,106,.5,stone2,land)
+for y in (24,130):
     rect('Cross moat mirror-water',0,y,102,14,water,z=.075)
     box('Moat coping',0,y+7,.28,103,1.1,.5,stone2,land)
     box('Moat coping',0,y-7,.28,103,1.1,.5,stone2,land)
-# Tiled castle island, promenade.
 rect('Castle island',0,77,100,90,cobble,z=.18)
-rect('Entrance bridge approach',0,-16,14,33,cobble,z=.10)
-rect('Entrance avenue',0,-132,19,56,cobble,z=.08)
-rect('Central civic square',0,-69,80,70,cobble,z=.08)
-ring('Star fountain arcade ring',0,-69,21,1.8,.13,stone2,plaza)
-ring('Star stone inlay',0,-69,24,.8,.13,stone2,plaza)
-# path network, both sides of castle and around gardens.
-for x in [-76,76]:
-    rect('Garden promenade',x,52,9,192,cobble,z=.065)
-    rect('Market connection',x*.5,-69,76,9,cobble,z=.09)
-    rect('Market frontage mall',x,-72,13,68,cobble,z=.08)
-    rect('Rear garden crossing',x*.5,146,76,8,cobble,z=.065)
-rect('Rear garden spine',0,146,158,8,cobble,z=.065)
-# Sunken look fountain courts; native fountains placed at their center.
-for s in (-1,1):
-    x=s*111
-    rect('Formal garden walkable court',x,58,55,93,cobble,z=.04)
-    for y in [26,89]:
-        rect('Garden parterre',x,y,48,24,grass2,z=.08)
-        ring('Circular stone walk',x,y,10,2.3,.13,stone2,ornament)
-        ref('LargeFountain01' if s<0 else 'LargeFountain02',x,y,.06)
-    rect('Garden central promenade',x,58,55,10,cobble,z=.09)
-    rect('Garden connection',s*93,58,34,8,cobble,z=.09)
-    ref('SmallFountain01',x,58,.06)
-    for y in [12,43,73,104,120]:
-        for dx in [-24,24]:
-            ref(['OakTree01','EU_ChestnutTree01','Cypress01','SycamoreMaple01'][int(y)%4],x+dx,y)
-    for y in [20,39,81,100]:
-        for dx in [-15,15]:
-            ref('GardenBench03',x+dx,y,.09,90)
-            ref('LightpolePark01',x+dx+2,y,.09)
-            ref('Flowerbed01',x+dx,y+3,.06)
-    for y in [-7,130]:
-        for dx in [-20,0,20]:ref('Cypress01',x+dx,y)
-# Commercial half-timber houses with facade facing inward, in local XY.
-def market_house(x,y,s,index):
-    # Facade towards central axis at local x=-s*6.5.
-    zbase=.1; fw=x-s*6
-    box('Market ashlar plinth',x,y,zbase+.5,12.5,11.5,1,stone,shops)
-    box('Market plaster two storeys',x,y,4.0,12,11,7.0,ivory,shops)
-    box('Upper overhang',x,y,4.5,12.7,11.5,.36,wood,shops)
-    # Ridge along Y; blue slate pitched roof with fascia
-    a,b=x-7,x+7; u,v=y-6.5,y+6.5
-    mesh('Slate gable',[(a,u,7.4),(b,u,7.4),(x,u,11.1),(a,v,7.4),(b,v,7.4),(x,v,11.1)],[(0,3,5,2),(2,5,4,1),(0,2,1),(3,4,5)],roof,shops)
-    beam('Ridge flashing',(x,u,11.16),(x,v,11.16),.25,roof2,shops)
-    for xx in [a,b]:beam('Eaves',(xx,u,7.4),(xx,v,7.4),.3,wood,shops)
-    # Slate rows across the two roof surfaces, shadow lines.
-    for i in range(1,7):
-        p=i/7
-        for d in [-1,1]:
-            xx=x+d*7*p; zz=11.1-3.7*p
-            beam('Slate row',(xx,u,zz+.04),(xx,v,zz+.04),.095,roof2,shops)
-    for side in [-1,1]:
-        f=x+side*6.03
-        for yy in [y-5.35,y,y+5.35]:
-            box('Half timber post',f,yy,4.05,.2,.23,7.55,wood,shops)
-        for zz in [1.05,4,7.5]:box('Timber sill',f,y,zz,.22,11.15,.23,wood,shops)
-        for yoff in [-2.65,2.65]:
-            yy=y+yoff
-            box('Upper window inset',f+side*.10,yy,5.75,.13,2.0,1.7,wood,shops)
-            box('Lead glass',f+side*.19,yy,5.75,.09,1.68,1.40,glass,shops)
-            box('Window mullion',f+side*.25,yy,5.75,.12,.1,1.4,wood,shops)
-            box('Window muntin',f+side*.25,yy,5.75,.12,1.65,.1,wood,shops)
-        for yy in [y-5.25,y+.12]:beam('Half timber angled brace',(f,yy,4.18),(f,yy+2.3,7.25),.18,wood,shops)
-    # Cross gable with a tall stone chimney, independent silhouette per shop.
-    front=x-s*6.7; gy=y
-    rise=3.7+(.9 if index%2 else 0)
-    # Steep dormer projecting from the primary slate roof, facade faces the promenade.
-    a=(front,gy-3.4,7.25); b=(front,gy+3.4,7.25); c=(front,gy,7.25+rise)
-    d=(x-s*.9,gy-3.4,9.4);e=(x-s*.9,gy+3.4,9.4);f=(x-s*.9,gy,10.8)
-    mesh('Front gable plaster', [a,b,c],[(0,1,2),(2,1,0)],ivory,shops)
-    mesh('Cross-gabled slate roof',[a,b,c,d,e,f],[(0,3,5,2),(2,5,4,1),(2,5,3,0),(1,4,5,2)],roof2 if index%2 else roof,shops)
-    beam('Gable timber edges',a,c,.22,wood,shops);beam('Gable timber edges',c,b,.22,wood,shops)
-    beam('Gable king post',(front,gy,7.3),c,.2,wood,shops)
-    box('Gable lancet window',front-s*.13,gy,8.6,.18,1.2,1.4,glass,shops)
-    box('Masonry chimney',x+s*2.4,y+2.6,10.25,1.15,1.15,4.0,stone,shops)
-    box('Chimney cap',x+s*2.4,y+2.6,12.3,1.5,1.5,.30,stone2,shops)
-    # Large recessed-look shopfront and stone entry framing; render-only decorative retail stall.
-    f=fw-s*.18
-    for yy in [y-3.35,y+3.35]:
-        box('Shop display timber frame',f,yy,2.46,.24,3.75,2.8,wood,shops)
-        box('Lead shop glass',f-s*.145,yy,2.45,.12,3.43,2.46,glass,shops)
-        for dy in [-.78,.78]:box('Display mullion',f-s*.24,yy+dy,2.45,.12,.09,2.46,wood,shops)
-    box('Oak entry',f,y,2.25,.27,1.9,3.1,wood,shops)
-    box('Gold shop sign',f-s*.28,y,4.05,.23,4.5,.76,gold,shops)
-    box('Dark sign inset',f-s*.42,y,4.05,.09,4.1,.48,wood,shops)
-    # Canvas canopy pitched over arcade: alternating dark red/green/tan.
-    aw=(wine,green,ochre)[index%3]; f2=f-s*3.0
-    mesh('Woven market awning',[(f,y-5.3,4.35),(f,y+5.3,4.35),(f2,y+5.3,3.25),(f2,y-5.3,3.25)],[(0,1,2,3),(3,2,1,0)],aw,shops)
-    for yy in [y-5.0,y+5.0]:
-        box('Oak colonnade',f2,yy,1.65,.28,.28,3.25,wood,shops)
-        box('Carved column foot',f2,yy,.25,.55,.55,.4,stone2,shops)
-    rect('Market stone terrace',f-s*2.2,y,5.3,11.8,stone2,shops,z=.11)
-    # Interior commercial cafe furniture and kiosk from base game.
-    ref('TableCommercial01',x-s*14,y,.11)
-    ref('ChairCommercial01',x-s*14,y-1.3,.11,0)
-    ref('ChairCommercial01',x-s*14,y+1.3,.11,180)
-    ref('Parasol01',x-s*14,y,.11)
-    ref('Trashbin01',x-s*13,y-4,.11)
-for s in [-1,1]:
-    # Three adjoining medieval two storey shops each side plus two detached kiosks.
-    for i,y in enumerate([-31,-44,-57,-70]):market_house(s*97,y,s,i)
-    ref('Kiosk01',s*94,-87,.08,90*s)
-    ref('Kiosk03',s*83,-87,.08,90*s)
-    ref('LightpolePark02',s*68,-80,.08)
-# Two parking lots; trees and textured stone separate them from shops and avenue.
+rect('Castle bridge forecourt',0,-8,20,44,cobble,z=.10)
+rect('Pedestrian front access',0,-148,16,24,cobble,z=.10)
+rect('Star plaza',-4,-98,67,75,cobble,z=.08)
+rect('Star plaza north promenade',0,-53,18,15,cobble,z=.08)
+ring('Star compass inlay',0,-98,24,1.4,.14,stone2,plaza)
+ring('Star compass inlay exterior',0,-98,27,.75,.14,stone2,plaza)
+for i in range(16):
+    t=2*pi*i/16
+    box('Compass rose radial inlay',26*cos(t),-98+26*sin(t),.145,2.6,.5,.04,stone2,ornament,t)
+# Real visible small roads: generated by native game prefabs, not exported as visual geometry.
+# All junctions split explicitly; engine local coordinates calculated by native_build.py.
+roads=[]
+def road(kind,*coords):
+    for a,b in zip(coords,coords[1:]):roads.append(dict(kind=kind,a=list(a),b=list(b)))
+# Public two-way boulevard links park gate, parking loop, commercial loop and southern approach.
+road('Small Road',(-160,-40),(-140,-40),(-65,-40),(0,-40),(40,-40),(72,-40),(144,-40),(160,-40))
+road('Small Road',(40,-160),(40,-144),(40,-72),(40,-40))
+road('Small Road',(40,-72),(72,-72),(144,-72))
+road('Small Road',(40,-144),(72,-144),(144,-144))
+road('Small Road',(72,-40),(72,-72),(72,-144))
+road('Small Road',(144,-40),(144,-72),(144,-144))
+# West parking serpent: a single directed chain, entry and egress join public boulevard.
+road('Invisible Road Path - 1xOneway',(-140,-40),(-140,-57),(-140,-139),(-115,-139),(-115,-57),(-90,-57),(-90,-139),(-65,-139),(-65,-57),(-65,-40))
+zoneplots=[
+    dict(name='East commercial large block',x0=80,x1=136,y0=-136,y1=-80,grid_m=8,purpose='商业自定义'),
+    dict(name='Commercial north block',x0=80,x1=136,y0=-64,y1=-48,grid_m=8,purpose='商业自定义'),
+    dict(name='Commercial entrance strip',x0=48,x1=64,y0=-136,y1=-80,grid_m=8,purpose='商业自定义'),
+    dict(name='Commercial southeast edge',x0=80,x1=136,y0=-160,y1=-152,grid_m=8,purpose='商业自定义')
+]
+# West parking: four long aisles, 17 stalls on either side of each = 136 spaces.
 bays=[]
-for s in (-1,1):
-    x=s*112
-    rect('Parking court charcoal stone',x,-124,61,55,dark,parking,z=.07)
-    for u in [-30.2,30.2]:
-        box('Parking low carved coping',x+u,-124,.35,.75,55,.6,stone,parking)
-    box('Parking garden north stone coping',x,-96.5,.35,60,.7,.6,stone2,parking)
-    # car loop (left front enters, right front exits); marked parking rows along two parallel aisles
-    for dx in [-18,18]:
-        rect('Drive aisle cobbled stone',x+dx,-125,7,56,cobble,parking,z=.085)
-        for j in range(12):
-            yy=-145.5+j*3.55
-            # place bays toward outer edges, no driving aisle collisions
-            bx=x+dx+(-5.75 if dx<0 else 5.75)
-            bays.append((bx,yy,90 if dx<0 else -90))
-            rect('Parking bay muted sandstone',bx,yy,5.1,3.25,dark,parking,z=.09)
-            box('Parking stripe',bx,yy-1.73,.12,5.2,.10,.025,line,parking)
-            box('Wheel stop limestone',bx+(-2.15 if dx<0 else 2.15),yy,.20,.30,1.9,.25,stone2,parking)
-            ref('ParkingLotDecal02',bx,yy,.10,90 if dx<0 else -90)
-    rect('Parking turnaround',x,-101.5,42,7,cobble,parking,z=.08)
-    # visually softened central bioswale; car lanes keep 7m clearance
-    rect('Parking island bioswale',x,-126,14,39,grass2,parking,z=.10)
-    for j in range(4):
-        yy=-140+j*9.0
-        ref('Cypress01',x,yy,.10)
-        ref('Flowerbed02',x-3,yy,.10)
-        ref('Flowerbed01',x+3,yy,.10)
-        ref('LightpolePark03',x+5,yy,.10)
-    # Pedestrian access at back of parking, paving to shops; fenced traffic boundary.
-    rect('Parking pedestrian promenade',x,-91,56,7,stone2,parking,z=.09)
-    for off in [-29,29]:
-        ref('LightpolePark02',x+off,-99,.10)
-    for yy in [-151,-93]:
-        for off in [-8,8]:
-            box('Gothic stone bollard',x+off,yy,.62,.55,.55,1.2,stone2,parking)
-    for yy in [-142,-126,-110]:
-        ref('OakTree01',s*147,yy)
-    ref('Pedestrian Access Location',s*72,-159.5,0,180)
+rect('West parking stone court',-102.5,-100,101,91,dark,parking,z=.06)
+rect('North parking pedestrian forecourt',-102.5,-51,101,9,stone2,parking,z=.085)
+for xx in (-140,-65):rect('Parking driveway connection',xx,-52.5,7,11,cobble,parking,z=.12)
+rect('Parking outer walk',-49,-102,5,92,cobble,parking,z=.08)
+for xx in (-153,-52):
+    box('Parking boundary limestone curb',xx,-102,.35,.6,87,.6,stone2,parking)
+for xx in (-140,-115,-90,-65):
+    rect('Parking aisle cobbled asphalt',xx,-98,7,84,cobble,parking,z=.08)
+    for s in (-1,1):
+        for j in range(17):
+            yy=-129.8+j*3.7; bx=xx+s*5.85
+            bays.append((bx,yy,90 if s<0 else -90))
+            rect('Parking bay stone surface',bx,yy,5.1,3.5,dark,parking,z=.093)
+            box('Parking stripe',bx,yy-1.83,.12,5.15,.1,.025,line,parking)
+            box('Wheel stop limestone',bx+s*2.18,yy,.20,.30,2,.24,stone2,parking)
+            ref('ParkingLotDecal02',bx,yy,.10,90 if s<0 else -90)
+for a,b,y in [(-140,-115,-139),(-115,-90,-57),(-90,-65,-139)]:
+    rect('Parking turnaround',(a+b)/2,y,b-a+7,8,cobble,parking,z=.08)
+# Three planted stormwater islands, native trees and flowerbeds. No mock shrub in export.
+for xx in (-127.5,-102.5,-77.5):
+    rect('Planted bioswale island',xx,-98,6.4,68,grass2,parking,z=.10)
+    for i,yy in enumerate(range(-126,-64,10)):
+        ref('Cypress01' if i%2 else 'OakTree01',xx,yy,.10)
+        ref('Flowerbed02' if i%2 else 'Flowerbed01',xx,yy+3.8,.10)
+        if i%2==0:ref('LightpolePark03',xx+1.8,yy-3,.10)
+    for yy in (-132,-61):ref('GardenBench02',xx,yy,.12,90)
+for yy in range(-142,-59,11):
+    ref('EU_ChestnutTree01',-155,yy)
+    ref('GreenBushCity01',-155,yy+4)
+for xx in range(-148,-56,10):
+    ref('LightpolePark02',xx,-51,.10)
+    ref('Flowerbed01',xx,-47,.08)
+# Public park promenades: different west and east characters.
+rect('West woodland promenade',-78,60,8,177,cobble,z=.08)
+rect('East formal promenade',78,60,8,177,cobble,z=.08)
+rect('Rear promenade',0,146,160,8,cobble,z=.08)
+rect('Forecourt cross path',0,-15,156,9,cobble,z=.10)
+# Western woodland all native trees, open curved walking spaces and native cafe terrace.
+rect('Woodland garden main path',-118,57,8,166,cobble,z=.08)
+for y in (-12,37,91,133):
+    rect('Woodland cross path',-113,y,71,6,cobble,z=.08)
+for x,y,r in [(-106,13,12),(-132,63,15),(-101,111,12)]:
+    ring('Woodland promenade circle',x,y,r,3,.12,stone2,ornament)
+    # Native fountain water and elements rather than new sculpted decoration.
+    ref('SmallFountain01',x,y,.06)
+    for i in range(10):
+        t=i*2*pi/10
+        if i%3!=0:ref('FlowerBushCity02' if i%2 else 'GreenBushCity01',x+(r-3)*cos(t),y+(r-3)*sin(t))
+    for d in (-1,1):
+        ref('GardenBench03',x+d*(r-3),y,.07,90)
+        ref('LightpolePark01',x+d*(r+1),y,.07)
+# strategically placed shaded cafe/rest terrace; native Kiosk and furniture only.
+rect('West park cafe terrace',-104,-10,41,19,stone2,z=.1)
+ref('Kiosk03',-117,-10,.11,90)
+ref('Kiosk01',-91,-10,.11,-90)
+def cafe(x,y):
+    ref('TableCommercial01',x,y,.10)
+    ref('ChairCommercial01',x-1.35,y,.10,90)
+    ref('ChairCommercial01',x+1.35,y,.10,-90)
+    ref('Parasol01',x,y,.10)
+for xx in (-111,-104,-97):
+    for yy in (-15,-6):cafe(xx,yy)
+for y in (47,75,103,127):
+    for x in (-145,-135,-94):
+        ref('OakTree01' if (x+y)%2 else 'EU_ChestnutTree01',x,y)
+        ref('FlowerBushCity01',x+2.2,y+2.2)
+for i,y in enumerate(range(-23,146,12)):
+    ref(('EU_ChestnutTree01','OakTree01','SycamoreMaple01')[i%3],-154,y)
+    ref('GreenBushCity01',-148,y+2)
+for y in range(0,137,11):
+    ref('Cypress01',-87,y)
+    if y%2==0:ref('Flowerbed02',-87,y+3)
+# East French/medieval formal garden: asymmetrical long axes and many native props.
+rect('East garden court',115,41,58,90,cobble,z=.055)
+rect('East long garden axis',115,86,9,142,cobble,z=.09)
+rect('East garden connecting walkway',98,58,40,7,cobble,z=.09)
+for x,y in ((102,16),(128,16),(102,67),(128,67)):
+    rect('Formal grass parterre',x,y,21,26,grass2,z=.08)
+    ring('Parterre gravel ring',x,y,8,1.5,.13,stone2,ornament)
+    ref('LargeFountain02' if x>115 else 'SmallFountain02',x,y,.06)
+    for k,t in enumerate(np.linspace(0,2*pi,12,endpoint=False)):
+        ref(('FlowerBushCity01','GreenBushCity01','FlowerBushCity03')[k%3],x+9*cos(t),y+10*sin(t))
+    for xx in (x-9,x+9):
+        ref('GardenBench02',xx,y,.09,90)
+        ref('LightpolePark02',xx,y+4,.09)
+rect('East rest lawn',124,116,44,34,grass2,z=.075)
+for x in (116,129,136):
+    for y in (105,120):
+        ref('DeckChair01',x,y,.09,0)
+        ref('DeckChair01',x+1.65,y,.09,12)
+        ref('Parasol01',x+.8,y+2.2,.09)
+for x,y in [(100,93),(109,93),(100,108),(109,108)]:cafe(x,y)
+ref('Kiosk01',101,121,.10,180)
+for y in range(-23,146,11):
+    ref('Cypress01' if y%2 else 'EU_ChestnutTree01',153,y)
+    ref('GreenBushCity01',147,y+2)
+for y in range(-10,141,15):
+    ref('SycamoreMaple01',85,y)
+for x in range(-137,140,10):
+    ref('OakTree01' if x%3 else 'Cypress01',x,155)
+    if x%2:ref('FlowerBushCity02',x,140)
+# Extra native perennial borders outside the castle moat and under the tree allees.
+for side in (-1,1):
+    for y in range(36,124,6):
+        ref('FlowerBushCity03' if y%2 else 'GreenBushCity01',side*70.5,y)
+    for y in range(41,121,16):
+        ref('GardenBench02',side*71.8,y,.09,90)
+        ref('Flowerbed01',side*86.2,y+3,.08)
+    for x in range(12,66,8):
+        ref('FlowerBushCity01',side*x,138.5,.05)
+    for y in (7,13):
+        for x in range(31,66,8):
+            ref('Flowerbed01' if (x+y)%2 else 'Flowerbed02',side*x,y)
+for y in (-21,32,83,123):
+    ref('EU_ChestnutTree01',-139,y)
+    ref('FlowerBushCity02',-137,y+3)
+for x,y in [(127,97),(137,96),(137,132),(116,132)]:
+    ref('OakTree01',x,y)
+    ref('FlowerBushCity02',x+2,y)
+# Plaza landscaping – dense enough to frame the statue but preserve the castle sightline.
+for yy in (-139,-123,-75,-60):
+    for xx in (-34,27):
+        ref('CherryBlossom01',xx,yy,.05)
+        ref('Flowerbed01' if xx<0 else 'Flowerbed02',xx,yy+3,.06)
+        ref('GardenBench03',xx*.85,yy,.09,90)
+        ref('LightpolePark01',xx*.83,yy-3,.09)
+for s0 in (-1,1):
+    for i in range(9):
+        t=(-.67+i*.167)*pi
+        ref('FlowerBushCity02' if i%2 else 'GreenBushCity01',s0*31*cos(t),-98+29*sin(t))
+for x,y in [(-21,-127),(-29,-108),(24,-126),(27,-78)]:
+    ref('GardenBench02',x,y,.10,90)
+    ref('Trashbin02',x+1.8,y,.1)
+# Entry gate and north forecourt, low stone piers distinguish civic avenue.
+for x in (-11,11):
+    box('Main entry dressed limestone pier',x,-153,3,2.2,2.2,6,stone,ornament)
+    box('Entry carved cap',x,-153,6.1,2.85,2.85,.5,stone2,ornament)
+    cyl('Entry finial',x,-153,6.65,.7,.7,gold,ornament,8,.1)
+for x in (-24,24):
+    ref('LargeFountain01',x,-4,.1)
+    for y in (-24,5,14):
+        ref('Flowerbed02',x,y,.08)
+        ref('LightpolePark02',x+3,y,.08)
+    ref('GardenBench01',x,-5,.1,90)
+# Pedestrian lanes: all public routes connect to frontage; a marked crossing is intended at x=0.
+ped=[]
+def path(*pts):
+    for a,b in zip(pts,pts[1:]):ped.append([list(a),list(b)])
+path((0,-160),(0,-138),(0,-129))
+for s0 in (-1,1):
+    path((0,-129),(s0*23,-125),(s0*29,-98),(s0*23,-72),(0,-68))
+path((0,-68),(0,-53),(0,-40),(0,-28),(0,-15),(0,6),(0,29),(0,39))
+path((0,-15),(-78,-15),(-78,37),(-78,58),(-78,91),(-78,133),(-78,146),(0,146))
+path((0,-15),(78,-15),(78,41),(78,58),(78,91),(78,133),(78,146),(0,146))
+path((-78,-15),(-118,-15),(-118,13),(-118,37),(-118,63),(-118,91),(-118,111),(-118,133),(-78,133))
+path((-118,13),(-109,13));path((-118,63),(-128,63));path((-118,111),(-105,111))
+path((-118,-15),(-104,-15),(-104,-10),(-97,-10))
+path((78,58),(98,58),(115,58),(115,41),(115,16))
+path((115,58),(115,91),(115,112),(124,112),(124,126))
+path((115,91),(101,91),(101,121))
+# Parking walking aisle joins public plaza; both ends are explicit.
+path((-29,-98),(-49,-98),(-49,-51),(-60,-51),(-85,-51),(-110,-51),(-135,-51),(-150,-51))
+path((-49,-51),(-49,-40),(-49,-28),(-78,-15))
+for x in (-127.5,-102.5,-77.5):
+    # Native walking links enter planted central islands from the parking north promenade; no vehicle lanes used as walks.
+    # Add junctions via existing nodes using an approach parallel to north curb.
+    path((-110,-51),(x+2.3,-50),(x+2.3,-61),(x+2.3,-98),(x+2.3,-132))
+    rect('Parking island pedestrian strip',x+2.35,-96.5,1.6,71,cobble,parking,z=.13)
+for x,y in [(0,-159.5),(0,-27),(-49,-51)]:
+    ref('Pedestrian Access Location',x,y,0,180 if y<-100 else 0)
+for x,y in [(0,-129),(-104,-10),(115,112),(-110,-51),(0,6)]:ref('Pedestrian Spawn Location',x,y,.08)
+areas=[
+    dict(name='Walking Area',x0=-8,x1=8,y0=-160,y1=-138),
+    dict(name='Walking Area',x0=-9,x1=9,y0=-60,y1=-48),
+    dict(name='Walking Area',x0=-150,x1=-52,y0=-55,y1=-47),
+    dict(name='Hangaround Area',x0=-33,x1=-24,y0=-113,y1=-88),
+    dict(name='Hangaround Area',x0=24,x1=31,y0=-113,y1=-86),
+    dict(name='Hangaround Area',x0=-115,x1=-94,y0=-19,y1=-2),
+    dict(name='Hangaround Area',x0=113,x1=140,y0=101,y1=127),
+    dict(name='Hangaround Area',x0=110,x1=120,y0=36,y1=57)
+]
 # Plaza statue: actual StarlightMuse (regular) from four-character-assets-r3.
 # Import original FBX geometry and original atlas, not a reconstructed character.
 art=P/'SourceAsset'/'StarlightMuse'
@@ -258,8 +328,8 @@ bpy.context.view_layer.update()
 coords=[o.matrix_world@Vector(v) for o in stat for v in o.bound_box]
 mn=Vector([min(v[i] for v in coords) for i in range(3)])
 mx=Vector([max(v[i] for v in coords) for i in range(3)])
-s=21.0/(mx.z-mn.z)
-Tstar=Matrix.Translation((0,-69,3.04)) @ Matrix.Scale(s,4) @ Matrix.Translation((-(mn.x+mx.x)/2,-(mn.y+mx.y)/2,-mn.z))
+s=31.0/(mx.z-mn.z)
+Tstar=Matrix.Translation((0,-98,3.45)) @ Matrix.Scale(s,4) @ Matrix.Translation((-(mn.x+mx.x)/2,-(mn.y+mx.y)/2,-mn.z))
 gm=bpy.data.materials.new('Original StarlightMuse | repo atlas');gm.use_nodes=True
 gn=gm.node_tree.nodes.new('ShaderNodeTexImage');gn.image=bpy.data.images.load(str(art/'StarlightMuse_BaseColor.png'),check_existing=True)
 bs=next(n for n in gm.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
@@ -270,145 +340,105 @@ for o in stat:
     o.data.materials.clear();o.data.materials.append(gm)
     for q in o.data.polygons:q.material_index=0
     o['starlight_original']=True;o['source']='e5f6ccef7a3bdc296dd1dd3ff6fd74fca72e0be6 Art/StarlightMuse/StarlightMuse.fbx'
-for r,z,h,m in [(8.9,.45,.8,stone),(7.9,1.0,.4,stone2),(6.4,1.85,1.3,stone),(6.5,2.65,.35,stone2),(4.9,2.91,.18,gold)]:cyl('Octagonal star monument podium',0,-69,z,r,h,m,plaza,8)
-# Ten-point star-shaped radiant bronze halo behind the mascot, upright in XZ.
-def star_halo():
-    n=16; back=-60.0; centerz=15.2
-    for d in range(n):
-        a=2*pi*d/n
-        inner=5.1; outer=10.3 if d%2==0 else 6.8
-        a0=a-.105;a1=a+.105
-        pts=[(inner*cos(a0),back,centerz+inner*sin(a0)),(outer*cos(a),back,centerz+outer*sin(a)),(inner*cos(a1),back,centerz+inner*sin(a1))]
-        vv=[(x,y+dy,z) for dy in [-.33,.33] for x,y,z in pts]
-        mesh('Gilded star radiant ray',vv,[(0,1,2),(3,5,4),(0,3,4,1),(1,4,5,2),(2,5,3,0)],gold,plaza)
-    for i in range(48):
-        a=2*pi*i/48;b=2*pi*(i+1)/48
-        beam('Bronze astrolabe ring',(5.05*cos(a),back,centerz+5.05*sin(a)),(5.05*cos(b),back,centerz+5.05*sin(b)),.55,gold,plaza)
-    for xx in [-3.9,3.9]:
-        beam('Star bronze pedestal support',(xx,-60.0,.35),(xx,-60.0,12.1),.65,gold,plaza)
-        box('Star support carved stone footing',xx,-60.0,.26,1.5,1.5,.50,stone2,plaza)
-star_halo()
-# Front gates and planted edges
-# Rich planting beds, clipped hedges, ornamental inlays on the central spine.
-for s in (-1,1):
-    # Two front rose gardens, flanking the bridge without obscuring the castle.
-    gx=s*45;gy=-16
-    rect('Rose court gravel',gx,gy,38,40,cobble,z=.07)
-    ring('Rose court stone ring',gx,gy,15,2.1,.12,stone2,ornament)
-    cyl('Rose garden center rim',gx,gy,.25,5.2,.4,stone2,ornament,48)
-    cyl('Rose garden shallow water',gx,gy,.48,4.7,.08,water2,ornament,48)
-    for a in range(12):
-        t=2*pi*a/12
-        ref('FlowerBushCity02' if a%2 else 'GreenBushCity01',gx+10.6*cos(t),gy+10.6*sin(t),.10)
-    for xx in [-16,16]:
-        for yy in [-17,17]:
-            ref('Cypress01',gx+xx,gy+yy,.05)
-            ref('GardenBench02',gx+xx*.75,gy+yy*.70,.09,90)
-    # Shrub screen and avenue of street trees, distributed as native game assets.
-    for yy in range(-82,143,13):
-        for xx in [s*153]:
-            ref('EU_ChestnutTree01' if yy%2 else 'OakTree01',xx,yy)
-    for yy in [-55,-40,-24,8,51,83,119,136]:
-        ref('Cypress01',s*83,yy)
-    for y in (13,44,72,105):
-        for x in (s*94,s*128):
-            ref('FlowerBushCity01',x,y,.07)
-    for y in range(10,123,8):
-        ref('GreenBushCity01',s*141,y)
-    for x in range(20,66,8):
-        ref('GreenBushCity01',s*x,136)
-    for j in range(7):
-        yy=-148+j*10
-        if yy<-104:
-            ref('Cypress01',s*28,yy)
-        if j%2==0:ref('Flowerbed02',s*28,yy,.05)
-    # Contrasting herringbone bands in the market promenade and parking pedestrian strip.
-    for yy in range(-84,-19,4):
-        for xx in [-3,3]:
-            box('Market terrace granite inlay',s*76+xx,yy,.100,2.3,.16,.018,stone2,ornament)
-    for xx in range(90,137,6):
-        box('Parking promenade stone inlay',s*xx,-91,.12,.22,6.5,.025,cobble,ornament)
+
+# Enlarged original StarlightMuse, 31m above 3.45m stone plinth, star radiance grounded.
+for r,z,h,m in [(12.2,.45,.8,stone),(11,1.01,.4,stone2),(9.1,2.05,1.65,stone),(9.3,3.0,.35,stone2),(7.3,3.30,.28,gold)]:
+    cyl('Octagonal star monument podium',0,-98,z,r,h,m,plaza,8)
 for i in range(16):
-    t=i*2*pi/16
-    x,y=26*cos(t),-69+26*sin(t)
-    if abs(cos(t))>.2:box('Compass rose stone medallion',x,y,.14,2.5,.7,.028,stone2,ornament,t)
-for s in [-1,1]:
-    for y in [-152,-115,-92,-22,-1,19,113,141]:
-        for x in [s*37,s*151]:
-            if abs(x)>145 or y<0:ref('OakTree01' if y%3 else 'Cypress01',x,y)
-    for y in [-124,-100,-83,-56,-28]:
-        ref('LightpolePark01',s*13,y,.08)
-    for y in [-148,-129]:
-        ref('GardenBench03',s*19,y,.08,90)
-    for x in [s*16,s*29]:
-        ref('Flowerbed02',x,-112,.08)
-for x in [-12,12]:
-    box('Main entry dressed stone pier',x,-153,3.2,2.2,2.2,6.4,stone,ornament)
-    box('Main gate cap',x,-153,6.5,2.85,2.85,.5,stone2,ornament)
-    cyl('Entry finial',x,-153,7.05,.7,.7,gold,ornament,8,0.1)
-# Native-only landscape props, Blender render stand-ins for the silhouette.
-leaf=[material('Preview | tree %s'%i,cl) for i,cl in enumerate(['55713b','799247','375933','8a9a53'])]
-for i,p in enumerate(nativeprops):
-    n,x,y,z=p['name'],p['x'],p['y'],p['z']
-    if 'Tree' in n or n in ('Cypress01','EU_ChestnutTree01'):
-        h=8 if n=='Cypress01' else 10
-        cyl('Preview tree trunk',x,y,z+h*.23,.25,h*.46,wood,preview,8)
-        if n=='Cypress01':cyl('Preview cypress',x,y,z+h*.57,1.65,h*.86,leaf[i%4],preview,12,.18)
+    a=2*pi*i/16;ri=7.7;ro=14.4 if i%2==0 else 10
+    points=[(ri*cos(a-.095),-85,19.4+ri*sin(a-.095)),(ro*cos(a),-85,19.4+ro*sin(a)),(ri*cos(a+.095),-85,19.4+ri*sin(a+.095))]
+    vs=[(x,y+dy,z) for dy in (-.43,.43) for x,y,z in points]
+    mesh('Gilded constellation ray',vs,[(0,1,2),(3,5,4),(0,3,4,1),(1,4,5,2),(2,5,3,0)],gold,plaza)
+for i in range(64):
+    a,b=2*pi*i/64,2*pi*(i+1)/64
+    beam('Constellation bronze ring',(7.7*cos(a),-85,19.4+7.7*sin(a)),(7.7*cos(b),-85,19.4+7.7*sin(b)),.65,gold,plaza)
+for xx in (-5.9,5.9):
+    beam('Bronze ring grounded support',(xx,-85,.45),(xx,-85,14.6),.85,gold,plaza)
+    box('Ring limestone plinth',xx,-85,.38,2.3,2.3,.7,stone2,plaza)
+# Preview-only native roads, planning grid and game object stand-ins. Never exported.
+rect('Preview only: full terrain backdrop, excluded from exported model',0,0,320,320,grass,preview,z=-.15)
+rect('Preview only: bare ground under east reserved land',102,-104,116,112,grass,preview,z=-.022)
+rect('Preview only: remainder of lot beneath roads',0,-40,320,16,grass,preview,z=-.02)
+for e in roads:
+    if e['kind']!='Small Road':continue
+    a,b=e['a'],e['b'];cx=(a[0]+b[0])/2;cy=(a[1]+b[1])/2;dx=abs(a[0]-b[0]);dy=abs(a[1]-b[1])
+    rect('Preview native public road',cx,cy,dx if dx else 13,dy if dy else 13,dark,preview,z=.092)
+    # Visual only center marks, not duplicated in native export.
+    if dx:
+        for x in np.arange(min(a[0],b[0])+5,max(a[0],b[0])-2,9):
+            box('Preview road lane stripe',x,cy,.115,3,.14,.025,line,preview)
+    else:
+        for y in np.arange(min(a[1],b[1])+5,max(a[1],b[1])-2,9):
+            box('Preview road lane stripe',cx,y,.115,.14,3,.025,line,preview)
+    for q in (-1,1):
+        if dx:rect('Preview road sidewalk',cx,cy+q*7,dx,1.3,stone2,preview,z=.11)
+        else:rect('Preview road sidewalk',cx+q*7,cy,1.3,dy,stone2,preview,z=.11)
+for pz in zoneplots:
+    # Pale green grid is a planning overlay in the Blender-only preview.
+    for xx in range(pz['x0'],pz['x1']+1,8):
+        box('Preview zoning guide',xx,(pz['y0']+pz['y1'])/2,.035,.12,pz['y1']-pz['y0'],.015,line,preview)
+    for yy in range(pz['y0'],pz['y1']+1,8):
+        box('Preview zoning guide',(pz['x0']+pz['x1'])/2,yy,.035,pz['x1']-pz['x0'],.12,.015,line,preview)
+# Pedestrian crosswalk preview marks at park approach, native pedestrian links separately serialized.
+for i in range(7):
+    box('Preview public zebra crossing',-5+i*1.65,-40,.14,.85,10,.025,line,preview)
+# Native prop preview using efficient low-detail data, rather than authored final flora.
+leaf=[material('Preview | tree %s'%i,cl) for i,cl in enumerate(['55713b','799247','375933','8a9a53','a38f56','c3a3a6'])]
+def ellipsoid(n,x,y,z,rx,ry,rz,m):
+    verts=[];faces=[];N=9;L=5
+    for j in range(L+1):
+        t=pi*j/L
+        for k in range(N):
+            a=2*pi*k/N
+            verts.append((x+rx*cos(a)*sin(t),y+ry*sin(a)*sin(t),z+rz*cos(t)))
+    for j in range(L):
+        for k in range(N):faces.append((j*N+k,j*N+(k+1)%N,(j+1)*N+(k+1)%N,(j+1)*N+k))
+    return mesh(n,verts,faces,m,preview)
+for i,p0 in enumerate(nativeprops):
+    n,x,y,z=p0['name'],p0['x'],p0['y'],p0['z']
+    if 'Tree' in n or n in ('Cypress01','EU_ChestnutTree01','CherryBlossom01'):
+        h=8.5 if n=='Cypress01' else 10.5
+        cyl('Preview native tree trunk',x,y,z+h*.23,.24,h*.46,wood,preview,8)
+        if n=='Cypress01':cyl('Preview native cypress',x,y,z+h*.57,1.65,h*.86,leaf[i%4],preview,12,.18)
         else:
             for j in range(4):
                 a=2*pi*j/4
-                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=2.7,location=(x+1.35*cos(a),y+1.35*sin(a),z+h*.68+(j%2)*1.25))
-                t=bpy.context.object;t.scale=(1,1,1.25);link(t,preview);t.data.materials.append(leaf[(i+j)%4])
+                ellipsoid('Preview native tree crown',x+1.35*cos(a),y+1.35*sin(a),z+h*.68+(j%2)*1.25,2.8,2.7,3.3,leaf[5 if n=='CherryBlossom01' else (i+j)%5])
     elif 'Bush' in n:
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1.05,location=(x,y,z+.65))
-        t=bpy.context.object;t.scale=(1.35,1.05,.75);link(t,preview);t.data.materials.append(leaf[i%4])
+        ellipsoid('Preview native bush',x,y,z+.65,1.25,1,.75,leaf[i%5])
         if 'Flower' in n:
             for j in range(4):
                 a=2*pi*j/4
-                cyl('Preview flowering shrub',x+.58*cos(a),y+.58*sin(a),z+1.15,.19,.18,wine,preview,8)
+                cyl('Preview native flowering shrub',x+.58*cos(a),y+.58*sin(a),z+1.15,.19,.18,wine,preview,8)
     elif 'Fountain' in n:
-        rr=4.5 if 'Large' in n else 2.1
-        cyl('Preview fountain basin',x,y,z+.25,rr,.45,stone2,preview,32)
-        cyl('Preview fountain water',x,y,z+.52,rr-.45,.10,water2,preview,32)
-        cyl('Preview fountain centerpiece',x,y,z+1.5,.6,2.2,stone2,preview,16,.25)
+        r=4.3 if 'Large' in n else 2.1
+        cyl('Preview native fountain basin',x,y,z+.25,r,.45,stone2,preview,32)
+        cyl('Preview native fountain water',x,y,z+.52,r-.4,.10,water2,preview,32)
+        cyl('Preview native fountain centerpiece',x,y,z+1.5,.6,2.2,stone2,preview,16,.25)
     elif 'Lightpole' in n:
-        cyl('Preview park lamp',x,y,z+2.3,.12,4.6,wood,preview,8)
-        box('Preview amber lantern',x,y,z+4.6,.6,.6,.75,lamp,preview)
+        cyl('Preview native lamp',x,y,z+2.35,.12,4.7,wood,preview,8)
+        box('Preview native amber lantern',x,y,z+4.7,.6,.6,.75,lamp,preview)
     elif 'Flowerbed' in n:
-        box('Preview flowering planter',x,y,z+.23,2.1,1.4,.45,stone,preview)
-        for j in range(3):
-            cyl('Preview blooms',x+(j-1)*.62,y,z+.52,.3,.22,wine,preview,10)
+        box('Preview native flowerbed',x,y,z+.23,2.1,1.4,.45,stone,preview)
+        for j in range(3):cyl('Preview native blooms',x+(j-1)*.62,y,z+.52,.3,.22,wine,preview,10)
     elif 'TableCommercial' in n:
-        cyl('Preview cafe table',x,y,z+.75,.75,.08,wood,preview,12)
-        cyl('Preview cafe stand',x,y,z+.38,.08,.72,wood,preview,8)
+        cyl('Preview native cafe table',x,y,z+.75,.75,.08,wood,preview,12)
+        cyl('Preview native cafe stand',x,y,z+.38,.08,.72,wood,preview,8)
+    elif 'ChairCommercial' in n:
+        box('Preview native bistro chair',x,y,z+.5,.55,.5,.1,wood,preview)
     elif 'Parasol' in n:
-        cyl('Preview cafe sunshade',x,y,z+2.8,1.9,.45,ochre,preview,12,.15)
+        cyl('Preview native parasol',x,y,z+2.8,1.9,.45,ochre,preview,12,.15)
     elif 'Kiosk' in n:
-        box('Preview game kiosk',x,y,z+1.5,3.5,2.5,3,wood,preview)
-        box('Preview kiosk canopy',x,y,z+3.1,4,3,.28,wine,preview)
-# Native layout data in Blender coordinates; engine mapping (-X,Z,-Y).
-ped=[]
-def path(*p):
-    for a,b in zip(p,p[1:]):ped.append([a,b])
-path((0,-160),(0,-108),(0,-96),(0,-93))
-for s in [-1,1]:
-    path((0,-93),(s*24,-93),(s*27,-69),(s*24,-45),(0,-45),(0,-32),(0,6),(0,29),(0,39))
-    path((s*27,-69),(s*60,-69),(s*76,-69),(s*76,-42),(s*76,-7),(s*76,58),(s*76,104),(s*76,146),(0,146))
-    path((s*76,-7),(s*64,-7),(s*45,-7))
-    path((s*76,58),(s*93,58),(s*111,58),(s*138,58))
-    path((s*76,-69),(s*76,-91),(s*112,-91),(s*140,-91))
-    path((s*76,-91),(s*72,-112),(s*72,-160))
-    path((s*76,-42),(s*82,-42),(s*82,-31))
-    path((s*82,-42),(s*82,-57),(s*82,-70),(s*82,-87),(s*76,-91))
-    ref('Pedestrian Spawn Location',s*27,-69,.08)
-ref('Pedestrian Access Location',0,-159.5,0,180)
-ref('Pedestrian Spawn Location',0,-108,.08)
-roads=[]
-for s in [-1,1]:
-    x=s*112
-    q=[(x-18,-160),(x-18,-102),(x+18,-102),(x+18,-160)]
-    roads+=list(zip(q,q[1:]))
-layout=dict(lot=[40,40],size_m=[320,320],native_objects=nativeprops,pedestrian_edges=ped,vehicle_edges=roads,parking_bays=bays,shops=8)
+        box('Preview native kiosk',x,y,z+1.5,3.4,2.5,3,wood,preview)
+        box('Preview native kiosk canopy',x,y,z+3.1,4,3,.28,wine,preview)
+    elif 'DeckChair' in n:
+        box('Preview native deckchair',x,y,z+.52,.85,2,.17,stone2,preview)
+        box('Preview native deckchair back',x,y+.75,z+.85,.85,.2,.7,wood,preview)
+    elif 'GardenBench' in n:
+        box('Preview native garden bench',x,y,z+.5,1.8,.6,.15,wood,preview)
+        box('Preview native garden bench back',x,y+.24,z+.85,1.8,.13,.55,wood,preview)
+# Preserve provenance and make layout machine-readable.
+layout=dict(version='2.0-asymmetric',lot=[40,40],size_m=[320,320],native_objects=nativeprops,pedestrian_edges=ped,vehicle_edges=roads,parking_bays=bays,commercial_plots=zoneplots,native_areas=areas,shops=0,statue_height_m=31)
 (DOC/'layout.json').write_text(json.dumps(layout,ensure_ascii=False,indent=2),encoding='utf8')
 # Camera/lighting
 def camera(name,loc,target,ortho):
@@ -418,13 +448,16 @@ def light_obj():
 light_obj()
 sc.world=bpy.data.worlds.new('Warm daylight');sc.world.use_nodes=True
 next(n for n in sc.world.node_tree.nodes if n.type=='BACKGROUND').inputs['Color'].default_value=(.37,.48,.66,1);next(n for n in sc.world.node_tree.nodes if n.type=='BACKGROUND').inputs['Strength'].default_value=.7
-cams=[camera('Overview', (313,-395,345),(0,0,15),475),camera('Entrance', (150,-255,115),(0,-12,13),263),camera('Market', (29,-120,52),(91,-54,6),100),camera('Starlight', (40,-124,37),(0,-69,11),48),camera('Parking', (47,-195,65),(112,-121,4),100),camera('Plan',(0,0,510),(0,0,0),335)]
+cams=[camera('Overview',(290,-390,360),(0,-2,14),475),camera('Entrance',(140,-259,145),(0,0,17),300),camera('Market',(210,-210,140),(105,-101,0),135),camera('Starlight',(52,-170,49),(0,-98,16),65),camera('Parking',(-190,-226,144),(-102,-97,0),160),camera('Garden',(-220,42,93),(-111,48,7),145),camera('Plan',(0,0,510),(0,0,0),405)]
 sc.camera=cams[0]
 sc.render.engine='BLENDER_EEVEE';sc.render.resolution_x=1500;sc.render.resolution_y=1250;sc.render.resolution_percentage=75
 sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGB'
 sc.view_settings.view_transform='AgX'
 bpy.context.view_layer.update()
-bpy.ops.file.pack_all();bpy.context.preferences.filepaths.save_version=0
+bpy.ops.file.pack_all()
+for im in bpy.data.images:
+    if im.packed_file and 'StarlightMuse_BaseColor.png' in im.filepath:im.filepath='//../SourceAsset/StarlightMuse/StarlightMuse_BaseColor.png'
+bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(MODEL/'CangsunCastlePark.blend'))
 for cam in cams:
     sc.camera=cam

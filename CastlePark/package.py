@@ -6,7 +6,7 @@ m=json.loads((P/'manifest.json').read_text(encoding='utf8'))
 assert len(m)==34
 for r in m:
     f=N/r['path'];assert f.is_file() and f.stat().st_size==r['bytes'] and hashlib.sha256(f.read_bytes()).hexdigest()==r['sha256']
-files=[P/'Install-Cangsun.ps1',P/'manifest.json',P/'README.md']+[P/x for x in ['0-CheckOnly.cmd','1-Install.cmd','2-Status.cmd','3-Restore.cmd']]+[f for f in N.rglob('*') if f.is_file()]
+files=[P/'Install-Cangsun.ps1',P/'manifest.json',P/'README.md']+[P/x for x in ['0-CheckOnly.cmd','1-Install.cmd','2-Status.cmd','3-Restore.cmd']]+[f for f in N.rglob('*') if f.is_file()]+[f for f in (P/'Docs').iterdir() if f.is_file() and f.name!='InstallerQA.txt']
 D=P/'Package';D.mkdir(exist_ok=True)
 Z=D/'CangsunCastlePark-Windows.zip'
 with zipfile.ZipFile(Z,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as z:

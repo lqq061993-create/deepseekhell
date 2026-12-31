@@ -1,6 +1,6 @@
 {
   "0": {
-    "triangles": 333835,
+    "triangles": 328439,
     "bounds_min": [
       -160.0,
       -160.0,
@@ -12,13 +12,14 @@
       70.97113800048828
     ],
     "materials": 1,
+    "commercial_reserve_clear": true,
     "uv_range": [
       0.00341796875,
       0.9931250214576721
     ]
   },
   "1": {
-    "triangles": 94485,
+    "triangles": 89089,
     "bounds_min": [
       -160.0,
       -160.0,
@@ -30,13 +31,14 @@
       70.97113800048828
     ],
     "materials": 1,
+    "commercial_reserve_clear": true,
     "uv_range": [
       0.003185233101248741,
       0.9931250214576721
     ]
   },
   "2": {
-    "triangles": 45458,
+    "triangles": 40638,
     "bounds_min": [
       -160.0,
       -160.0,
@@ -48,13 +50,14 @@
       70.97113800048828
     ],
     "materials": 1,
+    "commercial_reserve_clear": true,
     "uv_range": [
       0.0033852984197437763,
       0.9931250214576721
     ]
   },
   "glb": {
-    "triangles": 94485,
+    "triangles": 89089,
     "bounds_min": [
       -160.0,
       -160.0,
@@ -66,6 +69,7 @@
       70.97112274169922
     ],
     "materials": 1,
+    "commercial_reserve_clear": true,
     "uv_range": [
       0.003185233101248741,
       0.9931250214576721
