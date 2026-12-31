@@ -1,0 +1,4 @@
+@echo off
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Install-Cangsun.ps1" -Action Check
+if errorlevel 1 echo FAILED
+pause

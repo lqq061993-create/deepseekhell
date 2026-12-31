@@ -1,0 +1,103 @@
+{
+  "status": "offline_native_candidate",
+  "game_validation": false,
+  "lot": [
+    40,
+    40
+  ],
+  "size_m": [
+    320,
+    320
+  ],
+  "mesh": {
+    "CangsunCastlePark": {
+      "cid": "253b6808db277e7005b95a6374d56d72",
+      "verts": 905953,
+      "indices": 1001505,
+      "tris": 333835,
+      "area": 622139.0625,
+      "min": [
+        -160.0,
+        -12.02199935913086,
+        -160.0
+      ],
+      "max": [
+        160.0,
+        70.97112274169922,
+        160.0
+      ]
+    },
+    "CangsunCastlePark_LOD1": {
+      "cid": "6bc2d6fd648027306edc9c2316a977a0",
+      "verts": 270582,
+      "indices": 283455,
+      "tris": 94485,
+      "area": 529490.25,
+      "min": [
+        -160.0,
+        -12.022000312805176,
+        -160.0
+      ],
+      "max": [
+        160.0,
+        70.97112274169922,
+        160.0
+      ]
+    },
+    "CangsunCastlePark_LOD2": {
+      "cid": "e2da65f85d4221a170f000f73a4354d1",
+      "verts": 128376,
+      "indices": 136374,
+      "tris": 45458,
+      "area": 414546.84375,
+      "min": [
+        -160.0,
+        -12.022000312805176,
+        -160.0
+      ],
+      "max": [
+        160.0,
+        70.97112274169922,
+        160.0
+      ]
+    }
+  },
+  "pedestrian_nodes": 60,
+  "pedestrian_edges": 63,
+  "reached": 60,
+  "vehicle_nodes": 8,
+  "vehicle_edges": 6,
+  "native_refs": {
+    "LargeFountain01": 2,
+    "SmallFountain01": 2,
+    "OakTree01": 60,
+    "SycamoreMaple01": 4,
+    "EU_ChestnutTree01": 22,
+    "GardenBench03": 20,
+    "LightpolePark01": 26,
+    "Flowerbed01": 24,
+    "Cypress01": 56,
+    "LargeFountain02": 2,
+    "TableCommercial01": 8,
+    "ChairCommercial01": 16,
+    "Parasol01": 8,
+    "Trashbin01": 8,
+    "Kiosk01": 2,
+    "Kiosk03": 2,
+    "LightpolePark02": 6,
+    "ParkingLotDecal02": 48,
+    "Flowerbed02": 20,
+    "LightpolePark03": 8,
+    "Pedestrian Access Location": 3,
+    "GreenBushCity01": 54,
+    "FlowerBushCity02": 12,
+    "GardenBench02": 8,
+    "FlowerBushCity01": 16,
+    "Pedestrian Spawn Location": 3
+  },
+  "native_objects": 440,
+  "native_areas": 9,
+  "parking_bays": 48,
+  "shops": 8,
+  "native_CIDs": 17
+}

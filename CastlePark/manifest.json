@@ -1,0 +1,172 @@
+[
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark Mesh_67f1688da5c314b1003f370b06b29cd7.Prefab",
+    "sha256": "65c678fd61ed805d46c0f148c6469cd5e0f777014a303ef3218eed879b2a61a2",
+    "bytes": 3803
+  },
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark Mesh_67f1688da5c314b1003f370b06b29cd7.Prefab.cid",
+    "sha256": "755bfe71bab44823551cbd3c69df88fee512465d4c4a6b82b3eeca26c7a1b314",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark_f4aee67c4edcc21981b13daf65da21f4.Prefab",
+    "sha256": "007582c26b2144e80d6e10f7ba6008edc3dfebbe694e7c5fbef9da280fb9dc7d",
+    "bytes": 677719
+  },
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark_f4aee67c4edcc21981b13daf65da21f4.Prefab.cid",
+    "sha256": "d8b2f0679a290b01c57085771288173fbbbdc5b213391804201e145cac91998c",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark_f4aee67c4edcc21981b13daf65da21f4_en-US.loc",
+    "sha256": "ba0e4e6cb9d6a12e80f83d90638da46139c18a9ab6bfeb0c26d739936f6dd241",
+    "bytes": 244
+  },
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark_f4aee67c4edcc21981b13daf65da21f4_en-US.loc.cid",
+    "sha256": "3ae1ad15e58712ed03af0937722356d8dbdbee6293ddcfd40c09a7eb3e9f110f",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark_f4aee67c4edcc21981b13daf65da21f4_zh-HANS.loc",
+    "sha256": "46503c9da17ce8926c3fe970aae709c19c0008543187ec6f29b950cf9b2196f8",
+    "bytes": 264
+  },
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark_f4aee67c4edcc21981b13daf65da21f4_zh-HANS.loc.cid",
+    "sha256": "b5d01391b00a9ffe8b7931ce19fca362f428bdf5ede1d768b1618c4c09da8a7d",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark_f4aee67c4edcc21981b13daf65da21f4_zh-HANT.loc",
+    "sha256": "ce21e31f0e5ed29236706c8a69eda7ff14a7edfbd14692edce0b76184466c4ba",
+    "bytes": 247
+  },
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark_f4aee67c4edcc21981b13daf65da21f4_zh-HANT.loc.cid",
+    "sha256": "51bb86332c00bbc8c7262f76e345044e16f30e6330f670085ca431db7d8d6bc1",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark_Icon.png",
+    "sha256": "e0f5a828965e9b69c312be61014af3d82ac3fb5933be4db69eedeb52c3e585ad",
+    "bytes": 310406
+  },
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark_Icon.png.cid",
+    "sha256": "3eaf356e906cfdc956b1cede851f2e62a8bd0aeef3e104ce3b53a8f858db37d1",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark_LOD1 Mesh_635f5c008614e192281fcbff2f41769d.Prefab",
+    "sha256": "d0145a5d1208b19d58c9e9b0b015429280b1ebfdd641d7fa0380883ee0377899",
+    "bytes": 1453
+  },
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark_LOD1 Mesh_635f5c008614e192281fcbff2f41769d.Prefab.cid",
+    "sha256": "d19da275d84cf0fdbe46fb15ab463449d8dd351f52c82dbf3e5841b39f280293",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark_LOD2 Mesh_3fb79b854d8ae16618e66a6a1852eb77.Prefab",
+    "sha256": "3c949c5a5faf7d9619fdac7631e9fad8c6207a67166313ea7a87e2b26c3cbdd8",
+    "bytes": 1456
+  },
+  {
+    "path": "CangsunCastlePark/CangsunCastlePark_LOD2 Mesh_3fb79b854d8ae16618e66a6a1852eb77.Prefab.cid",
+    "sha256": "a13c042c8809f23cfac25d54f5b0e3e3cc27881a1011cada2fd228951fb0812d",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark_3a97c242476b20949e277c256be45bd6.Geometry",
+    "sha256": "baa9230e31a30a6e6f1aaa59ad4acd32b77257a4a0720a707ff30fe96ef97f56",
+    "bytes": 7528675
+  },
+  {
+    "path": "CangsunCastlePark_3a97c242476b20949e277c256be45bd6.Geometry.cid",
+    "sha256": "f1840b490b495e00c7c48840c90aad7d9ad4c9035af0f83f839756bf06f592c5",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark_69bdc0405e1cb5b34b8d4224ff3a7619.Surface",
+    "sha256": "207eff18feb60289ee323a3ad1e1072e0d36cec731f3e6cd2e7e872f0a903b55",
+    "bytes": 206
+  },
+  {
+    "path": "CangsunCastlePark_69bdc0405e1cb5b34b8d4224ff3a7619.Surface.cid",
+    "sha256": "b3f153afe40c75af627cd2807d356a39642e07a9af33912626def363b55e5ddc",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark_BaseColor_660760158e7bb18026fc619993c3d093.Texture",
+    "sha256": "520369e6000ebd3dd50975b7ad8e4df8a8000217ead6fe460136098f550ba698",
+    "bytes": 5592450
+  },
+  {
+    "path": "CangsunCastlePark_BaseColor_660760158e7bb18026fc619993c3d093.Texture.cid",
+    "sha256": "446a3a55bbf023150ee02ff7dc32da05b25e0473ede302e31d3b570e2c784e39",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark_ControlMask_c6ead338aab85c4654e963f95805c045.Texture",
+    "sha256": "09f5b2b23517309b7cb400187be34c6e162bd672436570f49550a70d19e3bfb1",
+    "bytes": 5592450
+  },
+  {
+    "path": "CangsunCastlePark_ControlMask_c6ead338aab85c4654e963f95805c045.Texture.cid",
+    "sha256": "9a34e312a2ce4a1f53ceb33944bc656cac3e30dd35ea5839f67fe9d9fbe15937",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark_Emissive_0b9f2564d7d641a26ef610814d9fd46c.Texture",
+    "sha256": "524d4473862d7d8eda62b0f1b9826b0f4be9b65ec0cc8f43ec5562b26a8a518a",
+    "bytes": 5592450
+  },
+  {
+    "path": "CangsunCastlePark_Emissive_0b9f2564d7d641a26ef610814d9fd46c.Texture.cid",
+    "sha256": "c7eaee694a29e72adc59ee24470fde141af59b182ba5226db7b76de4047d3c55",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark_LOD1_2109d3f2282df7fd7b2fabc1d70033ae.Geometry",
+    "sha256": "0e8e137e3b0acd219cebc7a636bc92ee7cf454e5a6340e0ef3ceadcb68761588",
+    "bytes": 2534883
+  },
+  {
+    "path": "CangsunCastlePark_LOD1_2109d3f2282df7fd7b2fabc1d70033ae.Geometry.cid",
+    "sha256": "8d8e77e78d474c1a9a1d2a65af2ef5c591c6d0c4a5fb0f6594daa4c543ffe89e",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark_LOD2_e239e0e9a5d4cc6d023c9556e340f49a.Geometry",
+    "sha256": "d750ed42cf743013ab3720657f100af34dd84d45c92a25f7ea65553e038d3cc6",
+    "bytes": 1091683
+  },
+  {
+    "path": "CangsunCastlePark_LOD2_e239e0e9a5d4cc6d023c9556e340f49a.Geometry.cid",
+    "sha256": "05f2d2dceba0dac4f1c1d8f5f4ed68d832d044ee50d89ec69af77598dad0523c",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark_MaskMap_0a1660f6319baaf0f941fef4ff12051a.Texture",
+    "sha256": "62d68b3ef8cc88d8f4e990626c387d10454e5323d9c50374d335d72797fa5d15",
+    "bytes": 5592450
+  },
+  {
+    "path": "CangsunCastlePark_MaskMap_0a1660f6319baaf0f941fef4ff12051a.Texture.cid",
+    "sha256": "de2441c5e0cb236a919ecaeca2e9120eb91da69b8cb59fef052bc84cf5a8859c",
+    "bytes": 32
+  },
+  {
+    "path": "CangsunCastlePark_Normal_bdfa2d46332a6ac53a3db05e39aa5ad5.Texture",
+    "sha256": "6fe2c2a4f0c2c2d1d38483322ffb488409e943552ea6dc6753029bd4756baa38",
+    "bytes": 5592450
+  },
+  {
+    "path": "CangsunCastlePark_Normal_bdfa2d46332a6ac53a3db05e39aa5ad5.Texture.cid",
+    "sha256": "b92a3f0fc1bed8244919c9087abd3a98529272708b70870785b133de4d1553d8",
+    "bytes": 32
+  }
+]

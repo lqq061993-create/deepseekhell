@@ -7,3 +7,5 @@ Native/** -text whitespace=cr-at-eol
 *.blend -text
 *.glb -text
 *.npz -text
+CastlePark/Native/** -text whitespace=cr-at-eol
+CastlePark/Package/*.zip -text

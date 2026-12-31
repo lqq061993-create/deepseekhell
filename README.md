@@ -1,5 +1,7 @@
 # 大肥鱼建筑 v0.9.1 · DFY_BlueWhale
 
+> 本功能分支新增：[苍隼堡 · 星芒商业公园（40×40 原生资产候选）](CastlePark/README.md) · [独立 Windows ZIP](CastlePark/Package/CangsunCastlePark-Windows.zip)。不改动现有蓝鲸和车站资产。
+
 《都市：天际线 II》本地原生资产包，内置 **6 座原生建筑**（3 座建筑均提供 **流畅版 Lite** 与 **高模典藏版 HD**，共享 BC7 贴图节省显存，全量启用真顶点共享索引与去高光哑光 PBR）：
 
 | 建筑名称 | 分类 | 占地 | 流畅版三角面 (LOD0 / 1 / 2) | 高模版三角面 (LOD0 / 1 / 2) |

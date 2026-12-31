@@ -1,0 +1,4069 @@
+{
+  "lot": [
+    40,
+    40
+  ],
+  "size_m": [
+    320,
+    320
+  ],
+  "native_objects": [
+    {
+      "name": "LargeFountain01",
+      "x": -111,
+      "y": 26,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "LargeFountain01",
+      "x": -111,
+      "y": 89,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "SmallFountain01",
+      "x": -111,
+      "y": 58,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -135,
+      "y": 12,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -87,
+      "y": 12,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "SycamoreMaple01",
+      "x": -135,
+      "y": 43,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "SycamoreMaple01",
+      "x": -87,
+      "y": 43,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": -135,
+      "y": 73,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": -87,
+      "y": 73,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -135,
+      "y": 104,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -87,
+      "y": 104,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -135,
+      "y": 120,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -87,
+      "y": 120,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": -126,
+      "y": 20,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": -124,
+      "y": 20,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": -126,
+      "y": 23,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": -96,
+      "y": 20,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": -94,
+      "y": 20,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": -96,
+      "y": 23,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": -126,
+      "y": 39,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": -124,
+      "y": 39,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": -126,
+      "y": 42,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": -96,
+      "y": 39,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": -94,
+      "y": 39,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": -96,
+      "y": 42,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": -126,
+      "y": 81,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": -124,
+      "y": 81,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": -126,
+      "y": 84,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": -96,
+      "y": 81,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": -94,
+      "y": 81,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": -96,
+      "y": 84,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": -126,
+      "y": 100,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": -124,
+      "y": 100,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": -126,
+      "y": 103,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": -96,
+      "y": 100,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": -94,
+      "y": 100,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": -96,
+      "y": 103,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -131,
+      "y": -7,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -111,
+      "y": -7,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -91,
+      "y": -7,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -131,
+      "y": 130,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -111,
+      "y": 130,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -91,
+      "y": 130,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "LargeFountain02",
+      "x": 111,
+      "y": 26,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "LargeFountain02",
+      "x": 111,
+      "y": 89,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "SmallFountain01",
+      "x": 111,
+      "y": 58,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 87,
+      "y": 12,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 135,
+      "y": 12,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "SycamoreMaple01",
+      "x": 87,
+      "y": 43,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "SycamoreMaple01",
+      "x": 135,
+      "y": 43,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": 87,
+      "y": 73,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": 135,
+      "y": 73,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 87,
+      "y": 104,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 135,
+      "y": 104,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 87,
+      "y": 120,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 135,
+      "y": 120,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": 96,
+      "y": 20,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": 98,
+      "y": 20,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": 96,
+      "y": 23,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": 126,
+      "y": 20,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": 128,
+      "y": 20,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": 126,
+      "y": 23,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": 96,
+      "y": 39,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": 98,
+      "y": 39,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": 96,
+      "y": 42,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": 126,
+      "y": 39,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": 128,
+      "y": 39,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": 126,
+      "y": 42,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": 96,
+      "y": 81,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": 98,
+      "y": 81,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": 96,
+      "y": 84,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": 126,
+      "y": 81,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": 128,
+      "y": 81,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": 126,
+      "y": 84,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": 96,
+      "y": 100,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": 98,
+      "y": 100,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": 96,
+      "y": 103,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": 126,
+      "y": 100,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark01",
+      "x": 128,
+      "y": 100,
+      "z": 0.09,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": 126,
+      "y": 103,
+      "z": 0.06,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 91,
+      "y": -7,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 111,
+      "y": -7,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 131,
+      "y": -7,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 91,
+      "y": 130,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 111,
+      "y": 130,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 131,
+      "y": 130,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "TableCommercial01",
+      "x": -83,
+      "y": -31,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": -83,
+      "y": -32.3,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": -83,
+      "y": -29.7,
+      "z": 0.11,
+      "yaw": 180
+    },
+    {
+      "name": "Parasol01",
+      "x": -83,
+      "y": -31,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "Trashbin01",
+      "x": -84,
+      "y": -35,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "TableCommercial01",
+      "x": -83,
+      "y": -44,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": -83,
+      "y": -45.3,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": -83,
+      "y": -42.7,
+      "z": 0.11,
+      "yaw": 180
+    },
+    {
+      "name": "Parasol01",
+      "x": -83,
+      "y": -44,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "Trashbin01",
+      "x": -84,
+      "y": -48,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "TableCommercial01",
+      "x": -83,
+      "y": -57,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": -83,
+      "y": -58.3,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": -83,
+      "y": -55.7,
+      "z": 0.11,
+      "yaw": 180
+    },
+    {
+      "name": "Parasol01",
+      "x": -83,
+      "y": -57,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "Trashbin01",
+      "x": -84,
+      "y": -61,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "TableCommercial01",
+      "x": -83,
+      "y": -70,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": -83,
+      "y": -71.3,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": -83,
+      "y": -68.7,
+      "z": 0.11,
+      "yaw": 180
+    },
+    {
+      "name": "Parasol01",
+      "x": -83,
+      "y": -70,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "Trashbin01",
+      "x": -84,
+      "y": -74,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "Kiosk01",
+      "x": -94,
+      "y": -87,
+      "z": 0.08,
+      "yaw": -90
+    },
+    {
+      "name": "Kiosk03",
+      "x": -83,
+      "y": -87,
+      "z": 0.08,
+      "yaw": -90
+    },
+    {
+      "name": "LightpolePark02",
+      "x": -68,
+      "y": -80,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "TableCommercial01",
+      "x": 83,
+      "y": -31,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": 83,
+      "y": -32.3,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": 83,
+      "y": -29.7,
+      "z": 0.11,
+      "yaw": 180
+    },
+    {
+      "name": "Parasol01",
+      "x": 83,
+      "y": -31,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "Trashbin01",
+      "x": 84,
+      "y": -35,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "TableCommercial01",
+      "x": 83,
+      "y": -44,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": 83,
+      "y": -45.3,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": 83,
+      "y": -42.7,
+      "z": 0.11,
+      "yaw": 180
+    },
+    {
+      "name": "Parasol01",
+      "x": 83,
+      "y": -44,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "Trashbin01",
+      "x": 84,
+      "y": -48,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "TableCommercial01",
+      "x": 83,
+      "y": -57,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": 83,
+      "y": -58.3,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": 83,
+      "y": -55.7,
+      "z": 0.11,
+      "yaw": 180
+    },
+    {
+      "name": "Parasol01",
+      "x": 83,
+      "y": -57,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "Trashbin01",
+      "x": 84,
+      "y": -61,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "TableCommercial01",
+      "x": 83,
+      "y": -70,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": 83,
+      "y": -71.3,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "ChairCommercial01",
+      "x": 83,
+      "y": -68.7,
+      "z": 0.11,
+      "yaw": 180
+    },
+    {
+      "name": "Parasol01",
+      "x": 83,
+      "y": -70,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "Trashbin01",
+      "x": 84,
+      "y": -74,
+      "z": 0.11,
+      "yaw": 0
+    },
+    {
+      "name": "Kiosk01",
+      "x": 94,
+      "y": -87,
+      "z": 0.08,
+      "yaw": 90
+    },
+    {
+      "name": "Kiosk03",
+      "x": 83,
+      "y": -87,
+      "z": 0.08,
+      "yaw": 90
+    },
+    {
+      "name": "LightpolePark02",
+      "x": 68,
+      "y": -80,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -135.75,
+      "y": -145.5,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -135.75,
+      "y": -141.95,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -135.75,
+      "y": -138.4,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -135.75,
+      "y": -134.85,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -135.75,
+      "y": -131.3,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -135.75,
+      "y": -127.75,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -135.75,
+      "y": -124.2,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -135.75,
+      "y": -120.65,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -135.75,
+      "y": -117.1,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -135.75,
+      "y": -113.55,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -135.75,
+      "y": -110.0,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -135.75,
+      "y": -106.45,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -88.25,
+      "y": -145.5,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -88.25,
+      "y": -141.95,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -88.25,
+      "y": -138.4,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -88.25,
+      "y": -134.85,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -88.25,
+      "y": -131.3,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -88.25,
+      "y": -127.75,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -88.25,
+      "y": -124.2,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -88.25,
+      "y": -120.65,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -88.25,
+      "y": -117.1,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -88.25,
+      "y": -113.55,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -88.25,
+      "y": -110.0,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": -88.25,
+      "y": -106.45,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "Cypress01",
+      "x": -112,
+      "y": -140.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": -115,
+      "y": -140.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": -109,
+      "y": -140.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark03",
+      "x": -107,
+      "y": -140.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -112,
+      "y": -131.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": -115,
+      "y": -131.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": -109,
+      "y": -131.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark03",
+      "x": -107,
+      "y": -131.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -112,
+      "y": -122.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": -115,
+      "y": -122.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": -109,
+      "y": -122.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark03",
+      "x": -107,
+      "y": -122.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -112,
+      "y": -113.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": -115,
+      "y": -113.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": -109,
+      "y": -113.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark03",
+      "x": -107,
+      "y": -113.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark02",
+      "x": -141,
+      "y": -99,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark02",
+      "x": -83,
+      "y": -99,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -147,
+      "y": -142,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -147,
+      "y": -126,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -147,
+      "y": -110,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Pedestrian Access Location",
+      "x": -72,
+      "y": -159.5,
+      "z": 0,
+      "yaw": 180
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 88.25,
+      "y": -145.5,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 88.25,
+      "y": -141.95,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 88.25,
+      "y": -138.4,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 88.25,
+      "y": -134.85,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 88.25,
+      "y": -131.3,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 88.25,
+      "y": -127.75,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 88.25,
+      "y": -124.2,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 88.25,
+      "y": -120.65,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 88.25,
+      "y": -117.1,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 88.25,
+      "y": -113.55,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 88.25,
+      "y": -110.0,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 88.25,
+      "y": -106.45,
+      "z": 0.1,
+      "yaw": 90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 135.75,
+      "y": -145.5,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 135.75,
+      "y": -141.95,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 135.75,
+      "y": -138.4,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 135.75,
+      "y": -134.85,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 135.75,
+      "y": -131.3,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 135.75,
+      "y": -127.75,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 135.75,
+      "y": -124.2,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 135.75,
+      "y": -120.65,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 135.75,
+      "y": -117.1,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 135.75,
+      "y": -113.55,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 135.75,
+      "y": -110.0,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "ParkingLotDecal02",
+      "x": 135.75,
+      "y": -106.45,
+      "z": 0.1,
+      "yaw": -90
+    },
+    {
+      "name": "Cypress01",
+      "x": 112,
+      "y": -140.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": 109,
+      "y": -140.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": 115,
+      "y": -140.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark03",
+      "x": 117,
+      "y": -140.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 112,
+      "y": -131.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": 109,
+      "y": -131.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": 115,
+      "y": -131.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark03",
+      "x": 117,
+      "y": -131.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 112,
+      "y": -122.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": 109,
+      "y": -122.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": 115,
+      "y": -122.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark03",
+      "x": 117,
+      "y": -122.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 112,
+      "y": -113.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": 109,
+      "y": -113.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed01",
+      "x": 115,
+      "y": -113.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark03",
+      "x": 117,
+      "y": -113.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark02",
+      "x": 83,
+      "y": -99,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark02",
+      "x": 141,
+      "y": -99,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 147,
+      "y": -142,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 147,
+      "y": -126,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 147,
+      "y": -110,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Pedestrian Access Location",
+      "x": 72,
+      "y": -159.5,
+      "z": 0,
+      "yaw": 180
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -34.4,
+      "y": -16.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity02",
+      "x": -35.82013071988495,
+      "y": -10.700000000000001,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -39.7,
+      "y": -6.820130719884951,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity02",
+      "x": -45.0,
+      "y": -5.4,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -50.3,
+      "y": -6.820130719884951,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity02",
+      "x": -54.17986928011505,
+      "y": -10.700000000000001,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -55.6,
+      "y": -15.999999999999998,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity02",
+      "x": -54.17986928011505,
+      "y": -21.299999999999997,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -50.300000000000004,
+      "y": -25.17986928011505,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity02",
+      "x": -45.0,
+      "y": -26.6,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -39.7,
+      "y": -25.17986928011505,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity02",
+      "x": -35.82013071988496,
+      "y": -21.300000000000004,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -61,
+      "y": -33,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench02",
+      "x": -57.0,
+      "y": -27.9,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "Cypress01",
+      "x": -61,
+      "y": 1,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench02",
+      "x": -57.0,
+      "y": -4.100000000000001,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "Cypress01",
+      "x": -29,
+      "y": -33,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench02",
+      "x": -33.0,
+      "y": -27.9,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "Cypress01",
+      "x": -29,
+      "y": 1,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench02",
+      "x": -33.0,
+      "y": -4.100000000000001,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "OakTree01",
+      "x": -153,
+      "y": -82,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": -153,
+      "y": -69,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -153,
+      "y": -56,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": -153,
+      "y": -43,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -153,
+      "y": -30,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": -153,
+      "y": -17,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -153,
+      "y": -4,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": -153,
+      "y": 9,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -153,
+      "y": 22,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": -153,
+      "y": 35,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -153,
+      "y": 48,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": -153,
+      "y": 61,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -153,
+      "y": 74,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": -153,
+      "y": 87,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -153,
+      "y": 100,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": -153,
+      "y": 113,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -153,
+      "y": 126,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": -153,
+      "y": 139,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -83,
+      "y": -55,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -83,
+      "y": -40,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -83,
+      "y": -24,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -83,
+      "y": 8,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -83,
+      "y": 51,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -83,
+      "y": 83,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -83,
+      "y": 119,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -83,
+      "y": 136,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": -94,
+      "y": 13,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": -128,
+      "y": 13,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": -94,
+      "y": 44,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": -128,
+      "y": 44,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": -94,
+      "y": 72,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": -128,
+      "y": 72,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": -94,
+      "y": 105,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": -128,
+      "y": 105,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -141,
+      "y": 10,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -141,
+      "y": 18,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -141,
+      "y": 26,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -141,
+      "y": 34,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -141,
+      "y": 42,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -141,
+      "y": 50,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -141,
+      "y": 58,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -141,
+      "y": 66,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -141,
+      "y": 74,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -141,
+      "y": 82,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -141,
+      "y": 90,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -141,
+      "y": 98,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -141,
+      "y": 106,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -141,
+      "y": 114,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -141,
+      "y": 122,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -20,
+      "y": 136,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -28,
+      "y": 136,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -36,
+      "y": 136,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -44,
+      "y": 136,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -52,
+      "y": 136,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": -60,
+      "y": 136,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -28,
+      "y": -148,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": -28,
+      "y": -148,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -28,
+      "y": -138,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -28,
+      "y": -128,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": -28,
+      "y": -128,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -28,
+      "y": -118,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -28,
+      "y": -108,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": -28,
+      "y": -108,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": -28,
+      "y": -88,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 55.6,
+      "y": -16.0,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity02",
+      "x": 54.17986928011505,
+      "y": -10.700000000000001,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 50.3,
+      "y": -6.820130719884951,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity02",
+      "x": 45.0,
+      "y": -5.4,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 39.7,
+      "y": -6.820130719884951,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity02",
+      "x": 35.82013071988495,
+      "y": -10.700000000000001,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 34.4,
+      "y": -15.999999999999998,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity02",
+      "x": 35.82013071988495,
+      "y": -21.299999999999997,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 39.699999999999996,
+      "y": -25.17986928011505,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity02",
+      "x": 45.0,
+      "y": -26.6,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 50.3,
+      "y": -25.17986928011505,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity02",
+      "x": 54.17986928011504,
+      "y": -21.300000000000004,
+      "z": 0.1,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 29,
+      "y": -33,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench02",
+      "x": 33.0,
+      "y": -27.9,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "Cypress01",
+      "x": 29,
+      "y": 1,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench02",
+      "x": 33.0,
+      "y": -4.100000000000001,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "Cypress01",
+      "x": 61,
+      "y": -33,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench02",
+      "x": 57.0,
+      "y": -27.9,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "Cypress01",
+      "x": 61,
+      "y": 1,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench02",
+      "x": 57.0,
+      "y": -4.100000000000001,
+      "z": 0.09,
+      "yaw": 90
+    },
+    {
+      "name": "OakTree01",
+      "x": 153,
+      "y": -82,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": 153,
+      "y": -69,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 153,
+      "y": -56,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": 153,
+      "y": -43,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 153,
+      "y": -30,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": 153,
+      "y": -17,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 153,
+      "y": -4,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": 153,
+      "y": 9,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 153,
+      "y": 22,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": 153,
+      "y": 35,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 153,
+      "y": 48,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": 153,
+      "y": 61,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 153,
+      "y": 74,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": 153,
+      "y": 87,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 153,
+      "y": 100,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": 153,
+      "y": 113,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 153,
+      "y": 126,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "EU_ChestnutTree01",
+      "x": 153,
+      "y": 139,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 83,
+      "y": -55,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 83,
+      "y": -40,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 83,
+      "y": -24,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 83,
+      "y": 8,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 83,
+      "y": 51,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 83,
+      "y": 83,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 83,
+      "y": 119,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 83,
+      "y": 136,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": 94,
+      "y": 13,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": 128,
+      "y": 13,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": 94,
+      "y": 44,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": 128,
+      "y": 44,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": 94,
+      "y": 72,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": 128,
+      "y": 72,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": 94,
+      "y": 105,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "FlowerBushCity01",
+      "x": 128,
+      "y": 105,
+      "z": 0.07,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 141,
+      "y": 10,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 141,
+      "y": 18,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 141,
+      "y": 26,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 141,
+      "y": 34,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 141,
+      "y": 42,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 141,
+      "y": 50,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 141,
+      "y": 58,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 141,
+      "y": 66,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 141,
+      "y": 74,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 141,
+      "y": 82,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 141,
+      "y": 90,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 141,
+      "y": 98,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 141,
+      "y": 106,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 141,
+      "y": 114,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 141,
+      "y": 122,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 20,
+      "y": 136,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 28,
+      "y": 136,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 36,
+      "y": 136,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 44,
+      "y": 136,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 52,
+      "y": 136,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "GreenBushCity01",
+      "x": 60,
+      "y": 136,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 28,
+      "y": -148,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": 28,
+      "y": -148,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 28,
+      "y": -138,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 28,
+      "y": -128,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": 28,
+      "y": -128,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 28,
+      "y": -118,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 28,
+      "y": -108,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": 28,
+      "y": -108,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": 28,
+      "y": -88,
+      "z": 0.05,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -37,
+      "y": -152,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -151,
+      "y": -152,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -37,
+      "y": -115,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -151,
+      "y": -115,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -37,
+      "y": -92,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -151,
+      "y": -92,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -37,
+      "y": -22,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -151,
+      "y": -22,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -37,
+      "y": -1,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -151,
+      "y": -1,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -151,
+      "y": 19,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": -151,
+      "y": 113,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": -151,
+      "y": 141,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark01",
+      "x": -13,
+      "y": -124,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark01",
+      "x": -13,
+      "y": -100,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark01",
+      "x": -13,
+      "y": -83,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark01",
+      "x": -13,
+      "y": -56,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark01",
+      "x": -13,
+      "y": -28,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": -19,
+      "y": -148,
+      "z": 0.08,
+      "yaw": 90
+    },
+    {
+      "name": "GardenBench03",
+      "x": -19,
+      "y": -129,
+      "z": 0.08,
+      "yaw": 90
+    },
+    {
+      "name": "Flowerbed02",
+      "x": -16,
+      "y": -112,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": -29,
+      "y": -112,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 37,
+      "y": -152,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 151,
+      "y": -152,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 37,
+      "y": -115,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 151,
+      "y": -115,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 37,
+      "y": -92,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 151,
+      "y": -92,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 37,
+      "y": -22,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 151,
+      "y": -22,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 37,
+      "y": -1,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 151,
+      "y": -1,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 151,
+      "y": 19,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "OakTree01",
+      "x": 151,
+      "y": 113,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "Cypress01",
+      "x": 151,
+      "y": 141,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark01",
+      "x": 13,
+      "y": -124,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark01",
+      "x": 13,
+      "y": -100,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark01",
+      "x": 13,
+      "y": -83,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark01",
+      "x": 13,
+      "y": -56,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "LightpolePark01",
+      "x": 13,
+      "y": -28,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "GardenBench03",
+      "x": 19,
+      "y": -148,
+      "z": 0.08,
+      "yaw": 90
+    },
+    {
+      "name": "GardenBench03",
+      "x": 19,
+      "y": -129,
+      "z": 0.08,
+      "yaw": 90
+    },
+    {
+      "name": "Flowerbed02",
+      "x": 16,
+      "y": -112,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "Flowerbed02",
+      "x": 29,
+      "y": -112,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "Pedestrian Spawn Location",
+      "x": -27,
+      "y": -69,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "Pedestrian Spawn Location",
+      "x": 27,
+      "y": -69,
+      "z": 0.08,
+      "yaw": 0
+    },
+    {
+      "name": "Pedestrian Access Location",
+      "x": 0,
+      "y": -159.5,
+      "z": 0,
+      "yaw": 180
+    },
+    {
+      "name": "Pedestrian Spawn Location",
+      "x": 0,
+      "y": -108,
+      "z": 0.08,
+      "yaw": 0
+    }
+  ],
+  "pedestrian_edges": [
+    [
+      [
+        0,
+        -160
+      ],
+      [
+        0,
+        -108
+      ]
+    ],
+    [
+      [
+        0,
+        -108
+      ],
+      [
+        0,
+        -96
+      ]
+    ],
+    [
+      [
+        0,
+        -96
+      ],
+      [
+        0,
+        -93
+      ]
+    ],
+    [
+      [
+        0,
+        -93
+      ],
+      [
+        -24,
+        -93
+      ]
+    ],
+    [
+      [
+        -24,
+        -93
+      ],
+      [
+        -27,
+        -69
+      ]
+    ],
+    [
+      [
+        -27,
+        -69
+      ],
+      [
+        -24,
+        -45
+      ]
+    ],
+    [
+      [
+        -24,
+        -45
+      ],
+      [
+        0,
+        -45
+      ]
+    ],
+    [
+      [
+        0,
+        -45
+      ],
+      [
+        0,
+        -32
+      ]
+    ],
+    [
+      [
+        0,
+        -32
+      ],
+      [
+        0,
+        6
+      ]
+    ],
+    [
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        29
+      ]
+    ],
+    [
+      [
+        0,
+        29
+      ],
+      [
+        0,
+        39
+      ]
+    ],
+    [
+      [
+        -27,
+        -69
+      ],
+      [
+        -60,
+        -69
+      ]
+    ],
+    [
+      [
+        -60,
+        -69
+      ],
+      [
+        -76,
+        -69
+      ]
+    ],
+    [
+      [
+        -76,
+        -69
+      ],
+      [
+        -76,
+        -42
+      ]
+    ],
+    [
+      [
+        -76,
+        -42
+      ],
+      [
+        -76,
+        -7
+      ]
+    ],
+    [
+      [
+        -76,
+        -7
+      ],
+      [
+        -76,
+        58
+      ]
+    ],
+    [
+      [
+        -76,
+        58
+      ],
+      [
+        -76,
+        104
+      ]
+    ],
+    [
+      [
+        -76,
+        104
+      ],
+      [
+        -76,
+        146
+      ]
+    ],
+    [
+      [
+        -76,
+        146
+      ],
+      [
+        0,
+        146
+      ]
+    ],
+    [
+      [
+        -76,
+        -7
+      ],
+      [
+        -64,
+        -7
+      ]
+    ],
+    [
+      [
+        -64,
+        -7
+      ],
+      [
+        -45,
+        -7
+      ]
+    ],
+    [
+      [
+        -76,
+        58
+      ],
+      [
+        -93,
+        58
+      ]
+    ],
+    [
+      [
+        -93,
+        58
+      ],
+      [
+        -111,
+        58
+      ]
+    ],
+    [
+      [
+        -111,
+        58
+      ],
+      [
+        -138,
+        58
+      ]
+    ],
+    [
+      [
+        -76,
+        -69
+      ],
+      [
+        -76,
+        -91
+      ]
+    ],
+    [
+      [
+        -76,
+        -91
+      ],
+      [
+        -112,
+        -91
+      ]
+    ],
+    [
+      [
+        -112,
+        -91
+      ],
+      [
+        -140,
+        -91
+      ]
+    ],
+    [
+      [
+        -76,
+        -91
+      ],
+      [
+        -72,
+        -112
+      ]
+    ],
+    [
+      [
+        -72,
+        -112
+      ],
+      [
+        -72,
+        -160
+      ]
+    ],
+    [
+      [
+        -76,
+        -42
+      ],
+      [
+        -82,
+        -42
+      ]
+    ],
+    [
+      [
+        -82,
+        -42
+      ],
+      [
+        -82,
+        -31
+      ]
+    ],
+    [
+      [
+        -82,
+        -42
+      ],
+      [
+        -82,
+        -57
+      ]
+    ],
+    [
+      [
+        -82,
+        -57
+      ],
+      [
+        -82,
+        -70
+      ]
+    ],
+    [
+      [
+        -82,
+        -70
+      ],
+      [
+        -82,
+        -87
+      ]
+    ],
+    [
+      [
+        -82,
+        -87
+      ],
+      [
+        -76,
+        -91
+      ]
+    ],
+    [
+      [
+        0,
+        -93
+      ],
+      [
+        24,
+        -93
+      ]
+    ],
+    [
+      [
+        24,
+        -93
+      ],
+      [
+        27,
+        -69
+      ]
+    ],
+    [
+      [
+        27,
+        -69
+      ],
+      [
+        24,
+        -45
+      ]
+    ],
+    [
+      [
+        24,
+        -45
+      ],
+      [
+        0,
+        -45
+      ]
+    ],
+    [
+      [
+        0,
+        -45
+      ],
+      [
+        0,
+        -32
+      ]
+    ],
+    [
+      [
+        0,
+        -32
+      ],
+      [
+        0,
+        6
+      ]
+    ],
+    [
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        29
+      ]
+    ],
+    [
+      [
+        0,
+        29
+      ],
+      [
+        0,
+        39
+      ]
+    ],
+    [
+      [
+        27,
+        -69
+      ],
+      [
+        60,
+        -69
+      ]
+    ],
+    [
+      [
+        60,
+        -69
+      ],
+      [
+        76,
+        -69
+      ]
+    ],
+    [
+      [
+        76,
+        -69
+      ],
+      [
+        76,
+        -42
+      ]
+    ],
+    [
+      [
+        76,
+        -42
+      ],
+      [
+        76,
+        -7
+      ]
+    ],
+    [
+      [
+        76,
+        -7
+      ],
+      [
+        76,
+        58
+      ]
+    ],
+    [
+      [
+        76,
+        58
+      ],
+      [
+        76,
+        104
+      ]
+    ],
+    [
+      [
+        76,
+        104
+      ],
+      [
+        76,
+        146
+      ]
+    ],
+    [
+      [
+        76,
+        146
+      ],
+      [
+        0,
+        146
+      ]
+    ],
+    [
+      [
+        76,
+        -7
+      ],
+      [
+        64,
+        -7
+      ]
+    ],
+    [
+      [
+        64,
+        -7
+      ],
+      [
+        45,
+        -7
+      ]
+    ],
+    [
+      [
+        76,
+        58
+      ],
+      [
+        93,
+        58
+      ]
+    ],
+    [
+      [
+        93,
+        58
+      ],
+      [
+        111,
+        58
+      ]
+    ],
+    [
+      [
+        111,
+        58
+      ],
+      [
+        138,
+        58
+      ]
+    ],
+    [
+      [
+        76,
+        -69
+      ],
+      [
+        76,
+        -91
+      ]
+    ],
+    [
+      [
+        76,
+        -91
+      ],
+      [
+        112,
+        -91
+      ]
+    ],
+    [
+      [
+        112,
+        -91
+      ],
+      [
+        140,
+        -91
+      ]
+    ],
+    [
+      [
+        76,
+        -91
+      ],
+      [
+        72,
+        -112
+      ]
+    ],
+    [
+      [
+        72,
+        -112
+      ],
+      [
+        72,
+        -160
+      ]
+    ],
+    [
+      [
+        76,
+        -42
+      ],
+      [
+        82,
+        -42
+      ]
+    ],
+    [
+      [
+        82,
+        -42
+      ],
+      [
+        82,
+        -31
+      ]
+    ],
+    [
+      [
+        82,
+        -42
+      ],
+      [
+        82,
+        -57
+      ]
+    ],
+    [
+      [
+        82,
+        -57
+      ],
+      [
+        82,
+        -70
+      ]
+    ],
+    [
+      [
+        82,
+        -70
+      ],
+      [
+        82,
+        -87
+      ]
+    ],
+    [
+      [
+        82,
+        -87
+      ],
+      [
+        76,
+        -91
+      ]
+    ]
+  ],
+  "vehicle_edges": [
+    [
+      [
+        -130,
+        -160
+      ],
+      [
+        -130,
+        -102
+      ]
+    ],
+    [
+      [
+        -130,
+        -102
+      ],
+      [
+        -94,
+        -102
+      ]
+    ],
+    [
+      [
+        -94,
+        -102
+      ],
+      [
+        -94,
+        -160
+      ]
+    ],
+    [
+      [
+        94,
+        -160
+      ],
+      [
+        94,
+        -102
+      ]
+    ],
+    [
+      [
+        94,
+        -102
+      ],
+      [
+        130,
+        -102
+      ]
+    ],
+    [
+      [
+        130,
+        -102
+      ],
+      [
+        130,
+        -160
+      ]
+    ]
+  ],
+  "parking_bays": [
+    [
+      -135.75,
+      -145.5,
+      90
+    ],
+    [
+      -135.75,
+      -141.95,
+      90
+    ],
+    [
+      -135.75,
+      -138.4,
+      90
+    ],
+    [
+      -135.75,
+      -134.85,
+      90
+    ],
+    [
+      -135.75,
+      -131.3,
+      90
+    ],
+    [
+      -135.75,
+      -127.75,
+      90
+    ],
+    [
+      -135.75,
+      -124.2,
+      90
+    ],
+    [
+      -135.75,
+      -120.65,
+      90
+    ],
+    [
+      -135.75,
+      -117.1,
+      90
+    ],
+    [
+      -135.75,
+      -113.55,
+      90
+    ],
+    [
+      -135.75,
+      -110.0,
+      90
+    ],
+    [
+      -135.75,
+      -106.45,
+      90
+    ],
+    [
+      -88.25,
+      -145.5,
+      -90
+    ],
+    [
+      -88.25,
+      -141.95,
+      -90
+    ],
+    [
+      -88.25,
+      -138.4,
+      -90
+    ],
+    [
+      -88.25,
+      -134.85,
+      -90
+    ],
+    [
+      -88.25,
+      -131.3,
+      -90
+    ],
+    [
+      -88.25,
+      -127.75,
+      -90
+    ],
+    [
+      -88.25,
+      -124.2,
+      -90
+    ],
+    [
+      -88.25,
+      -120.65,
+      -90
+    ],
+    [
+      -88.25,
+      -117.1,
+      -90
+    ],
+    [
+      -88.25,
+      -113.55,
+      -90
+    ],
+    [
+      -88.25,
+      -110.0,
+      -90
+    ],
+    [
+      -88.25,
+      -106.45,
+      -90
+    ],
+    [
+      88.25,
+      -145.5,
+      90
+    ],
+    [
+      88.25,
+      -141.95,
+      90
+    ],
+    [
+      88.25,
+      -138.4,
+      90
+    ],
+    [
+      88.25,
+      -134.85,
+      90
+    ],
+    [
+      88.25,
+      -131.3,
+      90
+    ],
+    [
+      88.25,
+      -127.75,
+      90
+    ],
+    [
+      88.25,
+      -124.2,
+      90
+    ],
+    [
+      88.25,
+      -120.65,
+      90
+    ],
+    [
+      88.25,
+      -117.1,
+      90
+    ],
+    [
+      88.25,
+      -113.55,
+      90
+    ],
+    [
+      88.25,
+      -110.0,
+      90
+    ],
+    [
+      88.25,
+      -106.45,
+      90
+    ],
+    [
+      135.75,
+      -145.5,
+      -90
+    ],
+    [
+      135.75,
+      -141.95,
+      -90
+    ],
+    [
+      135.75,
+      -138.4,
+      -90
+    ],
+    [
+      135.75,
+      -134.85,
+      -90
+    ],
+    [
+      135.75,
+      -131.3,
+      -90
+    ],
+    [
+      135.75,
+      -127.75,
+      -90
+    ],
+    [
+      135.75,
+      -124.2,
+      -90
+    ],
+    [
+      135.75,
+      -120.65,
+      -90
+    ],
+    [
+      135.75,
+      -117.1,
+      -90
+    ],
+    [
+      135.75,
+      -113.55,
+      -90
+    ],
+    [
+      135.75,
+      -110.0,
+      -90
+    ],
+    [
+      135.75,
+      -106.45,
+      -90
+    ]
+  ],
+  "shops": 8
+}
