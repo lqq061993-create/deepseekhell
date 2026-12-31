@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-30",
+  "scope": "星芒双像独立角色。高模先生成，再重采样近中远景。",
+  "branch": "feat/starlight-face-1m",
+  "evidence_level": "offline",
+  "environment": "Linux, Blender 4.3.2, Python 3.12, Node 24",
+  "model_data": "Docs/Starlight/geometry.json",
+  "asset_hashes": "Docs/Starlight/SHA256SUMS",
+  "height_m": 32,
+  "triangle_order": [
+    "master",
+    "near",
+    "mid",
+    "far"
+  ],
+  "triangles": {
+    "StarlightChibi": [
+      1000000,
+      116960,
+      39490,
+      9462
+    ],
+    "StarlightMuse": [
+      1000000,
+      116754,
+      39540,
+      9436
+    ]
+  },
+  "verified": [
+    "恢复测试。将两套高模各六个分卷分别合并，逐字节比对原件一致。",
+    "Tests/starlight_master.py。两份母模各有 27 个分件，复核内嵌贴图、表面、法线、切线和抬手指尖与脸颊的最近距离。",
+    "Tests/starlight.py。核对源文件哈希、投影记录、六份 FBX、三十张 PNG、两枚图标和几何预算。",
+    "Tests/starlight_reimport.py。打开两份近景 Blender 工程，重新导入两个 GLB 和六个 FBX，核对尺寸、分组、贴图和切线。常规版近景抽查裙摆遮挡。",
+    "Blender 正面、斜侧面、侧面渲染与六份 FBX 同尺度对比。视频为 1440 × 720、24 帧每秒、168 帧。"
+  ],
+  "pending": [
+    "用户确认角色外观及实际建筑比例",
+    "实机编辑器试导和保存重载",
+    "游戏内切换距离、亮度和性能",
+    "建筑地块、碰撞和模拟功能"
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "original_entries": 453,
+  "visual_asset_files": 431,
+  "logical_bytes": 1318918689,
+  "unique_blob_bytes": 1078440664,
+  "distinct_path_blob_pairs": 374,
+  "source_commits": {
+    "main": "3cd723ff7b1870e69dd529345a87b2b3202335de",
+    "four-character-assets-r3": "e5f6ccef7a3bdc296dd1dd3ff6fd74fca72e0be6",
+    "cangsun-castle-park": "46d872b88112391ef64030189461f4384551a302",
+    "starlight-face-1m": "2dbb3897e6b161d657ea2951162d435b550e2d0e",
+    "starlight-characters": "dd6072a8b7684a19c1051bfd9c8f219dda268303",
+    "v0.5.0-staggered-rail-bus-paifang": "9ec042c34390dcfb5961ce3cc8d518bb79cbf042",
+    "native-station-legacy": "b7d1b2951cbbc50194420e0dc00f81c335c68a27"
+  },
+  "asset_file_counts": {
+    "Art": 96,
+    "Docs": 35,
+    "Menu": 8,
+    "Model": 22,
+    "SourceModel": 27,
+    "CastlePark": 47,
+    "Variants": 196
+  },
+  "historical_variant_groups": [
+    {
+      "folder": "Variants/starlight-face-1m",
+      "group": "Docs/GrandStation.png",
+      "files": 1,
+      "commit": "2dbb3897e6b161d657ea2951162d435b550e2d0e"
+    },
+    {
+      "folder": "Variants/starlight-face-1m",
+      "group": "Docs/MainPaifang.png",
+      "files": 1,
+      "commit": "2dbb3897e6b161d657ea2951162d435b550e2d0e"
+    },
+    {
+      "folder": "Variants/starlight-face-1m",
+      "group": "Docs/MetroTower.png",
+      "files": 1,
+      "commit": "2dbb3897e6b161d657ea2951162d435b550e2d0e"
+    },
+    {
+      "folder": "Variants/starlight-face-1m",
+      "group": "Docs/Platform.png",
+      "files": 1,
+      "commit": "2dbb3897e6b161d657ea2951162d435b550e2d0e"
+    },
+    {
+      "folder": "Variants/starlight-face-1m",
+      "group": "Docs/RearStair.png",
+      "files": 1,
+      "commit": "2dbb3897e6b161d657ea2951162d435b550e2d0e"
+    },
+    {
+      "folder": "Variants/starlight-face-1m",
+      "group": "Docs/StationFront.png",
+      "files": 1,
+      "commit": "2dbb3897e6b161d657ea2951162d435b550e2d0e"
+    },
+    {
+      "folder": "Variants/starlight-face-1m",
+      "group": "blue-whale-pavilion",
+      "files": 19,
+      "commit": "2dbb3897e6b161d657ea2951162d435b550e2d0e"
+    },
+    {
+      "folder": "Variants/starlight-face-1m",
+      "group": "shared-source-geometry",
+      "files": 4,
+      "commit": "2dbb3897e6b161d657ea2951162d435b550e2d0e"
+    },
+    {
+      "folder": "Variants/starlight-face-1m",
+      "group": "starlight-set",
+      "files": 69,
+      "commit": "2dbb3897e6b161d657ea2951162d435b550e2d0e"
+    },
+    {
+      "folder": "Variants/starlight-face-1m",
+      "group": "whale-bay-station",
+      "files": 21,
+      "commit": "2dbb3897e6b161d657ea2951162d435b550e2d0e"
+    },
+    {
+      "folder": "Variants/starlight-characters",
+      "group": "starlight-set",
+      "files": 56,
+      "commit": "dd6072a8b7684a19c1051bfd9c8f219dda268303"
+    },
+    {
+      "folder": "Variants/native-station-legacy",
+      "group": "Docs/GrandStation.png",
+      "files": 1,
+      "commit": "b7d1b2951cbbc50194420e0dc00f81c335c68a27"
+    },
+    {
+      "folder": "Variants/native-station-legacy",
+      "group": "Docs/IronCourt.png",
+      "files": 1,
+      "commit": "b7d1b2951cbbc50194420e0dc00f81c335c68a27"
+    },
+    {
+      "folder": "Variants/native-station-legacy",
+      "group": "Docs/MetroGates.png",
+      "files": 1,
+      "commit": "b7d1b2951cbbc50194420e0dc00f81c335c68a27"
+    },
+    {
+      "folder": "Variants/native-station-legacy",
+      "group": "Docs/MoonGarden.png",
+      "files": 1,
+      "commit": "b7d1b2951cbbc50194420e0dc00f81c335c68a27"
+    },
+    {
+      "folder": "Variants/native-station-legacy",
+      "group": "Docs/Platform.png",
+      "files": 1,
+      "commit": "b7d1b2951cbbc50194420e0dc00f81c335c68a27"
+    },
+    {
+      "folder": "Variants/native-station-legacy",
+      "group": "Docs/RearStair.png",
+      "files": 1,
+      "commit": "b7d1b2951cbbc50194420e0dc00f81c335c68a27"
+    },
+    {
+      "folder": "Variants/native-station-legacy",
+      "group": "Docs/StationFront.png",
+      "files": 1,
+      "commit": "b7d1b2951cbbc50194420e0dc00f81c335c68a27"
+    },
+    {
+      "folder": "Variants/native-station-legacy",
+      "group": "Docs/Trees.png",
+      "files": 1,
+      "commit": "b7d1b2951cbbc50194420e0dc00f81c335c68a27"
+    },
+    {
+      "folder": "Variants/native-station-legacy",
+      "group": "whale-bay-station",
+      "files": 21,
+      "commit": "b7d1b2951cbbc50194420e0dc00f81c335c68a27"
+    }
+  ],
+  "verified_master_sets": [
+    {
+      "folder": "Current/",
+      "name": "StarlightChibi",
+      "bytes": 24386196,
+      "parts": 8
+    },
+    {
+      "folder": "Current/",
+      "name": "StarlightMuse",
+      "bytes": 24478819,
+      "parts": 8
+    },
+    {
+      "folder": "Variants/starlight-face-1m/",
+      "name": "StarlightChibi",
+      "bytes": 24044438,
+      "parts": 6
+    },
+    {
+      "folder": "Variants/starlight-face-1m/",
+      "name": "StarlightMuse",
+      "bytes": 24182664,
+      "parts": 6
+    }
+  ],
+  "pure_materials": true
+}

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-30 UTC",
+  "scope": "星芒双像独立续作：四项面部与耳部修订；主仓库其余资产原样保留",
+  "source_baseline_commit": "2dbb3897e6b161d657ea2951162d435b550e2d0e",
+  "integration_base_commit": "3cd723ff7b1870e69dd529345a87b2b3202335de",
+  "branch": "feat/four-character-assets-r3",
+  "evidence_level": "offline_blender_only",
+  "environment": "Linux, Blender 4.3.2, Node.js 24",
+  "height_m": 32,
+  "triangle_order": [
+    "master",
+    "near",
+    "mid",
+    "far"
+  ],
+  "triangles": {
+    "StarlightChibi": [
+      1000000,
+      116960,
+      39490,
+      9462
+    ],
+    "StarlightMuse": [
+      1000000,
+      116754,
+      39540,
+      9436
+    ]
+  },
+  "master_sha256": {
+    "StarlightChibi": "d5488cdcc2a69d8b903569a20e1aa525f77fac34ed7b013c3be7b5def41b4380",
+    "StarlightMuse": "383001d4eb4680dc60367e27277bf75db58005f38a8e6776ae785c6b02e61573"
+  },
+  "validation": {
+    "fbx_preflight": "PASS 6 FBX / 30 PNG",
+    "masters": "PASS 2 masters / 27 parts each / 4 packed textures / UV and geometry",
+    "reimport": "PASS two source assemblies, two GLBs, six FBXs",
+    "muse_closest_finger_to_face_m": 0.0005169697105884552,
+    "orbit": {
+      "actual_angles": 72,
+      "increment_deg": 5,
+      "silent": true,
+      "duration_s": 6,
+      "encoded_fps": 24,
+      "encoded_frames": 144,
+      "minimum_margins": {
+        "Chibi": {
+          "frames": 72,
+          "yaw_step_deg": 5,
+          "minimum_margin_pixels": [
+            146,
+            48,
+            146,
+            48
+          ]
+        },
+        "Muse": {
+          "frames": 72,
+          "yaw_step_deg": 5,
+          "minimum_margin_pixels": [
+            149,
+            48,
+            148,
+            48
+          ]
+        }
+      }
+    },
+    "visual": "同照明灰模和实际纹理对照、四向完整取景；脸部改善为视觉判断，最终相似度需用户验收"
+  },
+  "limits": [
+    "未运行游戏",
+    "未改变原有安装器、预制件或资产ID",
+    "本次从可取回的百万面工程重新精修，未恢复原对话未知的 R3 二进制数据"
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "StarlightChibi": {
+    "master": {
+      "source": "StarlightChibi_Master.blend",
+      "sha256": "bd77a4807e59ff6a6b4c9a8a296ce6369534f62bd153e4c145920640cc5b1514",
+      "triangles": 1000000,
+      "parts": {
+        "01 Face • visage": 194808,
+        "02 Hair • crown": 57960,
+        "03 Hair • parted fringe": 111552,
+        "04 Ears • velvet": 22008,
+        "05 Hair • twin knots": 58176,
+        "06 Star • temple": 5856,
+        "07 Hair • mantle": 78236,
+        "08 Hair • back curls": 52536,
+        "09 Body • collar": 20184,
+        "10 Skirt • fluted petticoat": 23040,
+        "11 Skirt • embroidered overskirt": 36928,
+        "12 Belt • chain & stars": 7440,
+        "13 Train • comet ribbons": 20256,
+        "14 Bow • obi": 6540,
+        "15 Arms • pleats": 22152,
+        "16 Sleeves • starfall": 31752,
+        "17 Hands • gesture": 17784,
+        "18 Legs • pose": 20640,
+        "19 Boots • ruched silk": 32904,
+        "20 Shoes • platforms": 26976,
+        "21 Tail • plume": 23472,
+        "22 Eyes • corneal domes": 50304,
+        "23 Lids • wing & brow": 16076,
+        "24 Lips • smile": 3552,
+        "25 Hair • wisps": 25076,
+        "26 Metal • linked chain": 17952,
+        "27 Hair • guard curls": 15840
+      },
+      "retopology": [
+        {
+          "vertices": 59428,
+          "chart_samples": 48918,
+          "projected": 9393,
+          "cage_kept": 1117
+        },
+        {
+          "vertices": 20433,
+          "chart_samples": 7142,
+          "projected": 12715,
+          "cage_kept": 576
+        },
+        {
+          "vertices": 5067,
+          "chart_samples": 556,
+          "projected": 4308,
+          "cage_kept": 203
+        }
+      ]
+    },
+    "StarlightChibi_LOD2": {
+      "triangles": 9462,
+      "bounds_m": [
+        18.34368,
+        12.36854,
+        32.0
+      ],
+      "fbx_bounds_cm": [
+        [
+          -918.8495,
+          915.5186
+        ],
+        [
+          0.0,
+          3200.0
+        ],
+        [
+          -751.0613,
+          485.7931
+        ]
+      ]
+    },
+    "StarlightChibi_LOD1": {
+      "triangles": 39490,
+      "bounds_m": [
+        18.54633,
+        13.11568,
+        32.0
+      ],
+      "fbx_bounds_cm": [
+        [
+          -927.354,
+          927.2785
+        ],
+        [
+          0.0,
+          3200.0
+        ],
+        [
+          -812.1617,
+          499.4066
+        ]
+      ]
+    },
+    "StarlightChibi": {
+      "triangles": 116960,
+      "bounds_m": [
+        18.5365,
+        13.16056,
+        32.0
+      ],
+      "fbx_bounds_cm": [
+        [
+          -927.0904,
+          926.5599
+        ],
+        [
+          0.0,
+          3200.0
+        ],
+        [
+          -812.1617,
+          503.8943
+        ]
+      ]
+    },
+    "parts": {
+      "01 Face • visage": 16324,
+      "02 Hair • crown": 6648,
+      "03 Hair • parted fringe": 12768,
+      "04 Ears • velvet": 1808,
+      "05 Hair • twin knots": 7288,
+      "06 Star • temple": 448,
+      "07 Hair • mantle": 10460,
+      "08 Hair • back curls": 5992,
+      "09 Body • collar": 3840,
+      "10 Skirt • fluted petticoat": 4608,
+      "11 Skirt • embroidered overskirt": 6176,
+      "12 Belt • chain & stars": 3492,
+      "13 Train • comet ribbons": 3296,
+      "14 Bow • obi": 1012,
+      "15 Arms • pleats": 2840,
+      "16 Sleeves • starfall": 8480,
+      "17 Hands • gesture": 2136,
+      "18 Legs • pose": 2496,
+      "19 Boots • ruched silk": 4056,
+      "20 Shoes • platforms": 3760,
+      "21 Tail • plume": 2664,
+      "22 Eyes • corneal domes": 3248,
+      "23 Lids • wing & brow": 2704,
+      "24 Lips • smile": 416
+    }
+  },
+  "StarlightMuse": {
+    "master": {
+      "source": "StarlightMuse_Master.blend",
+      "sha256": "7e620881ed2ab02f192b09a4776fac7c5cec0e255d6cead65f550bdc8a09a713",
+      "triangles": 1000000,
+      "parts": {
+        "01 Face • visage": 194808,
+        "02 Hair • crown": 57960,
+        "03 Hair • parted fringe": 111552,
+        "04 Ears • velvet": 22008,
+        "05 Hair • twin knots": 58176,
+        "06 Star • temple": 5856,
+        "07 Hair • mantle": 80558,
+        "08 Hair • back curls": 52536,
+        "09 Body • collar": 20184,
+        "10 Skirt • fluted petticoat": 23040,
+        "11 Skirt • embroidered overskirt": 36928,
+        "12 Belt • chain & stars": 7440,
+        "13 Train • comet ribbons": 20256,
+        "14 Bow • obi": 6540,
+        "15 Arms • pleats": 22152,
+        "16 Sleeves • starfall": 32388,
+        "17 Hands • gesture": 16026,
+        "18 Legs • pose": 20640,
+        "19 Boots • ruched silk": 32904,
+        "20 Shoes • platforms": 26976,
+        "21 Tail • plume": 23472,
+        "22 Eyes • corneal domes": 50304,
+        "23 Lids • wing & brow": 16076,
+        "24 Lips • smile": 2352,
+        "25 Hair • wisps": 25076,
+        "26 Metal • linked chain": 17952,
+        "27 Hair • guard curls": 15840
+      },
+      "retopology": [
+        {
+          "vertices": 59327,
+          "chart_samples": 48953,
+          "projected": 9669,
+          "cage_kept": 705
+        },
+        {
+          "vertices": 20462,
+          "chart_samples": 7129,
+          "projected": 12862,
+          "cage_kept": 471
+        },
+        {
+          "vertices": 5056,
+          "chart_samples": 556,
+          "projected": 4418,
+          "cage_kept": 82
+        }
+      ]
+    },
+    "StarlightMuse_LOD2": {
+      "triangles": 9436,
+      "bounds_m": [
+        16.06579,
+        12.13105,
+        32.0
+      ],
+      "fbx_bounds_cm": [
+        [
+          -755.7804,
+          850.7983
+        ],
+        [
+          0.0,
+          3200.0
+        ],
+        [
+          -762.8511,
+          450.2543
+        ]
+      ]
+    },
+    "StarlightMuse_LOD1": {
+      "triangles": 39540,
+      "bounds_m": [
+        16.55664,
+        12.95508,
+        32.0
+      ],
+      "fbx_bounds_cm": [
+        [
+          -760.4244,
+          895.24
+        ],
+        [
+          0.0,
+          3200.0
+        ],
+        [
+          -826.2264,
+          469.2821
+        ]
+      ]
+    },
+    "StarlightMuse": {
+      "triangles": 116754,
+      "bounds_m": [
+        16.56007,
+        13.01301,
+        32.0
+      ],
+      "fbx_bounds_cm": [
+        [
+          -760.4331,
+          895.5739
+        ],
+        [
+          0.0,
+          3200.0
+        ],
+        [
+          -826.2264,
+          475.0745
+        ]
+      ]
+    },
+    "parts": {
+      "01 Face • visage": 16324,
+      "02 Hair • crown": 6648,
+      "03 Hair • parted fringe": 12768,
+      "04 Ears • velvet": 1808,
+      "05 Hair • twin knots": 7288,
+      "06 Star • temple": 448,
+      "07 Hair • mantle": 10460,
+      "08 Hair • back curls": 5992,
+      "09 Body • collar": 3840,
+      "10 Skirt • fluted petticoat": 4608,
+      "11 Skirt • embroidered overskirt": 6176,
+      "12 Belt • chain & stars": 3492,
+      "13 Train • comet ribbons": 3296,
+      "14 Bow • obi": 1012,
+      "15 Arms • pleats": 2840,
+      "16 Sleeves • starfall": 8612,
+      "17 Hands • gesture": 1942,
+      "18 Legs • pose": 2496,
+      "19 Boots • ruched silk": 4056,
+      "20 Shoes • platforms": 3760,
+      "21 Tail • plume": 2664,
+      "22 Eyes • corneal domes": 3248,
+      "23 Lids • wing & brow": 2704,
+      "24 Lips • smile": 272
+    }
+  }
+}

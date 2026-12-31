@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "name": "20261231131152_ce3bdd00.glb",
+      "bytes": 2317480,
+      "sha256": "461abeb64b515a69a393bb6ca1e83e6cd1fdd490895b155cc25144b4537e24aa",
+      "format": "GLB",
+      "storage": "original"
+    },
+    {
+      "name": "20261231132100_a7c4e443.fbx",
+      "bytes": 168999900,
+      "sha256": "9b7677f6e0233b60a06c9926b9e7430a9e5030450103240ce0bac862b2320910",
+      "format": "FBX",
+      "storage": "split_raw",
+      "parts": [
+        {
+          "name": "20261231132100_a7c4e443.fbx.part001",
+          "bytes": 89128960,
+          "sha256": "90e5f880e364fdb23178df34baa3a4e107f70a0ccf488717b170efbe21d74774"
+        },
+        {
+          "name": "20261231132100_a7c4e443.fbx.part002",
+          "bytes": 79870940,
+          "sha256": "2e0e42c1e04e3b343d175edea6ca87f19e3e934730f54b6a26269669f4fa44ab"
+        }
+      ]
+    },
+    {
+      "name": "FmkitsMdPtpLoWlILVWMf.fbx",
+      "bytes": 121246668,
+      "sha256": "6fdbd57301b0e2216743fb4a60ce3aef5532e2034dcfa33bb55a1f4dae0fc562",
+      "format": "FBX",
+      "storage": "split_raw",
+      "parts": [
+        {
+          "name": "FmkitsMdPtpLoWlILVWMf.fbx.part001",
+          "bytes": 41943040,
+          "sha256": "1880ae5fe0495cf1069210d6e40055516e10d045aa5bb80ca5eec1797e8e2113"
+        },
+        {
+          "name": "FmkitsMdPtpLoWlILVWMf.fbx.part002",
+          "bytes": 41943040,
+          "sha256": "d8065a0cdf41d5d7fd4c91101c182dd3a53df2670494a7840770e54d52d31f0b"
+        },
+        {
+          "name": "FmkitsMdPtpLoWlILVWMf.fbx.part003",
+          "bytes": 37360588,
+          "sha256": "836fcd8efe281b93865d0e5960fcc5d5edc4f127eac8e9fce89a1ddc2ee2f349"
+        }
+      ]
+    },
+    {
+      "name": "20261231133738_ce8b99e5.glb",
+      "bytes": 16215596,
+      "sha256": "150cd7f77314e6d8fe23ae15397cdd9a628843259628fdb7d5f94866e6db06b0",
+      "format": "GLB",
+      "storage": "original"
+    }
+  ]
+}
