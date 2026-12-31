@@ -122,11 +122,13 @@ def prefab(name):
         for u in [3,5]:place('c30226ded1fc8d64abee5d0bd2554bc4',*v[u],0,1,0)
     link(1,7,[(-8,.115,28),(8,.115,28)])
     # Dedicated dispatch loop; through-traffic stays clear of loading dock bumpers.
-    route=[(43.4,0,40),(43.4,.05,-25),(35.4,.05,-33),(15,.05,-33),(-15,.05,-33),(-35.4,.05,-33),(-43.4,.05,-25),(-43.4,0,40)]
-    bends={1:[(43.4,.05,-29.4183),(39.8183,.05,-33)],5:[(-39.8183,.05,-33),(-43.4,.05,-29.4183)]}
+    route=[(-43.4,0,40),(-43.4,.05,-25),(-35.4,.05,-33),(-15,.05,-33),(15,.05,-33),(35.4,.05,-33),(43.4,.05,-25),(43.4,0,40)]
+    bends={1:[(-43.4,.05,-29.4183),(-39.8183,.05,-33)],5:[(39.8183,.05,-33),(43.4,.05,-29.4183)]}
     for i in range(len(route)-1):
         link(i,i+1,[route[i],*bends.get(i,[]),route[i+1]],True)
-    for x in (15,-15):
+    # PostOffice01 uses a -90 degree local yaw on its +X through segment.
+    # Keep both markers on straight runs and six metres clear of the joins.
+    for x in (-21,21):
         place('6a9b131729aa90b45882ee0416056815',x,.05,-33,-.70710678,.70710678,-1)
     bp=file(name,'Prefab',out/name)
     write_odin(bp,j,cid(name+'.Prefab'))

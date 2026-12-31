@@ -1,6 +1,7 @@
 {
   "branch": "feature/whale-bay-post-office",
   "base": "ad3cdd8f3df35d900aff931dac704bc95c9ce793",
+  "revision_parent": "b7e695263edd502c4e9db5532561178b5ab94667",
   "evidence": "offline",
   "game_tested": false,
   "blender": "5.3.1",
@@ -8,42 +9,40 @@
   "native_file_count": 56,
   "asset_ids": 28,
   "installer": "passed_isolated_windows",
-  "manifest_sha256": "3dc8c89757aa88bf96f9c4f1463a80e3569cd1c4be7d5d441b7039d4db4abcdc",
+  "upgrade_from_b7e6952": "passed_isolated_windows_two_step_recovery",
+  "manifest_sha256": "adab03243bcd549cf91b192faaf8e3782fb5954dbf290af8c37465eff0447a8f",
   "mesh_review": {
-    "overall": false,
-    "total_triangles": 170407,
+    "overall": true,
+    "total_triangles": 171362,
     "materials": 1,
-    "near_coplanar": [
-      {
-        "where": "10 • New Year lion",
-        "tri_pairs": 23
-      },
-      {
-        "where": "02 • Garden islands and street furniture",
-        "tri_pairs": 17
-      },
-      {
-        "where": "07 • Atrium and postmark<->09 • Lobby portals",
-        "tri_pairs": 11
-      },
-      {
-        "where": "04 • East smart lockers<->07 • Atrium and postmark",
-        "tri_pairs": 3
-      },
-      {
-        "where": "03 • West gallery<->07 • Atrium and postmark",
-        "tri_pairs": 1
-      }
-    ],
-    "detached_count": 314,
+    "prior_near_coplanar_pairs": 55,
+    "prior_detached_count": 314,
+    "near_coplanar": [],
+    "detached_count": 0,
+    "back_to_back": [],
+    "enclosed": [],
     "skipped": [],
+    "warnings": [
+      "01 • Plaza and dispatch road: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "02 • Garden islands and street furniture: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "03 • West gallery: ~48.42% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "03 • West gallery: duplicate verts=88 loose verts=0",
+      "04 • East smart lockers: ~60.49% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "04 • East smart lockers: duplicate verts=88 loose verts=0",
+      "05 • Solar terraces: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "05 • Solar terraces: duplicate verts=40 loose verts=0",
+      "06 • Sorting hall and loading bays: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "07 • Atrium and postmark: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "08 • Wing canopy and skylight: ~25.86% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "09 • Lobby portals: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)"
+    ],
     "objects": {
       "01 • Plaza and dispatch road": {
-        "verts": 780,
-        "faces": 750,
-        "tris": 750,
+        "verts": 1152,
+        "faces": 1524,
+        "tris": 1524,
         "ngons": 0,
-        "boundary_edges": 420,
+        "boundary_edges": 408,
         "nonmanifold_edges": 0,
         "wire_edges": 0,
         "loose_verts": 0,
@@ -51,7 +50,7 @@
         "zero_length_edges": 0,
         "inconsistent_normals_edges": 0,
         "duplicate_verts": 0,
-        "islands": 150,
+        "islands": 144,
         "inside_out_islands": 0,
         "scale": [
           1.0,
@@ -66,9 +65,9 @@
         "uv_coverage_pct": 4.0
       },
       "02 • Garden islands and street furniture": {
-        "verts": 4482,
-        "faces": 7716,
-        "tris": 7716,
+        "verts": 4490,
+        "faces": 7732,
+        "tris": 7732,
         "ngons": 0,
         "boundary_edges": 8,
         "nonmanifold_edges": 0,
@@ -93,19 +92,19 @@
         "uv_coverage_pct": 3.5
       },
       "03 • West gallery": {
-        "verts": 4100,
-        "faces": 6214,
-        "tris": 6214,
+        "verts": 4247,
+        "faces": 6426,
+        "tris": 6426,
         "ngons": 0,
-        "boundary_edges": 476,
+        "boundary_edges": 544,
         "nonmanifold_edges": 0,
         "wire_edges": 0,
         "loose_verts": 0,
         "degenerate_faces": 0,
         "zero_length_edges": 0,
         "inconsistent_normals_edges": 0,
-        "duplicate_verts": 90,
-        "islands": 409,
+        "duplicate_verts": 88,
+        "islands": 417,
         "inside_out_islands": 0,
         "scale": [
           1.0,
@@ -120,18 +119,18 @@
         "uv_coverage_pct": 16.0
       },
       "04 • East smart lockers": {
-        "verts": 5396,
-        "faces": 8190,
-        "tris": 8190,
+        "verts": 5447,
+        "faces": 8042,
+        "tris": 8042,
         "ngons": 0,
-        "boundary_edges": 444,
+        "boundary_edges": 912,
         "nonmanifold_edges": 0,
         "wire_edges": 0,
         "loose_verts": 0,
         "degenerate_faces": 0,
         "zero_length_edges": 0,
         "inconsistent_normals_edges": 0,
-        "duplicate_verts": 90,
+        "duplicate_verts": 88,
         "islands": 567,
         "inside_out_islands": 0,
         "scale": [
@@ -147,11 +146,11 @@
         "uv_coverage_pct": 12.8
       },
       "05 • Solar terraces": {
-        "verts": 3706,
-        "faces": 5696,
-        "tris": 5696,
+        "verts": 3754,
+        "faces": 5524,
+        "tris": 5524,
         "ngons": 0,
-        "boundary_edges": 320,
+        "boundary_edges": 632,
         "nonmanifold_edges": 0,
         "wire_edges": 0,
         "loose_verts": 0,
@@ -174,9 +173,9 @@
         "uv_coverage_pct": 7.6
       },
       "06 • Sorting hall and loading bays": {
-        "verts": 808,
-        "faces": 1044,
-        "tris": 1044,
+        "verts": 976,
+        "faces": 1380,
+        "tris": 1380,
         "ngons": 0,
         "boundary_edges": 168,
         "nonmanifold_edges": 0,
@@ -198,21 +197,21 @@
         "uv_oob_pct": 0.0,
         "uv_zero_area_faces": 0,
         "uv_overlap_pct": 100.0,
-        "uv_coverage_pct": 8.0
+        "uv_coverage_pct": 8.3
       },
       "07 • Atrium and postmark": {
-        "verts": 2908,
-        "faces": 5500,
-        "tris": 5500,
+        "verts": 2905,
+        "faces": 5308,
+        "tris": 5308,
         "ngons": 0,
-        "boundary_edges": 0,
+        "boundary_edges": 192,
         "nonmanifold_edges": 0,
         "wire_edges": 0,
         "loose_verts": 0,
         "degenerate_faces": 0,
         "zero_length_edges": 0,
         "inconsistent_normals_edges": 0,
-        "duplicate_verts": 3,
+        "duplicate_verts": 0,
         "islands": 84,
         "inside_out_islands": 0,
         "scale": [
@@ -228,9 +227,9 @@
         "uv_coverage_pct": 2.5
       },
       "08 • Wing canopy and skylight": {
-        "verts": 1174,
-        "faces": 2078,
-        "tris": 2078,
+        "verts": 1178,
+        "faces": 2086,
+        "tris": 2086,
         "ngons": 0,
         "boundary_edges": 4,
         "nonmanifold_edges": 0,
@@ -255,9 +254,9 @@
         "uv_coverage_pct": 7.1
       },
       "09 • Lobby portals": {
-        "verts": 764,
-        "faces": 1324,
-        "tris": 1324,
+        "verts": 780,
+        "faces": 1340,
+        "tris": 1340,
         "ngons": 0,
         "boundary_edges": 8,
         "nonmanifold_edges": 0,
@@ -266,8 +265,8 @@
         "degenerate_faces": 0,
         "zero_length_edges": 0,
         "inconsistent_normals_edges": 0,
-        "duplicate_verts": 4,
-        "islands": 46,
+        "duplicate_verts": 0,
+        "islands": 54,
         "inside_out_islands": 0,
         "scale": [
           1.0,
@@ -282,19 +281,19 @@
         "uv_coverage_pct": 4.4
       },
       "10 • New Year lion": {
-        "verts": 113909,
-        "faces": 131895,
-        "tris": 131895,
+        "verts": 64616,
+        "faces": 132000,
+        "tris": 132000,
         "ngons": 0,
-        "boundary_edges": 96373,
+        "boundary_edges": 0,
         "nonmanifold_edges": 0,
         "wire_edges": 0,
         "loose_verts": 0,
         "degenerate_faces": 0,
         "zero_length_edges": 0,
         "inconsistent_normals_edges": 0,
-        "duplicate_verts": 29,
-        "islands": 806,
+        "duplicate_verts": 0,
+        "islands": 6,
         "inside_out_islands": 0,
         "scale": [
           1.0,
@@ -306,8 +305,77 @@
         "uv_oob_pct": 0.0,
         "uv_zero_area_faces": 0,
         "uv_overlap_pct": 0.0,
-        "uv_coverage_pct": 7.4
+        "uv_coverage_pct": 6.5
       }
     }
-  }
+  },
+  "exported_meshes": {
+    "WhaleBayPost": {
+      "triangles": 69186,
+      "overlap_pairs": 0,
+      "detached_clusters": 0,
+      "vehicle_poses": 473,
+      "spawn_markers": 2
+    },
+    "WhaleBayPost_LOD1": {
+      "triangles": 22234,
+      "overlap_pairs": 0,
+      "detached_clusters": 0,
+      "vehicle_poses": 473,
+      "spawn_markers": 2
+    },
+    "WhaleBayPost_LOD2": {
+      "triangles": 7336,
+      "overlap_pairs": 0,
+      "detached_clusters": 0,
+      "vehicle_poses": 473,
+      "spawn_markers": 2
+    },
+    "WhaleBayPostHD": {
+      "triangles": 171362,
+      "overlap_pairs": 0,
+      "detached_clusters": 0,
+      "vehicle_poses": 473,
+      "spawn_markers": 2
+    },
+    "WhaleBayPostHD_LOD1": {
+      "triangles": 69186,
+      "overlap_pairs": 0,
+      "detached_clusters": 0,
+      "vehicle_poses": 473,
+      "spawn_markers": 2
+    },
+    "WhaleBayPostHD_LOD2": {
+      "triangles": 22234,
+      "overlap_pairs": 0,
+      "detached_clusters": 0,
+      "vehicle_poses": 473,
+      "spawn_markers": 2
+    }
+  },
+  "postal_configuration": {
+    "evidence": "serialized_prefab_and_static_route_only",
+    "stock_reference": "PrefabDumpMax PostOffice01, 1.1.7f1",
+    "reference_archive_sha256": "62ed7cc70ed8e44dedd901f3ee0f50cbc0dec5864b2e697cfc33387ded4d32b3",
+    "stock_reference_passed": true,
+    "post_vans": 40,
+    "mail_storage": 300000,
+    "mailbox_capacity": 1500,
+    "post_trucks": 0,
+    "sorting_rate": 0,
+    "workplaces": 80,
+    "pedestrian_edges": 11,
+    "oneway_vehicle_edges": 7,
+    "vehicle_spawn_markers": 2,
+    "markers_on_straight_lanes": true,
+    "invalid_config_mutations_rejected_per_variant": 12,
+    "conservative_vehicle_envelope_m": [
+      5.8,
+      2.6,
+      3.2
+    ],
+    "envelope_underside_m": 0.18
+  },
+  "art_model_sha256": "bac4ebb8f08bd4f866a231322ed680d55b0caaf7fb9a3e917e82952ff27b5604",
+  "previous_hashes_changed": 16
 }

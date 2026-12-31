@@ -1,6 +1,10 @@
 from pathlib import Path
 import bpy,numpy as np
 root=Path(__file__).resolve().parents[1]
+import sys
+sys.path[:0]=[str(root/'Tests'),str(root/'build'/'post')]
+from contacts import audit
+from clearance import clearance
 for f in sorted((root/'Art').glob('*/*.fbx')):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     assert 'FINISHED' in bpy.ops.wm.fbx_import(filepath=str(f))
@@ -14,4 +18,6 @@ for f in sorted((root/'Art').glob('*/*.fbx')):
     assert np.allclose(bounds.max(0),[48,40,24.28],atol=.002)
     uv=np.empty(len(me.loops)*2,'f');me.uv_layers.active.data.foreach_get('uv',uv)
     assert uv.min()>=0 and uv.max()<=1
+    clearance(ob,f.parent.name)
+    assert audit([ob],verbose=True)==(0,0),f.name
     print(f.stem,'roundtrip',len(me.polygons),list(me.materials.keys()),bounds.max(0))

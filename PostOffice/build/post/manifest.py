@@ -3,11 +3,15 @@ from pathlib import Path
 import hashlib,re,json
 root=Path(__file__).resolve().parents[2]
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+previous=json.loads((root/'build/post/b7e6952.json').read_bytes())
 files=[]
 for p in sorted((root/'Native').rglob('*')):
     if not p.is_file():continue
     assert p.name.startswith('WhaleBayPost') and not p.is_symlink()
-    files.append(dict(path='ImportedData/'+p.relative_to(root/'Native').as_posix(),before='',after=digest(p)))
+    key='ImportedData/'+p.relative_to(root/'Native').as_posix()
+    after=digest(p)
+    if key.endswith('.cid'):assert previous[key]==after
+    files.append(dict(path=key,before=previous[key] if previous[key]!=after else '',after=after))
 assert len(files)==56
 m=root/'Installer'/'native.json'
 m.write_bytes((json.dumps(files,indent=2)+'\n').encode())

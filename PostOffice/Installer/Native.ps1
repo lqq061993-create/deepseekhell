@@ -5,7 +5,7 @@ Import-Module Microsoft.PowerShell.Utility -ErrorAction Stop
 $root=Split-Path $PSScriptRoot
 $ProfileRoot=[IO.Path]::GetFullPath($ProfileRoot)
 $target=Join-Path $ProfileRoot 'ImportedData'
-$state=Join-Path $ProfileRoot 'ModBackups\DFY-WhaleBayPost'
+$state=Join-Path $ProfileRoot 'ModBackups\DFY-WhaleBayPost-r2'
 $journal=Join-Path $state 'active.json'
 function AssertIdle {
     if(Get-Process -Name Cities2 -ErrorAction SilentlyContinue){throw '请先退出游戏。'}
@@ -32,30 +32,46 @@ function UndoChanges {
     if(!$plan.files -or $plan.id -notmatch '^[0-9a-f]{32}$'){throw '备份标识无效'}
     $backup=Join-Path $state $plan.id
     foreach($row in $plan.files){
-        if($row.before -or !$known.ContainsKey($row.path)){throw '备份路径无效'}
+        if(!$known.ContainsKey($row.path) -or ($row.before -and $row.before -ne $prior[$row.path])){throw '备份路径无效'}
+        if($row.before){
+            $saved=Join-Path $backup ($row.before+'.bak')
+            CheckPath $saved
+            if((Digest $saved) -ne $row.before){throw "备份不完整，停止恢复 $saved"}
+        }
         $path=Join-Path $ProfileRoot $row.path
         CheckPath $path
         $now=Digest $path
-        if($now -and $now -ne $known[$row.path]){throw "检测到手动修改，保留原文件 $path"}
+        if($now -and $now -ne $known[$row.path] -and $now -ne $row.before){throw "检测到手动修改，保留原文件 $path"}
     }
     foreach($row in $plan.files){
         AssertIdle
         $path=Join-Path $ProfileRoot $row.path
         CheckPath $path
-        if(Test-Path -LiteralPath $path){
-            if((Digest $path) -ne $known[$row.path]){throw "文件已变化，停止恢复 $path"}
-            Remove-Item -LiteralPath $path
-        }
+        $now=Digest $path
+        if($now -eq $row.before){continue}
+        if($now -and $now -ne $known[$row.path]){throw "文件已变化，停止恢复 $path"}
+        if($row.before){
+            $saved=Join-Path $backup ($row.before+'.bak')
+            $temp=Join-Path $backup ([guid]::NewGuid().ToString('N'))
+            [IO.File]::Copy($saved,$temp)
+            if((Digest $temp) -ne $row.before){throw '还原副本校验失败'}
+            if($now){[IO.File]::Replace($temp,$path,[System.Management.Automation.Language.NullString]::Value)}
+            else{[IO.File]::Move($temp,$path)}
+        } elseif($now){Remove-Item -LiteralPath $path}
         if((Digest $path) -ne $row.before){throw "恢复失败 $path"}
     }
     Move-Item -LiteralPath $journal -Destination (Join-Path $backup 'restored.json')
     Write-Host "已恢复到安装前，记录保留在 $backup"
 }
 $manifest=Join-Path $PSScriptRoot 'native.json'
-if((Digest $manifest) -ne '3dc8c89757aa88bf96f9c4f1463a80e3569cd1c4be7d5d441b7039d4db4abcdc'){throw '安装清单不完整，请重新解压。'}
+if((Digest $manifest) -ne 'adab03243bcd549cf91b192faaf8e3782fb5954dbf290af8c37465eff0447a8f'){throw '安装清单不完整，请重新解压。'}
 $data=Get-Content -LiteralPath $manifest -Raw -Encoding UTF8|ConvertFrom-Json
 $known=@{}
-foreach($item in $data){$known[$item.path]=$item.after}
+$prior=@{}
+foreach($item in $data){
+    $known[$item.path]=$item.after
+    $prior[$item.path]=$item.before
+}
 CheckPath $journal
 if($Action -eq 'restore'){
     AssertIdle
@@ -73,7 +89,7 @@ foreach($item in $data){
     }
     $now=Digest $path
     if($now -eq $item.after){continue}
-    if($now){throw "同名文件与已知版本不符，已保留 $path"}
+    if($now -and $now -ne $item.before){throw "同名文件与已知版本不符，已保留 $path"}
     $changes+=@{path=$item.path;before=$now}
 }
 foreach($name in 'WhaleBayPost','WhaleBayPostHD'){
@@ -92,12 +108,23 @@ if(Test-Path $journal){throw '上次安装尚有记录，请先运行 3-Restore.
 $id=[guid]::NewGuid().ToString('N')
 $backup=Join-Path $state $id
 New-Item -ItemType Directory -Force -Path $backup|Out-Null
+# Validate and preserve every old byte before enabling the recovery journal.
+foreach($row in $changes){
+    if(!$row.before){continue}
+    $path=Join-Path $ProfileRoot $row.path
+    $saved=Join-Path $backup ($row.before+'.bak')
+    CheckPath $path
+    if(!(Test-Path -LiteralPath $saved)){[IO.File]::Copy($path,$saved)}
+    if((Digest $saved) -ne $row.before){throw "备份校验失败 $path"}
+}
+CheckPath "$journal.tmp"
 @{id=$id;files=$changes}|ConvertTo-Json -Depth 5|Set-Content -LiteralPath "$journal.tmp" -Encoding UTF8
 Move-Item -LiteralPath "$journal.tmp" -Destination $journal
 try {
     foreach($row in $changes){
         AssertIdle
         $path=Join-Path $ProfileRoot $row.path
+        CheckPath $path
         if((Digest $path) -ne $row.before){throw "文件在安装时发生变化 $path"}
         $hash=$known[$row.path]
         if(!$hash){throw "安装清单缺少文件哈希"}
@@ -106,7 +133,8 @@ try {
             $temp=Join-Path $backup 'pending'
             Copy-Item -LiteralPath (Join-Path $root ('Native/'+$row.path.Substring(13))) -Destination $temp
             if((Digest $temp) -ne $hash){throw '复制校验失败'}
-            [IO.File]::Move($temp,$path)
+            if($row.before){[IO.File]::Replace($temp,$path,[System.Management.Automation.Language.NullString]::Value)}
+            else{[IO.File]::Move($temp,$path)}
         }
         if((Digest $path) -ne $hash){throw "安装校验失败 $path"}
     }
