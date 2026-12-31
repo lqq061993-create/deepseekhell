@@ -1,15 +1,16 @@
-﻿param([string]$DestinationDirectory = $PSScriptRoot)
+﻿param([string]$DestinationDirectory = $PSScriptRoot, [string]$FileName)
 $ErrorActionPreference = 'Stop'
 $m = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-$f = $m.files | Where-Object { $_.format -eq 'FBX' }
-if (@($f).Count -ne 1) { throw 'Invalid manifest.' }
+$files = @($m.files | Where-Object { $_.format -eq 'FBX' -and (!$FileName -or $_.name -eq $FileName) })
+if ($files.Count -lt 1) { throw 'No matching FBX in manifest.' }
+foreach ($f in $files) {
 if (-not (Test-Path -LiteralPath $DestinationDirectory -PathType Container)) { throw 'Destination folder must exist.' }
 if ($f.name -notmatch '^[a-zA-Z0-9_.-]+\.fbx$') { throw 'Invalid output filename.' }
 $out = Join-Path $DestinationDirectory $f.name
 if (Test-Path -LiteralPath $out) {
     if ((Get-Item -LiteralPath $out).Length -eq $f.bytes -and (Get-FileHash -LiteralPath $out -Algorithm SHA256).Hash.ToLowerInvariant() -eq $f.sha256) {
         Write-Host "Original file already verified: $out"
-        exit 0
+        continue
     }
     throw "Refusing to overwrite existing file: $out"
 }
@@ -33,4 +34,5 @@ try {
     Write-Host "PASS: $out ($($f.bytes) bytes, SHA-256 $($f.sha256))"
 } finally {
     if (Test-Path -LiteralPath $tmp -PathType Leaf) { Remove-Item -LiteralPath $tmp }
+}
 }
